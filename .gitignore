@@ -1,0 +1,11 @@
+.100x/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.obsidian/workspace*.json
+.obsidian/cache/
+.trash/
+*.olean
+*.ilean
+.lake/
