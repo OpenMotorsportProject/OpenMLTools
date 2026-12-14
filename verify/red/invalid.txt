@@ -1,0 +1,14 @@
+Deliberate fault in core/check.py in a disposable copy
+Changed 'abs_tol=0 if key in PROBABILITY else 2e-13' to 'abs_tol=2e-13'
+python3 -B core/check.py --python-only
+FAIL invalid exited 1 as expected
+Traceback (most recent call last):
+  File "core/check.py", line 118, in <module>
+    main()
+    ~~~~^^
+  File "core/check.py", line 90, in main
+    negative_controls()
+    ~~~~~~~~~~~~~~~~~^^
+  File "core/check.py", line 52, in negative_controls
+    raise RuntimeError(f"Accepted corrupted row {edited}")
+RuntimeError: Accepted corrupted row {'total': -129.0, 'dot': -510, 'energy': 48897, 'mean': -43.0, 'variance': 14450, 'low': -128, 'high': 127, 'median': -128, 'minmax': 0.0, 'standard': -0.7071067811865475, 'ema': -64.25, 'mae': 127.66666666666667, 'rmse': 127.66753698571928, 'huber': 127.5, 'hinge': 129, 'relu': 0.0, 'sigmoid': 2.572209372642415e-56, 'softmax': 0, 'cross_entropy': 255.0, 'ols': 0.0, 'ridge': 0.0, 'lasso': 0.0, 'gradient_step': 255904.0, 'hinge_step': -112.125, 'perceptron': -1, 'logistic': 3.4182387635625514e-166, 'centroid': 0, 'rbf': 0.0, 'knn': 0, 'naive_bayes': 0.11920292202211755, 'kernel_svm': 0.0, 'pca': -0.707106781186539, 'stump': 0, 'tree': 0, 'forest': 0, 'boost': 0, 'kmeans': -65.0, 'neuron': 0, 'mlp': 255, 'convolution': -0.5, 'rnn': -1.0, 'attention': 127.0}

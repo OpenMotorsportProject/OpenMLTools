@@ -1,0 +1,21 @@
+---
+title: OpenMLTools lab notebook
+tags: [openmltools, index]
+---
+# OpenMLTools lab notebook
+
+**Start with a tie.** At (−1, −1), the point lies equally far from the two example centers. Follow [one prediction](Decision.md) through arithmetic, the Lean proof and a six-instruction listing.
+
+| Question | Next note |
+|---|---|
+| Which tools have runnable examples? | [Catalog and expansion queue](Catalog.md) |
+| Which historical results agree? | [Reference studies](../experiments/README.md) |
+| Which errors can I inspect myself? | [Records 71 and 139](../iris/README.md) |
+| What did attention learn? | [Recall with 32 parameters](../transformer/README.md) |
+| What has actually been measured? | [Reproduction guide](../verify/README.md) |
+| Where did work stop? | [Progress and next experiment](Progress.md) |
+| How should I record a new result? | [Study template](Study-template.md) |
+
+Open the **repository root** as the vault. Relative Markdown links work here and on GitHub. The source, notes, citations and retained evidence share a revision. Keep local workspace configuration and private observations out of Git. Begin a new experiment by copying the [template](Study-template.md) to a new note, linking it from the catalog and recording its status in [Progress](Progress.md).
+
+These are engineering notes for learning and replication. They have not been peer reviewed, are not for submission and make no claim to a comprehensive literature review.

@@ -1,0 +1,5 @@
+Deliberate fault in embedded/matrix.json in a disposable copy
+Changed '"unicorn": "2.1.4",' to '"unicorn": "",'
+python3 -B verify/check.py
+FAIL system exited 1 as expected
+Validation stopped. Incomplete tool version records

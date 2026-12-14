@@ -1,0 +1,15 @@
+Deliberate fault in transformer/model.py in a disposable copy
+Changed 'return forward(w, q, events)[0]' to 'return 0.0'
+python3 -B transformer/run.py
+FAIL recall exited 1 as expected
+Traceback (most recent call last):
+  File "transformer/run.py", line 165, in <module>
+    report = experiment()
+  File "transformer/run.py", line 129, in experiment
+    require(results["transformer"] == len(test) and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            results["uniform_attention"] < len(test), "expected recall advantage lost")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "transformer/run.py", line 22, in require
+    raise ValueError(why)
+ValueError: expected recall advantage lost

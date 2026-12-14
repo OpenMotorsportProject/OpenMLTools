@@ -49,7 +49,7 @@ Comparing positive-denominator fractions by cross multiplication avoids rounding
 | [Rust 2021](classify.rs) | A predictor closure over the fitted class totals and borrowed training rows |
 | [Lean 4](Classify.lean) | Unbounded integer arithmetic and merge sort with earlier rows first |
 
-The runner uses the Python standard library. Set `CC`, `CXX`, `RUSTC` or `LEAN` to override the compiler executables. Pass `--python-only` for a quick check without compilers. The four host programs accept a trusted whitespace-separated batch stream until EOF. Each batch starts with training and query counts. Each training line has four integer features followed by a class index. Query lines omit the label. Output order is centroid, 1-NN, 3-NN. The five-port check tests these inputs and does not establish a theorem or on-device performance.
+The runner uses the Python standard library. Set `CC`, `CXX`, `RUSTC` or `LEAN` to override the compiler executables. Pass `--python-only` for a quick check without compilers. The four host programs accept a trusted batch stream until EOF. Use one record per line and one space between fields, including for Lean. Each batch starts with training and query counts. Each training line has four integer features followed by a class index. Query lines omit the label. Output order is centroid, 1-NN, 3-NN. The five-port check tests these inputs and does not establish a theorem or on-device performance.
 
 ## Sources and scope
 

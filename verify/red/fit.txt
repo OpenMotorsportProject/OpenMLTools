@@ -1,0 +1,16 @@
+Deliberate fault in experiments/validate.py in a disposable copy
+Changed 'slope = sxy / sxx' to 'slope = sxx / sxy'
+python3 -B experiments/validate.py
+FAIL fit exited 1 as expected
+Traceback (most recent call last):
+  File "experiments/validate.py", line 322, in <module>
+    main()
+    ~~~~^^
+  File "experiments/validate.py", line 312, in main
+    require((HERE / name).read_text(encoding="ascii") == text,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"Drift in {name}. Inspect inputs and computations before regenerating.")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "experiments/validate.py", line 28, in require
+    raise ValueError(message)
+ValueError: Drift in results.json. Inspect inputs and computations before regenerating.

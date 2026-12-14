@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the revision you used and the original works and data linked by that example."
+title: "OpenMLTools"
+type: software
+authors:
+  - name: "OpenMotorsportProject contributors"
+repository-code: "https://github.com/OpenMotorsportProject/OpenMLTools"
+license: MIT
+abstract: "Educational machine learning examples with five language implementations, published numerical comparisons, and microcontroller assembly. Third-party inputs retain their own terms."

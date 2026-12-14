@@ -1,0 +1,5 @@
+Deliberate fault in iris/classify.py in a disposable copy
+Changed 'max(classes, key=votes.count)' to 'votes[0]'
+python3 -B iris/run.py
+FAIL iris exited 1 as expected
+Iris replay failed: Python, control at position 151: expected (1, 2, 0), got (1, 2, 2)

@@ -1,0 +1,5 @@
+Deliberate fault in core/models.py in a disposable copy
+Changed '3*x - 2*y + 1 > 0' to '3*x - 2*y + 1 >= 0'
+python3 -B core/check.py
+FAIL numeric exited 1 as expected
+core check failed: Python (-3, -4, -4) centroid: got 1, expected 0

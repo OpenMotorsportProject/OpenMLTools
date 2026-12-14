@@ -9,3 +9,5 @@ __pycache__/
 *.olean
 *.ilean
 .lake/
+.obsidian/*
+!.obsidian/app.json

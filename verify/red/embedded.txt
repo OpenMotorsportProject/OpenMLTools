@@ -1,0 +1,17 @@
+Deliberate fault in embedded/classify.c in a disposable copy
+Changed 'return margin > 0;' to 'return margin >= 0;'
+python3 -B embedded/matrix.py check
+FAIL embedded exited 1 as expected
+Traceback (most recent call last):
+  File "embedded/matrix.py", line 230, in <module>
+    main()
+    ~~~~^^
+  File "embedded/matrix.py", line 211, in main
+    inspect(mode == "replay")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "embedded/matrix.py", line 181, in inspect
+    require(data["sources"] == sources(), "sources changed, rebuild before publishing evidence")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "embedded/matrix.py", line 31, in require
+    raise ValueError(message)
+ValueError: sources changed, rebuild before publishing evidence
