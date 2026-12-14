@@ -1,0 +1,19 @@
+ts	id	event	commit	hash	note	result
+2026-12-14T23:21:20Z	numeric	add	544a4a9	4004d4d367d53b51	Five ports return 42 finite oracle-matched values per fixture, including tiny probabilities.	unchecked
+2026-12-14T23:21:51Z	fit	add	544a4a9	7efb5a442785193f	Updating regression sufficient statistics reproduces the ten archived NIST comparisons and Iris checks.	unchecked
+2026-12-14T23:21:52Z	invalid	add	544a4a9	6be6e4c66b674bb1	Corrupt output rows are rejected, including a zero replacing a representable probability.	unchecked
+2026-12-14T23:21:53Z	recall	add	544a4a9	6f1f92d5d1c1c48e	Retraining recovers the stored model and all five implementations match each of the 1536 finite queries.	unchecked
+2026-12-14T23:21:54Z	embedded	add	544a4a9	bc5248393ffa33d8	The 15 archived builds match the source and listing hashes and the output digest of the full signed-byte grid.	unchecked
+2026-12-14T23:22:33Z	numeric	run	544a4a9	4004d4d367d53b51	exit 0, 18.1 s	holds
+2026-12-14T23:22:51Z	fit	run	544a4a9	7efb5a442785193f	exit 0, 0.9 s	holds
+2026-12-14T23:22:52Z	invalid	run	544a4a9	6be6e4c66b674bb1	exit 0, 0.9 s	holds
+2026-12-14T23:22:53Z	recall	run	544a4a9	6f1f92d5d1c1c48e	exit 0, 28.4 s	holds
+2026-12-14T23:23:22Z	embedded	run	544a4a9	bc5248393ffa33d8	exit 0, 0.9 s	holds
+2026-12-14T23:23:52Z	iris	add	544a4a9	832e3c3c52c261ba	All five trained ports predict the same 450 held-out labels and pass five controls.	unchecked
+2026-12-14T23:25:20Z	numeric	run	5b48a00	940fa10c348dabe3	exit 0, 17.6 s	holds
+2026-12-14T23:25:39Z	numeric	sync	5b48a00	940fa10c348dabe3	Reviewed 743-case grid guard, including signed half-units and two distinct learning transitions.	holds
+2026-12-14T23:25:40Z	invalid	run	5b48a00	5e1c121a7c941593	exit 0, 0.5 s	holds
+2026-12-14T23:25:42Z	invalid	sync	5b48a00	5e1c121a7c941593	Reviewed negative controls and unchanged Python-only output checks.	holds
+2026-12-14T23:27:12Z	iris	run	5b48a00	832e3c3c52c261ba	exit 0, 13.5 s	holds
+2026-12-14T23:29:56Z	system	add	5b48a00	7076bb6254d0a7e6	With the documented toolchain, the integrated offline checks finish within per-command timeouts and reject incomplete records.	unchecked
+2026-12-14T23:30:21Z	system	run	3e25369	7076bb6254d0a7e6	exit 0, 23.9 s	holds
