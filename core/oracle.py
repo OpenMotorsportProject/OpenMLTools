@@ -1,4 +1,4 @@
-"""Alternative calculations for the finite, signed-integer study in README.md."""
+"""Alternative calculations for the finite test grid in README.md."""
 
 from math import copysign, dist, exp, fsum, hypot, log, sqrt, tanh
 from statistics import fmean, linear_regression, median, pstdev, pvariance

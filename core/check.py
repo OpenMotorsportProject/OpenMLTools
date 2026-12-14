@@ -18,8 +18,11 @@ HERE = Path(__file__).resolve().parent
 CASES = list(itertools.product(range(-4, 5), repeat=3)) + [
     (-128, -128, -128), (127, 127, 127), (-128, 127, 0), (127, -128, 1),
     (-128, 127, -128), (127, -128, 127), (-85, -127, 1), (83, 125, -1),
+    (0.5, 1, -0.5), (-0.5, -1, 0.5), (1, 0.5, 0.5),
+    (-1, -0.5, 1.5), (-0.5, 0, 0), (0.5, 0.5, 0.5),
 ]
 EXACT = {"centroid", "knn", "stump", "tree", "forest", "boost"}
+PROBABILITY = {"sigmoid", "logistic", "softmax", "naive_bayes"}
 
 
 def compare(name, actual, expected, case):
@@ -27,21 +30,23 @@ def compare(name, actual, expected, case):
         raise ValueError(f"{name} {case}: wrong column count {len(actual)}")
     for got, (key, want) in zip(actual, expected.items()):
         good = got == want if key in EXACT else math.isclose(
-            got, want, rel_tol=2e-12, abs_tol=2e-13)
+            got, want, rel_tol=2e-12, abs_tol=0 if key in PROBABILITY else 2e-13)
         if not math.isfinite(got) or not good:
             raise ValueError(f"{name} {case} {key}: got {got}, expected {want}")
 
 
 def negative_controls():
-    row = reference(-1, -1, 0)
-    for bad in ([], [math.nan], [math.inf], [0], [1]):
+    for key, value in (("total", None), ("mean", math.nan), ("mean", math.inf),
+                       ("total", 0), ("centroid", 1), ("softmax", 0)):
+        case = (-128, 127, -128) if key == "softmax" else (-1, -1, 0)
+        row = reference(*case)
         edited = dict(row)
-        if bad:
-            edited["centroid" if bad != [0] else "total"] = bad[0]
+        if value is None:
+            del edited[key]
         else:
-            del edited["total"]
+            edited[key] = value
         try:
-            compare("negative control", list(edited.values()), row, (-1, -1, 0))
+            compare("negative control", list(edited.values()), row, case)
         except ValueError:
             continue
         raise RuntimeError(f"Accepted corrupted row {edited}")
@@ -92,9 +97,11 @@ def main():
     if args.python_only:
         return
     data = "".join(f"{x} {y} {z}\n" for x, y, z in CASES)
+    # The Lean input protocol uses integer half-units for lossless decimal input.
+    halves = "".join(" ".join(str(int(2*v)) for v in row) + "\n" for row in CASES)
     with tempfile.TemporaryDirectory() as folder:
         for name, cmd in ports(Path(folder)):
-            lines = run(cmd, data)
+            lines = run(cmd, halves if name == "Lean" else data)
             if len(lines) != len(CASES):
                 raise ValueError(f"{name} returned {len(lines)} rows, expected {len(CASES)}")
             for row, line, want in zip(CASES, lines, expected):

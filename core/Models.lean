@@ -65,6 +65,6 @@ def main : IO Unit := do
     if line.isEmpty then break
     let fields := line.trimAscii.toString.splitOn " "
     let [x, y, z] := fields.mapM String.toInt? |>.getD []
-      | throw (IO.userError "expected three integers")
-    let values := evaluate x.toFloat y.toFloat z.toFloat
+      | throw (IO.userError "expected three integer half-units")
+    let values := evaluate (x.toFloat / 2) (y.toFloat / 2) (z.toFloat / 2)
     IO.println (String.intercalate " " (values.toList.map fun v => toString v.toBits))

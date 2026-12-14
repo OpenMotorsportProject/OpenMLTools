@@ -1,0 +1,625 @@
+{
+  "versions": {
+    "unicorn": "2.1.4",
+    "pyelftools": "0.32",
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (GCC) 16.2.0",
+    "clang": "Homebrew clang version 23.1.7",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "riscv32-esp-elf-gcc": "riscv32-esp-elf-gcc (crosstool-NG esp-15.2.0_20251204) 15.2.0"
+  },
+  "sources": {
+    "classify.c": "25bfbb29a165fdb3dd78321a2a5ba4f3acf6e9c75c952f271c6f757651abaf68",
+    "classify.rs": "c6ee77ad956e6ef1e17370a927b523629772ff24403334280b816d899680012b",
+    "matrix.py": "a1c0382d5a7a119c090117e522d0b7ab14d6be69e5b10040d817d632c8e36d13"
+  },
+  "builds": {
+    "STM32F103C8/gcc": {
+      "commands": [
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m3/gcc.s",
+      "assembly_sha256": "0a0a28e29da845e16fce0c8f80eccb69ad8236a6d9605bd794294a99638c98d4",
+      "function_hex": "00eb4000b0eb410facbf012000207047",
+      "function_bytes": 16,
+      "function_sha256": "1481a2bb76124b88aba585f9dcfb0423698482a97fbe6568331c62fc6994a7b9",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "STM32F103C8/clang": {
+      "commands": [
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m3/clang.s",
+      "assembly_sha256": "1ec4a9b351f4266d043df8a3aebf98de59b0dab5c64f482479e4b3a66f1b245d",
+      "function_hex": "00eb4000a0eb410040f27e2188424ff0000038bf01207047",
+      "function_bytes": 24,
+      "function_sha256": "40ec670f6fc47548e877c59d8d334871ebc38c9f5393b5216d1346507aed4a1d",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "STM32F103C8/rustc": {
+      "commands": [
+        [
+          "rustc",
+          "--edition=2024",
+          "--target",
+          "thumbv7m-none-eabi",
+          "--crate-type=lib",
+          "-C",
+          "panic=abort",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "target-cpu=cortex-m3",
+          "--emit=asm",
+          "classify.rs",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m3/rustc.s",
+      "assembly_sha256": "6dc6e5b776b2f04a8c3d5d7bc76197d62f835b889315bf97c0f94741d7ea3887",
+      "function_hex": "80b56f4600eb4000a0eb410040f27e2188424ff0000038bf012080bd",
+      "function_bytes": 28,
+      "function_sha256": "94c05ce86b2a0204e5e46a34026e9c90bf91e99f00d255d35563cee63c318de6",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "ESP32-C3/gcc": {
+      "commands": [
+        [
+          "riscv32-esp-elf-gcc",
+          "-march=rv32imc",
+          "-mabi=ilp32",
+          "-mno-relax",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "riscv32-esp-elf-gcc",
+          "-march=rv32imc",
+          "-mabi=ilp32",
+          "-mno-relax",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/rv32imc/gcc.s",
+      "assembly_sha256": "9c002ec4bc1b1a0effa65de607d9f44dbb9119a1423c6c3505f1951e8362a046",
+      "function_hex": "9317150086053e953325b500134515008280",
+      "function_bytes": 18,
+      "function_sha256": "9a64f0a29029078727d4e088cc2fb2b5fa894e5cfa50886d47072f1501b5ce53",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "ESP32-C3/clang": {
+      "commands": [
+        [
+          "clang",
+          "--no-default-config",
+          "--target=riscv32-unknown-elf",
+          "-march=rv32imc",
+          "-mabi=ilp32",
+          "-mno-relax",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=riscv32-unknown-elf",
+          "-march=rv32imc",
+          "-mabi=ilp32",
+          "-mno-relax",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/rv32imc/clang.s",
+      "assembly_sha256": "92f188a432a654e55631103cd23a90520985486d38d9565b799740f67b10db9e",
+      "function_hex": "13161500329586050d8d1335e5278280",
+      "function_bytes": 16,
+      "function_sha256": "999587f10f0a4ad11a216598388c7948c73a7a8b189b72f22767f17a15dd69f7",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "ESP32-C3/rustc": {
+      "commands": [
+        [
+          "rustc",
+          "--edition=2024",
+          "--target",
+          "riscv32imc-unknown-none-elf",
+          "--crate-type=lib",
+          "-C",
+          "panic=abort",
+          "-C",
+          "opt-level=2",
+          "--emit=asm",
+          "classify.rs",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=riscv32-unknown-elf",
+          "-march=rv32imc",
+          "-mabi=ilp32",
+          "-mno-relax",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/rv32imc/rustc.s",
+      "assembly_sha256": "b8b0dc236d290c11990cbf310b2e78662a22300c6af97446866b4b85410630c3",
+      "function_hex": "13161500329586050d8d1335e5278280",
+      "function_bytes": 16,
+      "function_sha256": "999587f10f0a4ad11a216598388c7948c73a7a8b189b72f22767f17a15dd69f7",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "RP2040/gcc": {
+      "commands": [
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m0plus/gcc.s",
+      "assembly_sha256": "85ef866fb0280eded2dbce352867860bacf11c31c1dc53ca3789a9d8bb6137ad",
+      "function_hex": "43001b184a00d817c90f934248417047",
+      "function_bytes": 16,
+      "function_sha256": "0072a4c1fe4020c9b0d3902b72a0b73323c104b03958c9f5e36f222e55a29249",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "RP2040/clang": {
+      "commands": [
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m0plus/clang.s",
+      "assembly_sha256": "ee328130ccdf3e8a30af46dd04f0de0623ad3f3c39369e076141c3ac16e7c06c",
+      "function_hex": "032242434800101a0349884201d30020704701207047c0467e020000",
+      "function_bytes": 28,
+      "function_sha256": "72709b9020477b767d2aedf552e4557a30a23a66e0978ad6b689471769dac7f0",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "RP2040/rustc": {
+      "commands": [
+        [
+          "rustc",
+          "--edition=2024",
+          "--target",
+          "thumbv6m-none-eabi",
+          "--crate-type=lib",
+          "-C",
+          "panic=abort",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "target-cpu=cortex-m0plus",
+          "--emit=asm",
+          "classify.rs",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m0plus/rustc.s",
+      "assembly_sha256": "aba194f36e84c2544ac875788ff9aab07f88c64d1a1700a51627c5d2697fbf09",
+      "function_hex": "80b500af032242434800101a0349884201d3002080bd012080bdc0467e020000",
+      "function_bytes": 32,
+      "function_sha256": "e38a3d82506afeb1e5a7594b5bae767a090c8f704da7723ac19297e729cca313",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "nRF52840/gcc": {
+      "commands": [
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m4/gcc.s",
+      "assembly_sha256": "a22eb037dab8a756bf34c2e4daa514070a04e350bcb47c9b9cfc441bab4cecb0",
+      "function_hex": "00eb4000b0eb410facbf012000207047",
+      "function_bytes": 16,
+      "function_sha256": "1481a2bb76124b88aba585f9dcfb0423698482a97fbe6568331c62fc6994a7b9",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "nRF52840/clang": {
+      "commands": [
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m4/clang.s",
+      "assembly_sha256": "d30798fd287fd6d7e953596c1d3905fb56dffb2c1fca6b12a7980d2b62d97055",
+      "function_hex": "00eb4000a0eb410040f27e2188424ff0000038bf01207047",
+      "function_bytes": 24,
+      "function_sha256": "40ec670f6fc47548e877c59d8d334871ebc38c9f5393b5216d1346507aed4a1d",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "nRF52840/rustc": {
+      "commands": [
+        [
+          "rustc",
+          "--edition=2024",
+          "--target",
+          "thumbv7em-none-eabihf",
+          "--crate-type=lib",
+          "-C",
+          "panic=abort",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "target-cpu=cortex-m4",
+          "--emit=asm",
+          "classify.rs",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m4/rustc.s",
+      "assembly_sha256": "5eeb40632e7ff88cc3736191449d720c4a4d117164cd73fa937b0a142fefa35b",
+      "function_hex": "80b56f4600eb4000a0eb410040f27e2188424ff0000038bf012080bd",
+      "function_bytes": 28,
+      "function_sha256": "94c05ce86b2a0204e5e46a34026e9c90bf91e99f00d255d35563cee63c318de6",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "ATSAMD21G18A/gcc": {
+      "commands": [
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "arm-none-eabi-gcc",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m0plus/gcc.s",
+      "assembly_sha256": "85ef866fb0280eded2dbce352867860bacf11c31c1dc53ca3789a9d8bb6137ad",
+      "function_hex": "43001b184a00d817c90f934248417047",
+      "function_bytes": 16,
+      "function_sha256": "0072a4c1fe4020c9b0d3902b72a0b73323c104b03958c9f5e36f222e55a29249",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "ATSAMD21G18A/clang": {
+      "commands": [
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-std=c11",
+          "-ffreestanding",
+          "-O2",
+          "-S",
+          "classify.c",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m0plus/clang.s",
+      "assembly_sha256": "ee328130ccdf3e8a30af46dd04f0de0623ad3f3c39369e076141c3ac16e7c06c",
+      "function_hex": "032242434800101a0349884201d30020704701207047c0467e020000",
+      "function_bytes": 28,
+      "function_sha256": "72709b9020477b767d2aedf552e4557a30a23a66e0978ad6b689471769dac7f0",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    },
+    "ATSAMD21G18A/rustc": {
+      "commands": [
+        [
+          "rustc",
+          "--edition=2024",
+          "--target",
+          "thumbv6m-none-eabi",
+          "--crate-type=lib",
+          "-C",
+          "panic=abort",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "target-cpu=cortex-m0plus",
+          "--emit=asm",
+          "classify.rs",
+          "-o",
+          "{asm}"
+        ],
+        [
+          "clang",
+          "--no-default-config",
+          "--target=arm-none-eabi",
+          "-mcpu=cortex-m0plus",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-c",
+          "{asm}",
+          "-o",
+          "{obj}"
+        ]
+      ],
+      "assembly": "asm/cortex-m0plus/rustc.s",
+      "assembly_sha256": "aba194f36e84c2544ac875788ff9aab07f88c64d1a1700a51627c5d2697fbf09",
+      "function_hex": "80b500af032242434800101a0349884201d3002080bd012080bdc0467e020000",
+      "function_bytes": 32,
+      "function_sha256": "e38a3d82506afeb1e5a7594b5bae767a090c8f704da7723ac19297e729cca313",
+      "outputs": {
+        "calls": 65536,
+        "class_1": 32768,
+        "sha256": "9a1c628f93afcdab708b11ec58c8cc429f1a10b53a9e8d2102dab691cff662ef"
+      }
+    }
+  }
+}
