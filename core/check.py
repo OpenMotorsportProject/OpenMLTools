@@ -83,6 +83,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--python-only", action="store_true", help="quick reference check")
     args = parser.parse_args()
+    if len(CASES) != 743 or len(set(CASES)) != 743 or any(
+        not float(2*v).is_integer() for row in CASES for v in row
+    ) or not {(-128, 127, -128), (0.5, 1, -0.5), (-1, -1, 0)}.issubset(CASES):
+        raise ValueError("incomplete fixture grid or unrepresentable half-unit")
     negative_controls()
     expected = [reference(*row) for row in CASES]
     if len(expected[0]) != 42:
