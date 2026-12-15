@@ -269,6 +269,11 @@ def study(fetch):
         for method in ("target only", "frozen transfer"):
             print(f"{method:20} MAE by seed 17–21   " +
                   " ".join(f"{s[method].mae:.6f}" for s in by_seed))
+        wins = tuple(sum(row["frozen transfer"].mae < row["target only"].mae
+                         for row in sweep) for sweep in (by_phase, by_seed))
+        if wins != {"1 → 2": (5, 3), "2 → 1": (3, 1)}[name]:
+            raise ValueError(f"Bosch {name} transfer sensitivity changed")
+        print(f"Lower transfer MAE for {wins[0]}/5 support phases and {wins[1]}/5 seeds")
         bounds = [(min(v), max(v)) for v in zip(*(x for x, _ in source))]
         inside = sum(all(a <= v <= b for (a, b), v in zip(bounds, x, strict=True))
                      for x, _ in test)
