@@ -1,0 +1,24 @@
+$ python3 -B applied/run.py
+mutate applied
+files applied/attitude.py, applied/cycles.py, applied/engine.py, applied/efficiency.py, applied/math_tools.py, applied/search.py, applied/suspension.py, applied/transfer.py, applied/run.py
+planted 9 edits from the list you wrote.
+killed    9. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     9 of 9 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    applied/attitude.py:30  edit: Skip shortest arc correction.. exit 1
+  killed    applied/cycles.py:52  edit: Lose sampling phase.. exit 1
+  killed    applied/engine.py:25  edit: Confuse minutes and hours in BSFC.. exit 1
+  killed    applied/efficiency.py:59  edit: Leak later vehicle responses into the training sample.. exit 1
+  killed    applied/math_tools.py:50  edit: Reverse the polynomial slope.. exit 1
+  killed    applied/search.py:86  edit: Admit cosine ties.. exit 1
+  killed    applied/suspension.py:40  edit: Reverse velocity sign when identifying damping.. exit 1
+  killed    applied/transfer.py:21  edit: Swap nearest and quadratic predictions.. exit 1
+  killed    applied/run.py:23  edit: Require an extra nonexistent source row.. exit 1

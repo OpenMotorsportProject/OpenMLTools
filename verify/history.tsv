@@ -90,3 +90,10 @@ ts	id	event	commit	hash	note	result
 2026-12-15T01:34:27Z	integrity	add	e2552ae	392fa4329f368d9e	Verification binds each archive to the exact repository, workflow, main branch, source revision and signed manifest.	unchecked
 2026-12-15T01:34:28Z	integrity	mutate	e2552ae	392fa4329f368d9e	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/integrity.txt	killed 1 of 1
 2026-12-15T01:34:28Z	integrity	run	e2552ae	392fa4329f368d9e	exit 0, 0.5 s	holds
+2026-12-15T05:51:21Z	native	amend	d190d0a	a75a36bbfd6cc982	was {"property":"Desktop interactions preserve fitted precision and match the reference tools, reader, traces and decision grid.","covers":"desktop/src/catalog.rs,desktop/src/lab.rs,desktop/src/lib.rs,desktop/src/main.rs,desktop/src/plot.rs,desktop/src/surface.rs,desktop/src/ui.rs,desktop/src/views.rs,desktop/tests/parity.rs,desktop/tests/expected.tsv,desktop/Cargo.toml,desktop/Cargo.lock,desktop/src/guide.rs,desktop/guide/core.tsv,desktop/guide/signals.tsv,desktop/guide/classical.tsv,desktop/guide/neural.tsv,desktop/guide/edge.tsv","command":"cargo test --locked --offline --manifest-path desktop/Cargo.toml","level":"sampled"} evidence: Automotive added in 6df18c4, with 104 map trials and an exact tie test.	unchecked
+2026-12-15T05:51:22Z	applied	add	d190d0a	981b713eff069fda	Vehicle map holdouts, published fleet fits, sampled energy, simulated motion and search match the checked references and reject invalid controls.	unchecked
+2026-12-15T05:51:23Z	applied	run	d190d0a	981b713eff069fda	exit 0, 0.5 s	holds
+2026-12-15T05:51:32Z	applied	mutate	d190d0a	981b713eff069fda	killed 9, survived 0, invalid 0. 9 planted. Report in verify/mutation/applied.txt	killed 9 of 9
+2026-12-15T05:51:35Z	native	run	d190d0a	a75a36bbfd6cc982	exit 0, 3.1 s	holds
+2026-12-15T05:54:15Z	system	run	d190d0a	488f1b4c74b700bc	exit 0, 145.1 s	holds
+2026-12-15T05:56:41Z	system	sync	d190d0a	488f1b4c74b700bc	Read verify/check.py changes for the applied runner and required note links. The offline suite passed.	holds
