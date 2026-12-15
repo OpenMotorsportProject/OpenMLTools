@@ -29,9 +29,31 @@ PRIVATE = {
 }
 
 
+def preflight(selected):
+    """List all missing inputs for the chosen studies before starting an expensive fit."""
+    folders = {}
+    if "flow" in selected:
+        folders["flow"] = [Path(PRIVATE["flow"][1])]
+    if "fuel" in selected:
+        from engine_physics.ml.fuel import bosch
+        folders["fuel"] = [bosch.FOLDER/Path(file).name for file in bosch.HASHES]
+    if "compressor" in selected:
+        from engine_physics.ml.compressor.run import AUTHOR, PINS
+        folders["compressor"] = [LOCAL/"compressor"/file for file in (*PINS,*AUTHOR)]
+    missing = []
+    for study,paths in folders.items():
+        absent = [str(path.relative_to(ROOT)) for path in paths if not path.is_file()]
+        if absent:
+            missing.append(f"See engine_physics/ml/{study}/README.md for " + ", ".join(absent))
+    if missing:
+        raise ValueError("Missing local inputs. Run without --local for public controls.\n"
+                         + "\n".join(missing))
+
+
 def run(args):
     selected = [args.study] if args.study else list(TOPICS)
     if args.local:
+        preflight(selected)
         print("Replaying local datasets · no network", flush=True)
     else:
         print("Offline library · Bosch, EngineBench and compressor source files excluded", flush=True)

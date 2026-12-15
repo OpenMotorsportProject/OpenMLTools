@@ -41,6 +41,8 @@ python3 -B engine_physics/ml/flow/run.py --fetch
 
 The first command runs offline controls with a synthetic affine field, corrupted hidden values, conflicting splits, a known ridge solution and a curved field. The second explicitly downloads the [Kaggle version 1 archive](https://www.kaggle.com/api/v1/datasets/download/samueljbaker/enginebench-lsp-small?datasetVersionNumber=1), replays the measurements and releases both temporary files. Allow about 600 MB of temporary disk space. For an existing copy use `--file /path/to/LSP_r1300_p40_small.h5` instead of `--fetch`.
 
+To keep the file for the combined offline study, extract the version 1 ZIP from the link above to `engine_physics/local/flow/LSP_r1300_p40_small.h5`. Then run `python3 -B engine_physics/ml/run.py --study flow --local`. That command requires the extracted HDF5 file. It makes no network request.
+
 The [runner](run.py) checks SHA-256 `7e292d9fe5d3c227c2331e1881e8d60464a9d1080edb8bb3994f4aa0e216da6f` before indexing the contiguous arrays in this exact 408,076,480-byte file. It reads only the selected windows from `r1300_p40/cadNNN` using the pinned byte offsets and four little-endian doubles per point (x, y, u, v). A different HDF5 layout fails the digest check. The routine is specific to v1.
 
 The independent [audit](audit.py) resolves HDF5 dataset names, compares every selected patch and recomputes the regression by SVD. Run `python3 -B engine_physics/ml/flow/audit.py /path/to/LSP_r1300_p40_small.h5` with NumPy and h5py. NumPy 2.5.5 and h5py 3.16.0 agreed on all 2,441 patches, both test ratios within $10^{-9}$, selected penalty and win count.

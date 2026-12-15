@@ -33,7 +33,15 @@ python3 -B engine_physics/ml/run.py --study burn --python-only
 
 The first command runs six groups and checks their Lean declarations, dependencies and numerical examples. The second shows how to select one group and skip Lean. Choices are `fuel`, `burn`, `flow`, `air`, `compressor` and `bridge`. The default uses only the Python standard library, committed extracts, numerical fixtures and synthetic controls. In particular it checks archived compressor scores and small flow cases. Recomputing the large experiments requires the external inputs.
 
-For offline replay with the pinned [Bosch workbooks](fuel/README.md), [Oxford HDF5 file](flow/README.md) and [compressor source tables](compressor/README.md) in `engine_physics/local/`, follow the acquisition instructions in each guide, then run
+For the combined `--local` run, first place the external inputs as follows. You can limit the run to one data source with `--study`.
+
+| Source | Expected location and preparation |
+|---|---|
+| [Bosch workbooks](fuel/README.md) | `python3 -B engine_physics/ml/fuel/run.py --bosch --fetch` retains the two workbooks and their notices in `engine_physics/local/fuel/`. |
+| [Oxford EngineBench](flow/README.md) | Extract the single HDF5 member of the linked version 1 archive to `engine_physics/local/flow/LSP_r1300_p40_small.h5`. The standalone flow `--fetch` command uses temporary storage. |
+| [Compressor tables](compressor/README.md) | Copy the nine map files and seven archived predictions with their original names to `engine_physics/local/compressor/`. The standalone compressor `--fetch` command reads into memory only. |
+
+Run the following from the project root. The first command replays the central flow gap. The [edge benchmark](flow/Edge.md) has its own optional NumPy command.
 
 ```sh
 python3 -B engine_physics/ml/run.py --local

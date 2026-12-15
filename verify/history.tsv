@@ -107,3 +107,5 @@ ts	id	event	commit	hash	note	result
 2026-12-15T08:06:32Z	system	sync	8d4b114	5566606e1f8ed681	Read verify/check.py. Engine learning runs before desktop fixtures on the quick and full paths. The documentation traversal includes all ML guides and the clean Git receipt names ML. The full suite passed.	holds
 2026-12-15T08:07:30Z	engine-ml	run	4a7697d	ab3d0ef1c4ee95c3	exit 0, 14.3 s	holds
 2026-12-15T08:07:45Z	engine-ml	sync	4a7697d	ab3d0ef1c4ee95c3	Added independent weighted checks for the 27 archived primary speed lines. Tested source replay and the standard six-study runner with Lean.	holds
+2026-12-15T08:15:20Z	engine-ml	run	23370c5	dfb9899cdf0083ab	exit 0, 9 s	holds
+2026-12-15T08:15:29Z	engine-ml	sync	23370c5	dfb9899cdf0083ab	Verified nonnegative finite MAE and positive counts on all recorded scores. The combined runner names missing local datasets before fitting. The default six-group checks and Lean passed.	holds

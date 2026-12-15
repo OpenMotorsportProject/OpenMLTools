@@ -185,10 +185,37 @@ def show(results):
         print(f"{label:20} {count:4}   {a:9.6f}   {b:9.6f}")
 
 
-def recorded():
-    """Check aggregate arithmetic without distributing the original map coordinates."""
-    result = json.loads((HERE/"scores.json").read_text())
-    require(set(result["author"]) == set(PREDICTIONS), "incomplete archived comparisons")
+def check_score(row):
+    """All errors are finite, nonnegative MAEs over a positive number of points."""
+    require(isinstance(row,list) and len(row)==3, "invalid score shape")
+    require(type(row[0]) is int and row[0]>0, "invalid sample count")
+    for error in row[1:]:
+        require(type(error) in (float,int) and 0 <= error < float("inf"), "invalid MAE")
+
+
+def check_record(result):
+    names = {name for name,_,_ in MAPS}
+    require(isinstance(result,dict) and set(result)==names|{"author","EFR alternate"},
+            "incomplete map scores")
+    require(isinstance(result["author"],dict) and set(result["author"]) == set(PREDICTIONS),
+            "incomplete archived comparisons")
+    for row in result["author"].values():
+        check_score(row)
+    for name in names|{"EFR alternate"}:
+        row = result[name]
+        keys = {"lines","by_speed","interior","ends"}
+        if name in names:
+            keys |= {"efficiency","efficiency_rows"}
+        require(isinstance(row,dict) and set(row)==keys, "missing map metrics")
+        require(type(row["lines"]) is int and row["lines"]>=3 and isinstance(row["by_speed"],list),
+                "invalid speed groups")
+        for score in [row["interior"],row["ends"],*row["by_speed"]]:
+            check_score(score)
+        if name in names:
+            check_score(row["efficiency"])
+            require(type(row["efficiency_rows"]) is int and
+                    row["efficiency"][0] < row["efficiency_rows"],
+                    "empty efficiency training set")
     require(all(n > 0 and 0 <= gp < poly for n,poly,gp in result["author"].values()),
             "archived polynomial and GP ranking changed")
     require(sum(row[0] for row in result["author"].values()) == 2008, "archived row count")
@@ -211,7 +238,21 @@ def recorded():
     return result
 
 
+def recorded():
+    """Check aggregate arithmetic without distributing the original map coordinates."""
+    return check_record(json.loads((HERE/"scores.json").read_text()))
+
+
 def controls():
+    for invalid in ([0,0.,0.], [False,2,1], [4,1.,-1.], [3,float("inf"),1.],
+                    [4,1.,float("nan")], [5,"1",1.], [1,2]):
+        rejects(check_score,invalid)
+    scores = recorded()
+    name = MAPS[0][0]
+    for change in (dict(efficiency=[0,0,-1],efficiency_rows=0),
+                   dict(efficiency_rows=scores[name]["efficiency"][0]),
+                   dict(efficiency=[1,1,-1])):
+        rejects(check_record,{**scores,name:{**scores[name],**change}})
     require({ALT,*(f for _,a,b in MAPS for f in (a,b))} == set(PINS), "pin list")
     require(set(AUTHOR) == {name+"_predictions.csv" for name in PREDICTIONS}, "prediction list")
     rejects(decode,ALT,b"1,2,3\n")
