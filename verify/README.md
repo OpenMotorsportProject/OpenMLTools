@@ -4,6 +4,12 @@ From a checkout with Python 3.10 or newer, run `python3 -B verify/check.py --qui
 
 Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to add host builds, the Lean proof, six-language comparisons and deterministic transformer retraining. The runner fails on missing tools. It uses temporary compilation directories and leaves retained measurements untouched.
 
+### Reading the verification records
+
+The [property ledger](ledger.tsv) and [run history](history.tsv) record the Git revision checked out when each command began. The tool can run while files are being edited. In those rows the revision identifies the base checkout, and the coverage hash identifies the versions of the covered files that were actually checked. For example, early engine study runs against the base `8d4b114` used a working copy that already contained the new study runner. A checkout of that base alone cannot reproduce those runs.
+
+To record a reproducible source revision, commit the implementation first, run the relevant checks, then commit only the updated records. Compare the ledger's `ran_hash` and `covers_hash` with the current files using `100x verify status`. The commands in the table below also run directly without that optional ledger tool.
+
 ### Local Swarm Dashboard checks on macOS
 
 After linking this repository in **Commit history → Repositories**, opt in per checkout with `git config --local openml.swarmChecks true`. The regular full check above records its latest result under `~/Library/Application Support/Swarm Dashboard/Checks` for this checkout and commit. The record contains the commit hash, status, time and a short description. The dashboard reads it on refresh. Nothing is uploaded. The optional private PDF comparison is a separate check.

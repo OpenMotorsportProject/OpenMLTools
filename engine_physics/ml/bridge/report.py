@@ -35,13 +35,15 @@ def render(path):
         raise ValueError("missing data slot")
     data = json.dumps(payload(path),allow_nan=False,separators=(",",":"))
     page = template.replace("__STUDY_DATA__",data)
-    DEST.parent.mkdir(exist_ok=True)
+    DEST.parent.mkdir(mode=0o700, exist_ok=True)
     # Only replace an earlier generated view. Preserve personal files.
     if DEST.exists() and not DEST.read_bytes().startswith(b"<!doctype html><!-- engine holdout v1 -->"):
         raise ValueError("power.html already exists and is not a generated report")
     staging = DEST.with_name(uuid4().hex+".new")
+    # Restrict access before writing the first byte, including on regeneration.
+    fd = os.open(staging, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     try:
-        with staging.open("x", encoding="utf8") as output:
+        with os.fdopen(fd, "w", encoding="utf8") as output:
             output.write(page)
         os.replace(staging,DEST)
     finally:

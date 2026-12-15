@@ -2,7 +2,7 @@
 
 With 2,400–3,000 rpm hidden, a Gaussian process (GP) fitted only to speed and power predicts **274.84 hp at 3,000 rpm**. The simulator reports **275.1 hp**. That close point sits in a block with a **10.44 hp** mean absolute error. The same fit struggles at the boundaries of the speed range.
 
-The public [runner](run.py) checks a synthetic case offline. The following optional commands read only the hash-verified [original report format](../../Readout.md) with `pypdf`. The [view generator](report.py) creates `engine_physics/local/power.html` with the numeric curves embedded. Keep the generated file private. It opens locally with no network access.
+The public [runner](run.py) checks a synthetic case offline. The following optional commands read only the hash-verified [original report format](../../Readout.md) with `pypdf`. The [view generator](report.py) creates `engine_physics/local/power.html` with the numeric curves embedded. Keep the generated file private. It opens locally with no network access. On systems supporting POSIX permissions, the generator creates the file with read and write access for the owner only, including when replacing an earlier view.
 
 ```sh
 python3 -B engine_physics/ml/bridge/run.py
