@@ -44,17 +44,20 @@ def check_importer():
         raise AssertionError("treated missing exhaust as zero")
 
 
-def scenario(spec, r):
+def scenario_spec(spec, r):
     """Conditional forward calculation. Prescribe printed VE and both loss MEPs once."""
     k = (spec["temp_f"] - 32) * 5/9 + 273.15
     rho = spec["density"] * 0.45359237 / 0.3048**3
-    model = cycle.Spec(
+    return cycle.Spec(
         bore_m=spec["bore"] * .0254, stroke_m=spec["stroke"] * .0254, rod_m=spec["rod"] * .0254,
         cylinders=int(spec["cylinders"]), compression_ratio=spec["compression"], rpm=r.rpm,
         reference_pa=rho * cycle.Spec.gas_constant_j_kg_k * k, reference_k=k, ve=r.ve / 100,
         afr=spec["afr"], pumping_loss_pa=r.pmep * 6894.757293168, friction_loss_pa=r.fmep * 6894.757293168,
     )
-    result = cycle.simulate(model)
+
+
+def scenario(spec, r):
+    result = cycle.simulate(scenario_spec(spec, r))
     if not isclose(result.brake_power_w, result.brake_torque_nm * 2*pi*r.rpm/60, rel_tol=1e-11):
         raise AssertionError("conditional shaft balance")
     return result

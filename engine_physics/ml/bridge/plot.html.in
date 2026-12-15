@@ -1,0 +1,140 @@
+<!doctype html><!-- engine holdout v1 -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Power across a gap · OpenMLTools</title>
+<style>
+:root{color-scheme:light;--ink:#102f34;--muted:#486369;--line:#d4dfdd;--blue:#0658a4;--hot:#ae3716;--paper:#f3f6f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main,header>div{max-width:1190px;margin:auto;padding:0 clamp(16px,4vw,60px)}
+header{background:#103335;color:white;border-top:4px solid #40dba4}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.small{font:600 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header .small{color:#9ceacf}
+main{padding-block:30px 55px} h1,h2,p{margin:0}
+h1{font-size:clamp(31px,4.4vw,50px);letter-spacing:-.045em;line-height:1.1}
+h2{font-size:21px;letter-spacing:-.024em}
+p{color:var(--muted)} .lead{margin:10px 0 24px;max-width:72ch}
+select,button{font:inherit;min-height:44px;color:var(--ink);cursor:pointer}
+select{display:block;margin-top:5px;padding:8px 30px 8px 11px;background:white;width:100%;border:1px solid #9cb1ac;border-radius:6px;font-size:16px}
+label{font-size:14px;font-weight:600;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-bottom:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2.3vw,25px)}
+.legend,.heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.legend{font-size:14px;color:var(--muted);justify-content:flex-start}
+.legend span:before{content:"";display:inline-block;width:20px;margin-right:7px;border-top:3px solid var(--blue);vertical-align:middle}
+.legend .model:before{border-color:var(--hot);border-top-style:dashed}
+#chart{width:100%;display:block;height:clamp(245px,29vw,330px);margin:12px 0 4px;overflow:visible}
+#chart text{font:12px ui-monospace,monospace;fill:#4c6268}
+#group{color:var(--hot)}
+#zoom{padding:8px 14px;color:var(--blue);background:white;font-weight:600;font-size:14px;border:1px solid #aac2d4;border-radius:6px}
+#zoom[aria-pressed=true]{background:#e4f0fb}
+#zoom:focus-visible,select:focus-visible{outline:3px solid #205cf0;outline-offset:2px}
+.keylines{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.readings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;font-variant-numeric:tabular-nums}
+.readings div{padding:11px 14px;background:var(--paper);border-radius:6px}
+.readings strong{display:block;font-size:15px;margin-bottom:4px}
+.readings span{display:block;color:var(--blue);font-size:15px}
+.readings span+span{color:var(--hot)}.readings small{color:var(--muted);font-size:13px}
+#access{margin-top:14px;font-size:14px}
+section+section{margin-top:20px}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:15px 0}
+th,td{text-align:right;padding:10px;border-top:1px solid var(--line);font-size:15px}
+th{color:var(--muted);font-size:14px}td:first-child,th:first-child{text-align:left}
+tr.picked{background:#e7f7ef}tr.picked td:first-child{font-weight:700}
+td:first-child{font-weight:500}td small{display:block;color:var(--muted)}
+footer{margin-top:18px;font-size:14px;max-width:86ch}
+@media(max-width:895px){.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}}
+@media(max-width:680px){main{padding-block:24px}.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.controls label:first-child{grid-column:1/-1}select{font-size:14px;padding:6px 2px 6px 5px}
+.readings{grid-template-columns:repeat(2,minmax(0,1fr))}.readings div{padding:7px}.readings span,.readings strong{font-size:13px}
+td,th{padding:8px 4px;font-size:13px}th{font-size:12px}.small{font-size:12px}.legend{font-size:13px}.lead{margin-bottom:14px}}
+@media(max-width:410px){.controls{grid-template-columns:minmax(0,1fr)}main{padding-inline:10px}td,th{padding:7px 2px}td:first-child{max-width:88px}}
+</style>
+</head>
+<body>
+<header><div><span class="brand"><svg aria-hidden="true" viewBox="0 0 36 24" width="36" height="24"><path d="M1 17H9L15 6 22 20 28 10H35" fill="none" stroke="#9ceacf" stroke-width="3"/></svg>OpenMLTools</span>
+<span class="small">Engine physics / Private study</span></div></header>
+<main>
+<h1>Power across a gap</h1>
+<p class="lead">Hide four speeds from a Dynomation 6 simulation. Fit the other 24, then compare the estimates with the hidden power values. Change the block to test the ends of the curve.</p>
+<div class="controls">
+<label>Power estimate<select id="method"><option>Linear power</option><option selected>Gaussian process · power</option><option>Gaussian process · net work</option><option>Fixed heat scale</option><option>Gaussian process · heat scale</option></select></label>
+<label>Hidden speeds (rpm)<select id="block"></select></label>
+<label>Kernel length (rpm)<select id="length"><option>400</option><option selected>800</option><option>1200</option></select></label>
+</div>
+<section class="panel">
+<div class="heading"><h2 id="axis">Flywheel power (hp)</h2><div class="keylines"><div class="legend" id="key"><span>Reported</span><span class="model">Estimated in gap</span></div><button id="zoom" aria-pressed="false">Show errors</button></div></div>
+<svg id="chart" role="img" aria-label="Power versus engine speed, with estimates over the shaded speed interval"></svg>
+<div class="heading"><strong id="group"></strong><span id="mean" aria-live="polite"></span></div>
+<div id="readings" class="readings"></div>
+<p id="access"></p>
+</section>
+<section class="panel">
+<h2>Error across all seven speed blocks</h2><p>Mean absolute error in hp. The kernel length changes all three Gaussian process (GP) fits.</p>
+<table><thead><tr><th scope="col">Method</th><th scope="col">Interior<br>20 rows</th><th scope="col">Ends<br>8 rows</th><th scope="col">All<br>28 rows</th></tr></thead><tbody id="scores"></tbody></table>
+<p>Read across a row to compare the interior and the two ends. The first three estimates use speed and fixed engine specifications. The heat models also use printed volumetric efficiency and loss pressures. These extra inputs can carry information about the answer.</p>
+</section>
+<footer><p>Each shaded block is held out as a unit. The fixed model needs no fit. The shaded region at either end requires extrapolation. Errors describe this simulated sweep only. The effective heat scale absorbs errors in filling, fuel heat, timing and losses.</p></footer>
+</main>
+<script>
+const data=__STUDY_DATA__;
+const get=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US"), ids=[0,1,2,3]
+const block=get("block"), method=get("method"), lengthPicker=get("length"), svg=get("chart")
+for(let i=0;i<28;i+=4)block.add(new Option(fmt(data.rpm[i])+" – "+fmt(data.rpm[i+3]),i))
+block.value=4
+function update(){
+  const k=method.selectedIndex, first=Number(block.value), indices=ids.map(i=>first+i)
+  const zoomed=get("zoom").getAttribute("aria-pressed")==="true"
+  const selected=data.fits[lengthPicker.value], ys=selected.values.map(v=>v[k]), err=i=>ys[i]-data.actual[i]
+  const avg=indices.reduce((s,i)=>s+Math.abs(err(i)),0)/4
+  const w=svg.clientWidth,h=svg.clientHeight
+  if(w<100||h<100)return
+  const yTop=Math.max(...data.actual, ...indices.map(i=>ys[i]))
+  const step=Math.max(50,Math.ceil(yTop/250)*50)
+  const x=i=>42+(w-60)*i/27,y=p=>h-32-(h-53)*p/(5*step)
+  function path(points,values){return points.map(i=>x(i)+","+y(values[i])).join(" ")}
+  let drawing='<rect x="'+x(first-.4)+'" y="10" width="'+(x(3.8)-x(0))+'" height="'+(h-42)+'" rx="3" fill="#fff1df"/>'
+  for(let j=0;j<=5;j++)drawing+='<path stroke="#dbe3e1" d="M39 '+y(j*step)+'H'+(w-10)+'"/><text text-anchor="end" x="35" y="'+(y(j*step)+4)+'">'+j*step+'</text>'
+  const ticks=w<450?[0,9,18,27]:[0,4,8,12,16,20,24,27]
+  for(let i of ticks)drawing+='<text text-anchor="middle" x="'+x(i)+'" y="'+(h-10)+'">'+data.rpm[i]+'</text>'
+  drawing+='<polyline stroke="#0658a4" stroke-width="2.5" fill="none" points="'+path(data.rpm.map((_,i)=>i),data.actual)+'"/>'
+  for(let i=0;i<28;i++)drawing+='<circle cx="'+x(i)+'" cy="'+y(data.actual[i])+'" r="3.4" fill="white" stroke="#0658a4" stroke-width="2"/>'
+  drawing+='<polyline stroke="#ae3716" stroke-dasharray="5 4" stroke-width="2.5" fill="none" points="'+path(indices,ys)+'"/>'
+  for(let i of indices)drawing+='<rect x="'+(x(i)-3.7)+'" y="'+(y(ys[i])-3.7)+'" width="7.4" height="7.4" fill="#ae3716"/>'
+  if(zoomed){
+    const ymax=Math.max(1,...indices.map(i=>Math.abs(err(i))))
+    const tick=Math.max(1,Math.ceil(ymax/2))
+    const X=i=>44+(w-54)*(i-first+.5)/4
+    const Y=p=>(h-23)/2-(h-75)*p/(4*tick)
+    const width=Math.min(76,(w-60)/7)
+    drawing=""
+    for(let j=-2;j<=2;j++)drawing+='<path stroke="'+(j===0?'#4c6268':'#dbe3e1')+'" d="M41 '+Y(j*tick)+'H'+(w-10)+'"/><text text-anchor="end" x="35" y="'+(Y(j*tick)+4)+'">'+j*tick+'</text>'
+    for(const i of indices){
+      const v=err(i)
+      drawing+='<rect fill="#ae3716" x="'+(X(i)-width/2)+'" y="'+Math.min(Y(0),Y(v))+'" width="'+width+'" height="'+Math.abs(Y(v)-Y(0))+'" rx="2"/><text text-anchor="middle" x="'+X(i)+'" y="'+(Y(v)+(v<0?16:-7))+'">'+v.toFixed(2)+'</text><text text-anchor="middle" x="'+X(i)+'" y="'+(h-8)+'">'+data.rpm[i]+'</text>'
+    }
+  }
+  get("axis").textContent=zoomed?"Model minus report (hp)":"Flywheel power (hp)"
+  get("key").style.display=zoomed?"none":"flex"
+  get("zoom").textContent=zoomed?"Show power":"Show errors"
+  svg.setAttribute("aria-label",zoomed?"Signed power errors for the four speeds, in horsepower":"Power versus rpm with the hidden speeds shaded")
+  svg.innerHTML=drawing
+  get("group").textContent=block.selectedOptions[0].text+" rpm"
+  get("mean").textContent="Mean absolute error  "+avg.toFixed(2)+" hp"
+  get("readings").innerHTML=indices.map(i=>'<div><strong>'+fmt(data.rpm[i])+' rpm</strong><span>Report '+data.actual[i].toFixed(1)+'</span><span>Model '+ys[i].toFixed(2)+'</span><small>Error '+(err(i)>0?"+":"")+err(i).toFixed(2)+' hp</small></div>').join("")
+  get("access").textContent=["Straight line between the closest training speeds, or extended from the nearest pair at the ends.","The Gaussian process fits power against speed.","The Gaussian process fits net work per cycle per cylinder. Shaft speed converts work back to power.","Fixed heat scale 0.85. The model uses the reported filling and losses at the hidden speeds.","The model learns an effective heat scale from training speeds and uses reported filling and losses at the hidden speeds."][k]
+  const names=["Linear power","GP power","GP net work","Fixed heat","GP heat scale"]
+  get("scores").innerHTML=selected.scores.map((r,i)=>'<tr class="'+(i===k?"picked":"")+'"><td>'+names[i]+'</td>'+r.map(v=>'<td>'+v.toFixed(2)+'</td>').join("")+'</tr>').join("")
+}
+for(const el of [block,method,lengthPicker])el.addEventListener("change",update)
+get("zoom").addEventListener("click",event=>{
+  const button=event.currentTarget
+  button.setAttribute("aria-pressed",button.getAttribute("aria-pressed")==="true"?"false":"true")
+  update()
+})
+new ResizeObserver(update).observe(svg)
+update()
+</script></body></html>
