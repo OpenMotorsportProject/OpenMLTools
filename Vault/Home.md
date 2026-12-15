@@ -8,6 +8,7 @@ tags: [openmltools, index]
 
 | Question | Next note |
 |---|---|
+| Can a model predict a missing engine speed? | [Engine ML studies](../engine_physics/ml/README.md) and [private power comparison](../engine_physics/ml/bridge/README.md) |
 | What turns cylinder pressure into torque? | [Engine physics](../engine_physics/README.md), [readout audit](../engine_physics/Readout.md) and [Lean proof inventory](../engine_physics/Equations.md#verification) |
 | Where can I change inputs and compare predictions? | [Native Rust app](../desktop/README.md) with signal, attention and quantization views |
 | Which tools have runnable examples? | [Learning path](Catalog.md) and [111-tool index](Tools.md) |

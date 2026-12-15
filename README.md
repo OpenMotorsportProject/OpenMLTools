@@ -17,6 +17,8 @@ python3 -B applied/run.py --find battery
 
 [Start with a cylinder](engine_physics/README.md) and follow charge, pressure, work and losses to the crankshaft. The separate Python and Lean project also [tests two fuel consumption formulas](engine_physics/Readout.md) against a locally supplied simulation report. Run `python3 -B engine_physics/run.py` for the public checks and Lean proofs or add `--python-only` for the numerical controls.
 
+[Engine machine learning studies](engine_physics/ml/README.md) test fuel maps, charge flow, heat release, optical flow, compressor predictions and withheld power across an engine sweep. Run `python3 -B engine_physics/ml/run.py` for the offline studies and their Lean checks. The [private report explorer](engine_physics/ml/bridge/README.md) can compare predicted and reported power without uploading the PDF.
+
 ## Try the native Rust app
 
 Explore **153 interactive examples** on macOS, Windows or Linux. Compare filters on the same noisy signal, change attention weights and see where int8 rounding flips an Iris prediction. With Rust 1.95 or newer and the [desktop prerequisites](desktop/README.md), run from the repository root.
@@ -96,5 +98,7 @@ Open this checkout's root folder as an **Obsidian vault** and start at [Home](Va
 Cite the revision you used with [CITATION.cff](CITATION.cff), plus the relevant papers and datasets linked in each example. Original code and notes use [MIT](LICENSE). The [Iris measurements](experiments/data/iris.csv) and [derived predictions](experiments/predictions.csv) include UCI data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the [credit and transformation notes](experiments/README.md#inputs-and-method-references) with those files. NIST raw observations are not redistributed.
 
 The [signal studies](studies/signals/README.md) separately credit the NOAA Global Monitoring Laboratory monthly CO₂ observations and the ranking derived from Fawcett’s published ROC example. The MIT grant applies only to our original contributions.
+
+The [ETRF bench extract](engine_physics/ml/burn/etrf.csv) uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve [Ferrari et al. attribution and changes](engine_physics/ml/burn/README.md#data-credit-and-extraction). Keep the [Honda extract and EPA credit](engine_physics/ml/air/README.md#filling-from-steady-data) together. The external Bosch, EngineBench and compressor tables retain their respective terms.
 
 Retain the [R. Quinlan Auto MPG credit and CC BY 4.0 notice](applied/Efficiency.md#data-credit) and the [EPA source and transformation notes](applied/README.md#follow-the-evidence) with their respective inputs.

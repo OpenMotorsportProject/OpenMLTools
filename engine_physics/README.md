@@ -22,6 +22,10 @@ For the private case only, use the original PDF and `pypdf` (tested with 7.3.1).
 python3 -B engine_physics/run.py --report "$HOME/Desktop/sim_sample.pdf" --rpm 3000
 ```
 
+## Test the model on withheld data
+
+The [machine learning experiments](ml/README.md) cover the six papers, companion data and a [power study](ml/bridge/README.md) using the optional report. Run `python3 -B engine_physics/ml/run.py` for the separate study suite. It checks the new Lean modules. The original engine command above continues to check the four core modules independently.
+
 ## Follow the calculation
 
 | Question | Implementation and evidence |

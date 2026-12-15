@@ -89,13 +89,22 @@ def probes(case=None):
 
 
 def check(case=None):
+    check_modules([(HERE / (name + ".lean"), comparisons)
+                   for name, comparisons in probes(case).items()])
+
+
+def check_modules(modules):
+    """Verify one named Lean namespace per file with nonempty numerical probes."""
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     expected = (HERE.parent / "lean-toolchain").read_text().strip().split(":v")[-1]
     version = subprocess.check_output([lean, "--version"], text=True, cwd=HERE, timeout=30)
     if f"version {expected}," not in version:
         raise ValueError(f"expected Lean {expected}, got {version.strip()}")
-    for name, comparisons in probes(case).items():
-        source = (HERE / (name + ".lean")).read_text(encoding="utf8")
+    for path, comparisons in modules:
+        name = path.stem
+        if not comparisons:
+            raise ValueError(f"missing Python comparisons for {name}")
+        source = path.read_text(encoding="utf8")
         names = re.findall(r"^theorem (\w+)", source, re.M)
         if not names or re.search(r"^\s*(?:axiom|sorry|admit)\b", source, re.M):
             raise ValueError(f"unexpected proof declaration in {name}")

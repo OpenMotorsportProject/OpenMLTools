@@ -101,3 +101,9 @@ ts	id	event	commit	hash	note	result
 2026-12-15T07:10:57Z	system	sync	abbabfa	09dd2f1331d498ec	Reviewed verify/check.py for the offline engine solver, Lean verification and required linked notes. Full offline check passed.	holds
 2026-12-15T07:17:34Z	system	run	2b7495a	4ca2fa08c199b41a	exit 0, 29.4 s	holds
 2026-12-15T07:18:04Z	system	sync	2b7495a	4ca2fa08c199b41a	Reviewed the opt-in Swarm receipt writer. The full suite passed. Quick checks and dirty revisions cannot publish a result.	holds
+2026-12-15T08:04:06Z	engine-ml	add	8d4b114	aac91e6321cc50a7	Six engine studies check held-out predictions, physical conversions and published values, and compare exact Lean evaluations to Python.	unchecked
+2026-12-15T08:04:06Z	engine-ml	run	8d4b114	aac91e6321cc50a7	exit 0, 19.1 s	holds
+2026-12-15T08:04:36Z	system	run	8d4b114	5566606e1f8ed681	exit 0, 55.9 s	holds
+2026-12-15T08:06:32Z	system	sync	8d4b114	5566606e1f8ed681	Read verify/check.py. Engine learning runs before desktop fixtures on the quick and full paths. The documentation traversal includes all ML guides and the clean Git receipt names ML. The full suite passed.	holds
+2026-12-15T08:07:30Z	engine-ml	run	4a7697d	ab3d0ef1c4ee95c3	exit 0, 14.3 s	holds
+2026-12-15T08:07:45Z	engine-ml	sync	4a7697d	ab3d0ef1c4ee95c3	Added independent weighted checks for the 27 archived primary speed lines. Tested source replay and the standard six-study runner with Lean.	holds

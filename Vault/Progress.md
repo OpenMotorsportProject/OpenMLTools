@@ -3,6 +3,10 @@ tags: [openmltools, progress]
 ---
 # Progress and next experiment
 
+## 2026-12-15 · Engine learning studies
+
+[Six papers and their companion experiments](../engine_physics/ml/README.md) now have offline tests. EngineBench, Bosch and compressor files have separate local replays. The [power study](../engine_physics/ml/bridge/README.md) withholds four adjacent rows at once. Its strongest point estimate at 3,000 rpm does not select the best method across the sweep. Validate choices on a different sweep before claiming generalization.
+
 ## 2026-12-15 · Engine physics
 
 The [parallel lab](../engine_physics/README.md) connects valve events, ideal-gas exchange, cylinder work and a report audit. The next check needs a second independent run to test the proposed fuel and mass bases, followed by crank-resolved measurements to test combustion phasing. [Validation sources](../engine_physics/Sources.md#public-data-for-future-validation)

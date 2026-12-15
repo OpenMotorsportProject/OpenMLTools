@@ -38,6 +38,7 @@ def check_links():
                                                     "embedded", "transformer", "verify")}
     required.update((ROOT / "Vault").glob("*.md"))
     required.update((ROOT / "engine_physics").glob("*.md"))
+    required.update((ROOT / "engine_physics/ml").rglob("*.md"))
     required.update((ROOT / "applied").glob("*.md"))
     required.update(ROOT / "studies" / name / "README.md"
                     for name in ("signals", "classical", "neural", "edge"))
@@ -112,7 +113,7 @@ def publish_check(sha, passed, emulate):
         return
     key = hashlib.sha256(str(ROOT).encode()).hexdigest()
     folder = Path.home() / "Library/Application Support/Swarm Dashboard/Checks" / key
-    summary = "OpenMLTools offline verification including engine physics and Lean"
+    summary = "OpenMLTools offline verification including engine physics, ML and Lean"
     if emulate:
         summary += " and instruction replay"
     result = dict(sha=sha, summary=summary, outcome="passed" if passed else "failed",
@@ -163,6 +164,7 @@ def run_suites(args):
             ("Catalog studies", "studies/run.py", *flags),
             ("Applied examples", "applied/run.py"),
             ("Engine physics", "engine_physics/run.py", *flags),
+            ("Engine learning studies", "engine_physics/ml/run.py", *flags),
             ("Desktop fixtures", "desktop/tests/oracle.py")]
     if not args.quick:
         jobs.append(("Transformer", "transformer/run.py"))

@@ -38,7 +38,11 @@ label{font-size:14px;font-weight:600;color:var(--muted)}
 .readings strong{display:block;font-size:15px;margin-bottom:4px}
 .readings span{display:block;color:var(--blue);font-size:15px}
 .readings span+span{color:var(--hot)}.readings small{color:var(--muted);font-size:13px}
-#access{margin-top:14px;font-size:14px}
+#access{margin:-5px 0 16px;font-size:14px}
+#access.extra{font-weight:600;color:#8a3518}
+#peak{font-size:15px;margin:12px 0 0;font-variant-numeric:tabular-nums}
+#peak strong{color:var(--hot)}
+#chart .datum{stroke:white;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;font-weight:600}
 section+section{margin-top:20px}
 table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:15px 0}
 th,td{text-align:right;padding:10px;border-top:1px solid var(--line);font-size:15px}
@@ -65,12 +69,13 @@ td,th{padding:8px 4px;font-size:13px}th{font-size:12px}.small{font-size:12px}.le
 <label>Hidden speeds (rpm)<select id="block"></select></label>
 <label>Kernel length (rpm)<select id="length"><option>400</option><option selected>800</option><option>1200</option></select></label>
 </div>
+<p id="access" aria-live="polite"></p>
 <section class="panel">
 <div class="heading"><h2 id="axis">Flywheel power (hp)</h2><div class="keylines"><div class="legend" id="key"><span>Reported</span><span class="model">Estimated in gap</span></div><button id="zoom" aria-pressed="false">Show errors</button></div></div>
+<p id="peak" aria-live="polite"></p>
 <svg id="chart" role="img" aria-label="Power versus engine speed, with estimates over the shaded speed interval"></svg>
 <div class="heading"><strong id="group"></strong><span id="mean" aria-live="polite"></span></div>
 <div id="readings" class="readings"></div>
-<p id="access"></p>
 </section>
 <section class="panel">
 <h2>Error across all seven speed blocks</h2><p>Mean absolute error in hp. The kernel length changes all three Gaussian process (GP) fits.</p>
@@ -104,17 +109,23 @@ function update(){
   for(let i=0;i<28;i++)drawing+='<circle cx="'+x(i)+'" cy="'+y(data.actual[i])+'" r="3.4" fill="white" stroke="#0658a4" stroke-width="2"/>'
   drawing+='<polyline stroke="#ae3716" stroke-dasharray="5 4" stroke-width="2.5" fill="none" points="'+path(indices,ys)+'"/>'
   for(let i of indices)drawing+='<rect x="'+(x(i)-3.7)+'" y="'+(y(ys[i])-3.7)+'" width="7.4" height="7.4" fill="#ae3716"/>'
+  const peak=indices.reduce((a,i)=>Math.abs(err(i))>Math.abs(err(a))?i:a)
+  const direction=err(peak)<0?"below":"above"
+  const summary="Largest miss <strong>"+Math.abs(err(peak)).toFixed(2)+" hp "+direction+"</strong> the report at "+fmt(data.rpm[peak])+" rpm."
+  get("peak").innerHTML=summary
   if(zoomed){
     const ymax=Math.max(1,...indices.map(i=>Math.abs(err(i))))
     const tick=Math.max(1,Math.ceil(ymax/2))
+    get("peak").innerHTML=summary+" Scale for this fit ±"+fmt(tick*2)+" hp."
     const X=i=>44+(w-54)*(i-first+.5)/4
     const Y=p=>(h-23)/2-(h-75)*p/(4*tick)
     const width=Math.min(76,(w-60)/7)
+    const places=w<260?1:2
     drawing=""
     for(let j=-2;j<=2;j++)drawing+='<path stroke="'+(j===0?'#4c6268':'#dbe3e1')+'" d="M41 '+Y(j*tick)+'H'+(w-10)+'"/><text text-anchor="end" x="35" y="'+(Y(j*tick)+4)+'">'+j*tick+'</text>'
     for(const i of indices){
       const v=err(i)
-      drawing+='<rect fill="#ae3716" x="'+(X(i)-width/2)+'" y="'+Math.min(Y(0),Y(v))+'" width="'+width+'" height="'+Math.abs(Y(v)-Y(0))+'" rx="2"/><text text-anchor="middle" x="'+X(i)+'" y="'+(Y(v)+(v<0?16:-7))+'">'+v.toFixed(2)+'</text><text text-anchor="middle" x="'+X(i)+'" y="'+(h-8)+'">'+data.rpm[i]+'</text>'
+      drawing+='<rect fill="#ae3716" x="'+(X(i)-width/2)+'" y="'+Math.min(Y(0),Y(v))+'" width="'+width+'" height="'+Math.abs(Y(v)-Y(0))+'" rx="2"/><text class="datum" text-anchor="middle" x="'+X(i)+'" y="'+(Y(v)+(v<0?16:-7))+'">'+v.toFixed(places)+'</text><text text-anchor="middle" x="'+X(i)+'" y="'+(h-8)+'">'+data.rpm[i]+'</text>'
     }
   }
   get("axis").textContent=zoomed?"Model minus report (hp)":"Flywheel power (hp)"
@@ -125,7 +136,8 @@ function update(){
   get("group").textContent=block.selectedOptions[0].text+" rpm"
   get("mean").textContent="Mean absolute error  "+avg.toFixed(2)+" hp"
   get("readings").innerHTML=indices.map(i=>'<div><strong>'+fmt(data.rpm[i])+' rpm</strong><span>Report '+data.actual[i].toFixed(1)+'</span><span>Model '+ys[i].toFixed(2)+'</span><small>Error '+(err(i)>0?"+":"")+err(i).toFixed(2)+' hp</small></div>').join("")
-  get("access").textContent=["Straight line between the closest training speeds, or extended from the nearest pair at the ends.","The Gaussian process fits power against speed.","The Gaussian process fits net work per cycle per cylinder. Shaft speed converts work back to power.","Fixed heat scale 0.85. The model uses the reported filling and losses at the hidden speeds.","The model learns an effective heat scale from training speeds and uses reported filling and losses at the hidden speeds."][k]
+  get("access").classList.toggle("extra",k>=3)
+  get("access").textContent=["Straight line between the closest training speeds, or extended from the nearest pair at the ends.","The Gaussian process fits power against speed.","The Gaussian process fits net work per cycle per cylinder. Shaft speed converts work back to power.","Fixed heat scale 0.85. This estimate also uses reported volumetric efficiency and loss pressures at the hidden speeds.","This fit also uses reported volumetric efficiency and loss pressures at the hidden speeds. It learns the heat scale at training speeds."][k]
   const names=["Linear power","GP power","GP net work","Fixed heat","GP heat scale"]
   get("scores").innerHTML=selected.scores.map((r,i)=>'<tr class="'+(i===k?"picked":"")+'"><td>'+names[i]+'</td>'+r.map(v=>'<td>'+v.toFixed(2)+'</td>').join("")+'</tr>').join("")
 }
