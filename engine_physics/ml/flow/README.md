@@ -6,7 +6,7 @@ At **180° crank angle**, a model that learns a correction to straight-line inte
 
 General Motors and the University of Michigan used particle image velocimetry (PIV) to measure the air moving through the TCC-III cylinder. This study uses Oxford's lower swirl plane at 1,300 rpm and 40 kPa intake air pressure. A dynamometer drove the engine without fuel. At 180° after exhaust top dead centre the piston reverses near the end of the intake stroke. Both planar velocity components must be reconstructed.
 
-The [paper, §§3–4 and Appendices B–D](https://arxiv.org/pdf/2406.03325) tests missing **edges** using several models including U-Net and gappy proper orthogonal decomposition. Here we use its phase assignment A, reserve disjoint blocks of snapshot indices and test a **central gap** with linear regression. The paper's scores and ours measure different experiments.
+The [paper, §§3–4 and Appendices B–D](https://arxiv.org/pdf/2406.03325) tests missing **edges** using several models including U-Net and gappy proper orthogonal decomposition. Here we use its phase assignment A, reserve disjoint blocks of snapshot indices and test a **central gap** with linear regression. The paper's scores and ours measure different experiments. For the original type of mask see the [separate edge study](Edge.md), including the rank sweep and results that differed from the journal.
 
 | Role | Crank angles | Indices within each phase, zero-based and inclusive | Fields |
 |---|---|---|---:|
