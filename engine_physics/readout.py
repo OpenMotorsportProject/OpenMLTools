@@ -110,6 +110,33 @@ def read_specs(pages):
     bench = [tuple(map(float, re.findall(NUMBER, s))) for s in head.splitlines() if s.count("CFM") == 2]
     if len(bench) != 8 or any(len(row) != 6 for row in bench):
         raise ValueError("incomplete flow-bench data")
+    # Keep the FE log estimates separate from the empty WA fields on pp. 3 & 6.
+    for text, units, labels in (
+        (block, "", {"intake_count": "Intake Valves Per Port:", "exhaust_count": "Exhaust Valves Per Port:"}),
+        (block, "in", {"intake_in": "Intake Valve Diameter:"}),
+        (head, "in", {"running_intake": "Int Running Diameter:"}),
+        (block, "deg F", {"runner_f": "Runner Temp:"}),
+        (block, "Deg", {"taper": "FE Runner Taper Angle:"}),
+        (fuel, "in", {"primary_l": "FE Primary Length:", "primary_d": "FE Primary Diameter:",
+                      "collector_l": "FE Collector Length:", "collector_d": "FE Collector Diameter:"}),
+        (fuel, "%", {"vaporization": "Vaporization (Before IVC):"}),
+        (fuel, "Deg", {"chamber_advance": "Typical Chamber Advance:"}),
+        (pages[6], "Sqin", {"intake_min": "Intake Port Minimum Port Area:",
+                            "intake_max": "Intake Port Maximum Port Area:",
+                            "exhaust_min": "Exhaust Port Minimum Port Area:"}),
+        (pages[6], "In", {"runner_length": "Intake Runner Length:"}),
+    ):
+        for key, label in labels.items():
+            spec[key] = fields(text, label, unit=units)
+    ratings = re.findall(rf"Overall Induction Flow:\s*({NUMBER})\s*CFM\s*@\s*({NUMBER})\s*inHg\b", block)
+    if len(ratings) != 1:
+        raise ValueError("expected one induction flow and depression rating")
+    spec["induction_cfm"], spec["induction_inhg"] = map(float, ratings[0])
+    if (spec["intake_count"] != fields(head, "Valves Per Intake Port:") or
+            spec["exhaust_count"] != fields(head, "Valves Per Exhaust Port:")):
+        raise ValueError("inconsistent valve counts")
+    spec["acceleration_indices"] = fields(cam, "Lobe Acceleration Rates:", 2)
+    spec["cam_index"] = fields(cam, "Cam Acceleration Rate:")
     return spec, bench
 
 

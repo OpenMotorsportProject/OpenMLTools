@@ -20,6 +20,8 @@ The [Fortran builder](../tools/fortran.py) uses `gfortran` or the compiler path 
 
 | Evidence | Recompute | Interpretation |
 |---|---|---|
+| [Rust engine verification](../engine_physics/rust/README.md) | `cargo run --offline --locked --manifest-path engine_physics/rust/Cargo.toml` | Direct Rust and Lean comparisons. The networked source extraction has a separate replay. |
+| [Hardware sweeps](../engine_physics/hardware/README.md) | `python3 -B engine_physics/hardware/run.py` | Full runs compare both numerical implementations, inputs and Lean evaluations. Quick runs cover Python controls and extraction hashes. |
 | [Optional engine inputs](engine_io.py) | `python3 -B verify/engine_io.py` | Test help and bad input diagnostics without optional packages. Check that the private report protects existing files, restricts POSIX permissions and survives an interrupted write. Uses synthetic inputs in temporary storage. |
 | [Engine learning](../engine_physics/ml/README.md) | `python3 -B engine_physics/ml/run.py` | Six study groups, with printed tables, EPA and ETRF data and synthetic controls. Full checks add Lean, quick checks skip it. Use `--local` for the separate original Bosch, EngineBench central mask and compressor replay. |
 | [Engine physics](../engine_physics/README.md) | `python3 -B engine_physics/run.py` | Quick runs check simulated cycles, valves, exchange and accounting. Full runs also check exact Lean results and proof dependencies. PDF replay is optional and private. |

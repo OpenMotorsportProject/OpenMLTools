@@ -15,7 +15,7 @@ python3 -B applied/run.py --find battery
 
 ## Engine physics lab
 
-[Start with a cylinder](engine_physics/README.md) and follow charge, pressure, work and losses to the crankshaft. The separate Python and Lean project also [tests two fuel consumption formulas](engine_physics/Readout.md) against a locally supplied simulation report. Run `python3 -B engine_physics/run.py` for the public checks and Lean proofs or add `--python-only` for the numerical controls.
+[Start with a cylinder](engine_physics/README.md) and follow charge, pressure, work and losses to the crankshaft. The [hardware experiments](engine_physics/hardware/README.md) vary intake and exhaust geometry, valve timing, lift and chamber volume. The [Rust verifier](engine_physics/rust/README.md) drives Lean directly with `cargo run --offline --locked --manifest-path engine_physics/rust/Cargo.toml`. Run `python3 -B engine_physics/hardware/run.py` to compare both implementations. A separate [fuel consumption audit](engine_physics/Readout.md) examines the local simulation report.
 
 [Engine machine learning studies](engine_physics/ml/README.md) test fuel maps, charge flow, heat release, optical flow, compressor predictions and withheld power across an engine sweep. Run `python3 -B engine_physics/ml/run.py` for the offline studies and their Lean checks. The [private report explorer](engine_physics/ml/bridge/README.md) can compare predicted and reported power without uploading the PDF.
 

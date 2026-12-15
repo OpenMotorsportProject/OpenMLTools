@@ -39,6 +39,8 @@ def check_links():
     required.update((ROOT / "Vault").glob("*.md"))
     required.update((ROOT / "engine_physics").glob("*.md"))
     required.update((ROOT / "engine_physics/ml").rglob("*.md"))
+    required.update((ROOT / "engine_physics/hardware").glob("*.md"))
+    required.update((ROOT / "engine_physics/rust").glob("*.md"))
     required.update((ROOT / "applied").glob("*.md"))
     required.update(ROOT / "studies" / name / "README.md"
                     for name in ("signals", "classical", "neural", "edge"))
@@ -73,7 +75,7 @@ def check_trace():
 def preflight():
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     needed = [os.getenv("CC", "cc"), os.getenv("CXX", "c++"), os.getenv("RUSTC", "rustc"), lean]
-    needed.append(os.getenv("FC") or "gfortran")
+    needed.extend([os.getenv("FC") or "gfortran", "cargo"])
     missing = [tool for tool in needed if not shutil.which(tool)]
     if missing:
         raise ValueError(f"Missing {', '.join(missing)}. See README.md or use --quick.")
@@ -113,7 +115,7 @@ def publish_check(sha, passed, emulate):
         return
     key = hashlib.sha256(str(ROOT).encode()).hexdigest()
     folder = Path.home() / "Library/Application Support/Swarm Dashboard/Checks" / key
-    summary = "OpenMLTools offline verification including engine physics, ML and Lean"
+    summary = "OpenMLTools offline verification including Python and Rust engine checks, hardware sweeps, ML and Lean"
     if emulate:
         summary += " and instruction replay"
     result = dict(sha=sha, summary=summary, outcome="passed" if passed else "failed",
@@ -165,6 +167,7 @@ def run_suites(args):
             ("Applied examples", "applied/run.py"),
             ("Engine physics", "engine_physics/run.py", *flags),
             ("Engine learning studies", "engine_physics/ml/run.py", *flags),
+            ("Hardware and Rust cross-check", "engine_physics/hardware/run.py", *flags),
             ("Desktop fixtures", "desktop/tests/oracle.py")]
     if not args.quick:
         jobs.append(("Transformer", "transformer/run.py"))

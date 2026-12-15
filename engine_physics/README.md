@@ -2,9 +2,18 @@
 
 **How does a line of engine specifications become a torque number?** Start with an idealized cylinder, calculate the heat released and the work at each crank angle, then account for the work lost before the flywheel. Follow a second path from a printed simulation report back to the equations its columns satisfy. The two paths answer different questions.
 
-This is a separate Python and Lean project inside [OpenMLTools](../README.md). It shares the repository toolchain. It has no vehicle connection and uses no third-party solver.
+This is a separate Python, Rust and Lean project inside [OpenMLTools](../README.md). It has no vehicle connection. The [hardware experiment](hardware/README.md) goes from timing and flow measurements to cylinder pressure, trapped gas and work. The [independent Rust verifier](rust/README.md) runs Lean directly and includes proofs extracted from the Rust timing code.
 
 ## Run from the repository root
+
+Run the engine verification directly with Cargo, then compare the two independent implementations with the second command.
+
+```sh
+cargo run --locked --offline --manifest-path engine_physics/rust/Cargo.toml
+python3 -B engine_physics/hardware/run.py
+```
+
+For individual Python models and the original four-module check, use
 
 ```sh
 python3 -B engine_physics/run.py --python-only
@@ -38,6 +47,6 @@ The [machine learning experiments](ml/README.md) cover the six papers, companion
 | Why can the printed BSFC differ from fuel rate divided by flywheel power? | [Dynomation readout](Readout.md) · [Importer](readout.py) · [Audit](run.py) |
 | What mathematical claims does the verifier check? | [Proof inventory and numerical controls](Equations.md#verification) · [Runner](proofs.py) |
 
-**Current boundary.** The closed cylinder accepts prescribed filling and losses. The separate gas-exchange step accepts prescribed flows. The valve bench model supplies a steady flow comparison. Predicting the full torque curve from the hardware alone still needs a coupled intake and exhaust solver, turbo maps, combustion and loss calibration, and independent measurements. No claim of matching proprietary code or certifying performance is made.
+**Current boundary.** The four-volume experiment couples the intake, moving cylinder, primary and collector with prescribed temperatures and reservoir pressures. The fired cycle still takes filling and losses as inputs. Hardware-to-torque prediction needs measured inlet and outlet conditions, wave dynamics, turbo maps, gas composition, combustion and loss calibration, and independent validation.
 
 [Earlier automotive studies](../applied/README.md) · [Penn math guide](../applied/Math.md) · [Research queue](../applied/Research.md) · [Notebook](../Vault/Home.md)

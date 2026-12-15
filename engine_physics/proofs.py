@@ -147,6 +147,7 @@ def check_modules(modules):
     if f"version {expected}," not in version.stdout:
         raise ValueError(f"Unexpected version from {lean}. {hint}")
     audit_control(lean)
+    observed = {}
     for path, comparisons in modules:
         name = path.stem
         if not comparisons:
@@ -162,7 +163,11 @@ def check_modules(modules):
         if len(counts) != 1 or int(counts[0]) == 0:
             raise ValueError(f"missing or ambiguous Lean declaration count for {name}")
         values = [Fraction(x) for x in re.findall(r"^result (.+)$", proc.stdout, re.M)]
+        if name in observed:
+            raise ValueError(f"duplicate Lean module {name}")
+        observed[name] = (int(counts[0]), list(map(float, values)))
         for value, (want, expr) in zip(values, comparisons, strict=True):
             if not isclose(float(value), want, rel_tol=2e-12, abs_tol=2e-13):
                 raise ValueError(f"Lean disagrees on {expr} by {float(value)-want}")
         print(f"{name:11} {int(counts[0]):2} public theorems checked   {len(values):3} Python/Lean comparisons")
+    return observed

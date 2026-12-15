@@ -6,11 +6,16 @@ jobs:
   examples:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [reference, rust-engine]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Python experiments and saved evidence
+        if: matrix.suite == 'reference'
         run: python3 -B verify/check.py --quick
       - name: Install pinned Lean with verified elan archive
         shell: bash
@@ -21,12 +26,21 @@ jobs:
           tar -xzf elan.tar.gz elan-init
           ./elan-init -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the engine directly from Rust against Lean
+        if: matrix.suite == 'rust-engine'
+        run: |
+          (cd engine_physics/rust && sha256sum -c extracted/verified.sha256)
+          lean --version
+          cargo test --locked --offline --manifest-path engine_physics/rust/Cargo.toml
+          cargo run --locked --offline --manifest-path engine_physics/rust/Cargo.toml
       - name: Compare all six languages and check the proof
+        if: matrix.suite == 'reference'
         run: |
           lean --version
           gfortran --version
           python3 -B verify/check.py
       - name: Replay archived instructions
+        if: matrix.suite == 'reference'
         run: |
           python3 -m venv "$RUNNER_TEMP/replay"
           # PyPI's CPython abi3 manylinux2014 x86_64 wheel for this runner.
