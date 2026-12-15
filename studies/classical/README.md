@@ -81,7 +81,7 @@ The first two reconstruction errors below use the mean squared Euclidean distanc
 | ICA · Hyvärinen and Oja (2000), [FastICA](https://www.cs.cmu.edu/~11755/lectures/ICA_Hyvarinen.pdf) | Whiten the mixture (2a + b, a + 3b) of all ten pairs from a = ±1 and b = −2 through 2. Cubic FastICA recovers both sources up to ordering and sign, absolute correlation 1 within 10⁻⁸. |
 | Isomap · Tenenbaum, de Silva and Langford (2000), [A global geometric framework for nonlinear dimensionality reduction](https://www.gatsby.ucl.ac.uk/~maneesh/dimred/tenenbaum.etal.2000.isomap.pdf) | Nine equally spaced points on a unit semicircle form a path at radius 0.4. The one-dimensional embedding reproduces every shortest path, including span 3.12145 versus chord 2. Radius 0.1 disconnects the graph. |
 
-The two spectral examples use power iteration on small centered matrices. The semicircle and source mixtures are constructed cases with known answers.
+The two spectral examples diagonalize small centered matrices using Jacobi rotations. Regression tests reorder repeated kernel anchors and a connected line so a single unfortunate starting direction cannot hide the main axis. The semicircle and source mixtures are constructed cases with known answers.
 
 ## [Clustering and novelty](clusters.py)
 

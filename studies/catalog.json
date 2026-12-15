@@ -1,0 +1,77 @@
+[
+  [
+    "signals",
+    "Streaming numerics",
+    "welford compensated_sum median_mad rolling_extrema covariance histograms sketches"
+  ],
+  [
+    "signals",
+    "Features",
+    "missingness one_hot scaling lags differences fft wavelets filter_banks"
+  ],
+  [
+    "signals",
+    "Evaluation",
+    "grouped_folds nested_folds rolling_origin bootstrap permutation confusion precision_recall roc calibration_curve conformal"
+  ],
+  [
+    "classical",
+    "Linear models",
+    "qr svd elastic_net irls quantile_regression rls lms robust_regression"
+  ],
+  [
+    "classical",
+    "Probabilistic methods",
+    "bernoulli_nb multinomial_nb bayesian_regression gmm em gaussian_process kde"
+  ],
+  [
+    "signals",
+    "Filtering and time series",
+    "ar arima holt_winters kalman particle_filter hmm change_points dtw"
+  ],
+  [
+    "classical",
+    "Trees and ensembles",
+    "cart pruning_tree bagging random_forest adaboost gradient_boosting stacking"
+  ],
+  [
+    "classical",
+    "Geometry",
+    "pca whitening ica nmf sparse_coding kernel_pca manifold"
+  ],
+  [
+    "classical",
+    "Clustering and novelty",
+    "lloyd kmedoids hierarchical dbscan isolation_forest one_class_svm lof"
+  ],
+  [
+    "neural",
+    "Optimization",
+    "minibatch momentum adagrad rmsprop adam schedule clipping finite_difference autodiff"
+  ],
+  [
+    "neural",
+    "Neural networks",
+    "mlp normalization dropout residual depthwise_conv temporal_conv gru lstm autoencoder message_passing"
+  ],
+  [
+    "neural",
+    "Representation learning",
+    "contrastive masked_signals self_distillation transfer denoising"
+  ],
+  [
+    "neural",
+    "Small transformers",
+    "multihead positional masking kv_cache patching adapters distillation"
+  ],
+  [
+    "edge",
+    "Compression and deployment",
+    "fixed_point int8 calibration pruning sparse tiling simd"
+  ],
+  [
+    "edge",
+    "Decisions",
+    "bandit q_learning value_iteration off_policy"
+  ]
+]

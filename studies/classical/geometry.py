@@ -82,20 +82,43 @@ def sparse_coding(x, atoms, penalty):
 
 
 def principal(gram):
-    """Double center a symmetric Gram matrix and iterate on the dominant eigenpair."""
+    """Double center a small symmetric Gram matrix and diagonalize by Jacobi rotations."""
     means = list(map(fmean, gram))
     grand = fmean(means)
     centered = [[a-r-s+grand for a, s in zip(row, means)] for row, r in zip(gram, means)]
     for row in centered:
         near(fsum(row), 0)
-    v = unit(range(len(gram)))
-    for _ in range(500):
-        w = [dot(row, v) for row in centered]
-        value = dot(v, w)
-        residual = norm([a-value*b for a, b in zip(w, v)])
-        if residual < 1e-10 and value > 0:
+    # A single power-iteration seed can be orthogonal to the leading direction.
+    n = len(gram)
+    a = [row[:] for row in centered]
+    basis = [[float(i == j) for j in range(n)] for i in range(n)]
+    for _ in range(60):
+        done = True
+        for p in range(n):
+            for q in range(p+1, n):
+                if abs(a[p][q]) <= 1e-13:
+                    continue
+                done = False
+                angle = atan2(2*a[p][q], a[p][p]-a[q][q])/2
+                c, s = cos(angle), sin(angle)
+                for matrix in (a, basis):
+                    for row in matrix:
+                        x, y = row[p], row[q]
+                        row[p], row[q] = c*x+s*y, c*y-s*x
+                for j in range(n):
+                    x, y = a[p][j], a[q][j]
+                    a[p][j], a[q][j] = c*x+s*y, c*y-s*x
+        if done:
+            j = max(range(n), key=lambda i: a[i][i])
+            value = a[j][j]
+            require(value > 1e-12, "no positive principal direction")
+            v = [row[j] for row in basis]
+            # The two-anchor example orients its positive pole toward the last anchor.
+            if v[-1] < 0:
+                v = [-x for x in v]
+            require(norm([dot(row, v)-value*x for row, x in zip(centered, v)]) < 1e-9,
+                    "principal residual")
             return value, v, means, grand
-        v = unit(w)
     raise ValueError("eigenpair failed to converge")
 
 
@@ -174,6 +197,14 @@ def study(train, test):
             else:
                 zeroes += 1
                 require(abs(dot(r, a)) <= 0.2+1e-9, "inactive atom violates optimality")
+    for order in ([-1, 1, 1, -1], [-1, 1, -1, 1]):
+        project = kernel_pca(order)
+        near((project(1)[0]-project(-1)[0])**2, 2-2*gaussian(-1, 1))
+    rejects(kernel_pca, [1, 1, 1])
+    for order in ([-1, 3, -3, 1], [-3, -1, 1, 3]):
+        positions, _ = isomap([(x,) for x in order], 2)
+        for i, j in product(range(4), repeat=2):
+            near(abs(positions[i]-positions[j]), abs(order[i]-order[j]))
     embed = kernel_pca([p[0] for p in fit[::5]])
     coords = [embed(p[0]) for p in held]
     require(all(q >= s*s-1e-10 for s, q in coords), "negative projection error")

@@ -1,0 +1,79 @@
+{
+  "fixed_point": {
+    "name": "Q4 multiplication",
+    "source": "compression.py",
+    "test": "Check nearest rounding on both signs and half steps.",
+    "ports": "Multiply and rescale with ties away from zero",
+    "reference": "https://arxiv.org/abs/1801.06601"
+  },
+  "int8": {
+    "name": "Symmetric int8",
+    "source": "compression.py",
+    "test": "Compare against exact squared distances on 100 held-out rows and a signed grid.",
+    "ports": "Four-input signed margin",
+    "reference": "https://arxiv.org/abs/1712.05877"
+  },
+  "calibration": {
+    "name": "Calibration",
+    "source": "compression.py",
+    "test": "Fit each weight scale on its own training fold and verify a rounding bound.",
+    "ports": "Maximum absolute range before scaling",
+    "reference": "https://arxiv.org/abs/1712.05877"
+  },
+  "pruning": {
+    "name": "Magnitude pruning",
+    "source": "compression.py",
+    "test": "Drop the smallest weight and count held-out errors.",
+    "ports": "Threshold the four calibrated weights",
+    "reference": "https://arxiv.org/abs/1510.00149"
+  },
+  "sparse": {
+    "name": "Sparse representation",
+    "source": "compression.py",
+    "test": "Check indexed products against the dense decision after pruning.",
+    "ports": "Three retained feature indices",
+    "reference": "https://www.netlib.org/linalg/html_templates/node91.html"
+  },
+  "tiling": {
+    "name": "Loop tiling",
+    "source": "compression.py",
+    "test": "Compare tiled sums to direct dot products on a non-divisible width.",
+    "ports": "Three-element block with a one-element tail",
+    "reference": "https://www.intel.com/content/www/us/en/docs/advisor/cookbook/2024-2/optimize-memory-access-patterns.html"
+  },
+  "simd": {
+    "name": "SIMD reduction",
+    "source": "compression.py",
+    "test": "Check four lane products and reduction against scalar margins.",
+    "ports": "C and C++ vector extensions with scalar lane references elsewhere",
+    "reference": "https://arxiv.org/abs/1801.06601"
+  },
+  "bandit": {
+    "name": "Contextual bandit",
+    "source": "decisions.py",
+    "test": "Learn the optimal arm for three observable contexts.",
+    "ports": "Second-sample mean in half units",
+    "reference": "https://arxiv.org/abs/1003.0146"
+  },
+  "q_learning": {
+    "name": "Tabular Q-learning",
+    "source": "decisions.py",
+    "test": "Compare 56 learned action values with exact shortest paths.",
+    "ports": "Half-rate temporal difference update in half units",
+    "reference": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf"
+  },
+  "value_iteration": {
+    "name": "Value iteration",
+    "source": "decisions.py",
+    "test": "Check an equiprobable grid against published values and optimal returns against distance.",
+    "ports": "Undiscounted two-action Bellman maximum",
+    "reference": "https://www.incompleteideas.net/book/bookdraft2018mar21.pdf#page=96"
+  },
+  "off_policy": {
+    "name": "Off-policy evaluation",
+    "source": "decisions.py",
+    "test": "Recover all eight policies and reject an unsupported action.",
+    "ports": "Inverse propensity contribution at probability ¼",
+    "reference": "https://arxiv.org/abs/1103.4601"
+  }
+}
