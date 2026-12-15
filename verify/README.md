@@ -20,6 +20,7 @@ The [Fortran builder](../tools/fortran.py) uses `gfortran` or the compiler path 
 
 | Evidence | Recompute | Interpretation |
 |---|---|---|
+| [Optional engine inputs](engine_io.py) | `python3 -B verify/engine_io.py` | Test help and bad input diagnostics without optional packages. Check that the private report protects existing files, restricts POSIX permissions and survives an interrupted write. Uses synthetic inputs in temporary storage. |
 | [Engine learning](../engine_physics/ml/README.md) | `python3 -B engine_physics/ml/run.py` | Six study groups, with printed tables, EPA and ETRF data and synthetic controls. Full checks add Lean, quick checks skip it. Use `--local` for the separate original Bosch, EngineBench central mask and compressor replay. |
 | [Engine physics](../engine_physics/README.md) | `python3 -B engine_physics/run.py` | Quick runs check simulated cycles, valves, exchange and accounting. Full runs also check exact Lean results and proof dependencies. PDF replay is optional and private. |
 | [Applied examples](../applied/README.md) | `python3 -B applied/run.py` | Six automotive studies, QR and derivative controls, and the historical search example run in both quick and full checks. The research index check validates local references offline. |
