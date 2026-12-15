@@ -1,11 +1,16 @@
 """EngineBench edge masks and an independent adaptive gappy POD reconstruction."""
 
+from __future__ import annotations
+
 import argparse
 from pathlib import Path
+import sys
 from time import monotonic
-from typing import NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
-import numpy as np
+# Keep the module importable and its help available without optional packages.
+if TYPE_CHECKING:
+    import numpy as np
 
 if __package__:
     from . import run
@@ -26,6 +31,8 @@ def load(path):
     """Read the exact file validated by run.py without computing test statistics."""
     with path.open("rb") as stream:
         run.verify_source(stream)
+        import numpy as np
+
         fields = {}
         for angle, offset in run.OFFSETS.items():
             stream.seek(offset)
@@ -46,6 +53,8 @@ def standardize(uv):
 
 def strips(valid, percent):
     """Recreate the pinned test script's widths on a zero-padded 128×128 grid."""
+    import numpy as np
+
     require(valid.shape == (ROWS, COLS) and valid.any() and 0 < percent < 100,
             "invalid support or gap percentage")
     y, x = np.indices(valid.shape)
@@ -60,6 +69,8 @@ def strips(valid, percent):
 
 def verify_masks(valid):
     """Compare the order statistic to a direct sweep of the padded sensor grid."""
+    import numpy as np
+
     measured = np.zeros((128, 128), dtype=bool)
     measured[39:89, 39:88] = valid
     require(measured.sum() == 1750, "unexpected spatial support")
@@ -81,6 +92,8 @@ def verify_masks(valid):
 
 def metrics(truth, guess):
     """Return sums of per-image relevance, magnitude and relative L2 indices."""
+    import numpy as np
+
     aa = np.linalg.norm(truth, axis=1)
     bb = np.linalg.norm(guess, axis=1)
     diff = np.linalg.norm(truth-guess, axis=1)
@@ -90,6 +103,8 @@ def metrics(truth, guess):
 
 def gaps(valid, percent, support, switch):
     """Each split has a true gap plus an adjacent convergence-check band."""
+    import numpy as np
+
     hidden = strips(valid, percent)
     expanded = strips(valid, percent+10)
     for part, mask, wide in zip((slice(None, switch), slice(switch, None)), hidden, expanded):
@@ -99,6 +114,8 @@ def gaps(valid, percent, support, switch):
 
 def neighbors(support, missing):
     """Eight surrounding samples per missing scalar, without crossing components."""
+    import numpy as np
+
     ids = np.full((ROWS, COLS, 2), -1)
     ids[support] = np.arange(support.sum()*2).reshape(-1, 2)
     y, x, channel = np.nonzero(np.isin(ids, np.flatnonzero(missing)))
@@ -109,6 +126,8 @@ def neighbors(support, missing):
 
 
 def median_residual(block, missing, stencil):
+    import numpy as np
+
     # An additional zero column represents the sensors beyond the measured support.
     ext = np.pad(block, ((0, 0), (0, 1)))
     return abs(block[:, missing] - np.median(ext[:, stencil], axis=2))
@@ -116,6 +135,8 @@ def median_residual(block, missing, stencil):
 
 def project(gram, fields, basis, rank, tol=.003):
     """Block power iteration on the combined scatter matrix with a warm start."""
+    import numpy as np
+
     for _ in range(80):
         z = gram@basis + fields.T@(fields@basis)
         projected = basis.T@z
@@ -148,6 +169,8 @@ class FitInputs(NamedTuple):
 
 def prepare(fields, phases, percent, switch, retrospective=False):
     """Return model inputs and final answers separately, before any projection."""
+    import numpy as np
+
     train = [fields[p] for p in phases]
     # The decomposition keeps every site ever seen in training. The two edge
     # masks are built only on sites present in a majority of training images.
@@ -174,6 +197,8 @@ def prepare(fields, phases, percent, switch, retrospective=False):
 
 def perturbation_test(fields, phases, percent, switch, inputs, targets, valid):
     """Rebuild all fit and rank-selection inputs after changing every edge scalar."""
+    import numpy as np
+
     changed = fields[180].copy()
     pixels = changed[:, inputs.support]
     flat = pixels.reshape(len(pixels), -1)
@@ -217,6 +242,8 @@ def indices(field, bands, scales):
 
 def reconstruct(inputs, top, reference, verbose=False):
     """Fit and select rank. This function never receives the target vectors."""
+    import numpy as np
+
     start = monotonic()
     gram = inputs.training.T @ inputs.training
     current = inputs.initial.copy()
@@ -278,6 +305,8 @@ def experiment(fields, name, percent, switch, top, retrospective=False, verbose=
 
 def controls():
     """Differentiate averaging protocols and audit the two numerical kernels."""
+    import numpy as np
+
     truth = np.array([[1., 0], [0, 10.]])
     pred = np.array([[1., 0], [0, 20.]])
     np.testing.assert_allclose(metrics(truth, pred)/2, [1., 5/6, .5])
@@ -320,7 +349,7 @@ def main():
     parser.add_argument("--perm", choices=list(PHASES)+["all"], default="all")
     parser.add_argument("--gap", choices=[10, 25], type=int)
     stop = parser.add_mutually_exclusive_group()
-    stop.add_argument("--ranks", type=int, default=60, help="last candidate rank (default 60)")
+    stop.add_argument("--ranks", type=int, default=60, help="last candidate rank from 2 to 60 (default 60)")
     stop.add_argument("--fixed", action="store_true", help="stop at the journal's reference ranks")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--raw", action="store_true", help="raw velocities (default)")
@@ -329,13 +358,16 @@ def main():
     parser.add_argument("--halves", action="store_true", help="first 521 vertical, last 520 horizontal")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
-    require(2 <= args.ranks <= 60, "choose 2 to 60 modes")
+    if not 2 <= args.ranks <= 60:
+        parser.error("--ranks must be an integer from 2 to 60")
+    fields = load(args.path) if args.path is not None else None
     controls()
     if args.path is None:
         print("Synthetic controls passed. Supply a file to run the edge study.")
         return
+    import numpy as np
+
     switch = FRAMES//2+1 if args.halves else (FRAMES//2//BATCH+1)*BATCH
-    fields = load(args.path)
     label = ("RETROSPECTIVE: hidden velocities affect support and scaling"
              if args.retrospective else "raw velocities, training-derived mask")
     print(f"EngineBench edge replay · NumPy {np.__version__}, switch at {switch}, "
@@ -363,4 +395,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    try:
+        main()
+    except ImportError:
+        sys.exit("EngineBench edge replay requires NumPy. In your virtual environment run "
+                 "python3 -m pip install numpy")
+    except (OSError, ValueError) as exc:
+        sys.exit(f"EngineBench edge replay stopped. {exc}. "
+                 f"See engine_physics/ml/flow/Edge.md for setup and the original {run.MEMBER}.")

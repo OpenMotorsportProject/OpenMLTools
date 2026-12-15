@@ -2,9 +2,7 @@
 
 import argparse
 from pathlib import Path
-
-import h5py
-import numpy as np
+import sys
 
 if __package__:
     from . import run
@@ -15,6 +13,8 @@ from studies.classical.algebra import near, require
 
 
 def arrays(h5, raw, split):
+    import numpy as np
+
     phases, indices = split
     uv = []
     for angle in phases:
@@ -49,6 +49,9 @@ def arrays(h5, raw, split):
 def audit(path):
     with path.open("rb") as raw:
         run.verify_source(raw)
+        import h5py
+        import numpy as np
+
         with h5py.File(path, "r") as h5:
             x, y, _ = arrays(h5, raw, ((90, 135, 225), range(700)))
             z, v, vnorm = arrays(h5, raw, ((270,), range(700, 850)))
@@ -76,6 +79,16 @@ def audit(path):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("path", type=Path, help="original EngineBench LSP small v1 .h5 file")
-    audit(cli.parse_args().path)
+    args = cli.parse_args()
+    try:
+        audit(args.path)
+    except ImportError:
+        sys.exit("EngineBench flow audit requires NumPy and h5py. In your virtual environment run "
+                 "python3 -m pip install numpy h5py")
+    except (OSError, ValueError) as exc:
+        sys.exit(f"EngineBench flow audit stopped. {exc}. "
+                 f"See engine_physics/ml/flow/README.md for setup and the original {run.MEMBER}.")
