@@ -1,0 +1,219 @@
+{
+  "minibatch": {
+    "name": "Minibatch SGD",
+    "source": "optimize.py",
+    "test": "Compare 48 two-sample updates with the analytic slope trajectory.",
+    "ports": "Mean of two gradients",
+    "reference": "https://d2l.ai/chapter_optimization/minibatch-sgd.html"
+  },
+  "momentum": {
+    "name": "Momentum",
+    "source": "optimize.py",
+    "test": "Compare test MSE with SGD at equal step count and check a stationary point.",
+    "ports": "Two updates with 0.9 velocity decay",
+    "reference": "https://proceedings.mlr.press/v28/sutskever13.html"
+  },
+  "adagrad": {
+    "name": "AdaGrad",
+    "source": "optimize.py",
+    "test": "Compare test MSE against SGD using the same minibatches.",
+    "ports": "Two updates with cumulative squared gradients",
+    "reference": "https://www.jmlr.org/papers/v12/duchi11a.html"
+  },
+  "rmsprop": {
+    "name": "RMSProp",
+    "source": "optimize.py",
+    "test": "Check the exponential average against unrolled steps and compare held-out MSE.",
+    "ports": "Two updates with 0.9 second-moment decay",
+    "reference": "https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf"
+  },
+  "adam": {
+    "name": "Adam",
+    "source": "optimize.py",
+    "test": "Compare bias-corrected loop and unrolled updates against each other and SGD.",
+    "ports": "Two updates with bias corrections",
+    "reference": "https://arxiv.org/abs/1412.6980"
+  },
+  "schedule": {
+    "name": "Learning-rate schedules",
+    "source": "optimize.py",
+    "test": "Measure how inverse-time decay changes the matched-budget regression error.",
+    "ports": "Two steps with inverse-time decay",
+    "reference": "https://d2l.ai/chapter_optimization/lr-scheduler.html"
+  },
+  "clipping": {
+    "name": "Gradient clipping",
+    "source": "optimize.py",
+    "test": "Check a large negative outlier and compare test MSE against SGD.",
+    "ports": "Two updates clipped to unit magnitude",
+    "reference": "https://proceedings.mlr.press/v28/pascanu13.html"
+  },
+  "finite_difference": {
+    "name": "Central finite differences",
+    "source": "optimize.py",
+    "test": "Compare a symmetric perturbation with the exact quadratic gradient.",
+    "ports": "Central difference of half squared error",
+    "reference": "https://www.jmlr.org/papers/v18/17-468.html"
+  },
+  "autodiff": {
+    "name": "Automatic differentiation",
+    "source": "optimize.py",
+    "test": "Compare product-rule tangents with analytic and central-difference gradients.",
+    "ports": "Forward-mode dual product",
+    "reference": "https://www.jmlr.org/papers/v18/17-468.html"
+  },
+  "mlp": {
+    "name": "MLP training",
+    "source": "layers.py",
+    "test": "Check all nine gradients and compare held-out error before and after training.",
+    "ports": "One hidden-weight gradient step",
+    "reference": "https://www.deeplearningbook.org/contents/mlp.html"
+  },
+  "normalization": {
+    "name": "Layer normalization",
+    "source": "layers.py",
+    "test": "Check a constant triple and compare normalized outputs across implementations.",
+    "ports": "Third standardized activation of three",
+    "reference": "https://arxiv.org/abs/1607.06450"
+  },
+  "dropout": {
+    "name": "Inverted dropout",
+    "source": "layers.py",
+    "test": "Average both equiprobable masks to recover the original activation.",
+    "ports": "Apply an explicit half-keep mask",
+    "reference": "https://www.jmlr.org/papers/v15/srivastava14a.html"
+  },
+  "residual": {
+    "name": "Residual blocks",
+    "source": "layers.py",
+    "test": "Compare skip plus tanh across all 125 triples including a zero residual.",
+    "ports": "One skip connection around a tanh transform",
+    "reference": "https://arxiv.org/abs/1512.03385"
+  },
+  "depthwise_conv": {
+    "name": "Depthwise convolution",
+    "source": "layers.py",
+    "test": "Check channel isolation by zeroing one input and comparing both outputs.",
+    "ports": "Two separate two-tap channel outputs",
+    "reference": "https://arxiv.org/abs/1704.04861"
+  },
+  "temporal_conv": {
+    "name": "Temporal convolution",
+    "source": "layers.py",
+    "test": "Change an unseen future sample and require unchanged output.",
+    "ports": "Three-tap causal filter",
+    "reference": "https://arxiv.org/abs/1803.01271"
+  },
+  "gru": {
+    "name": "Gated recurrent unit",
+    "source": "layers.py",
+    "test": "Check zero input and state plus signed transition values across ports.",
+    "ports": "One reset and update transition",
+    "reference": "https://arxiv.org/abs/1406.1078"
+  },
+  "lstm": {
+    "name": "Long short-term memory",
+    "source": "layers.py",
+    "test": "Check zero state and compare gated output for varying initial cell values.",
+    "ports": "One cell transition and output gate",
+    "reference": "https://d2l.ai/chapter_recurrent-modern/lstm.html"
+  },
+  "autoencoder": {
+    "name": "Autoencoder",
+    "source": "layers.py",
+    "test": "Compare bottleneck reconstruction error with its closed form in C++.",
+    "ports": "Two-to-one mean encoder and tied-value reconstruction loss",
+    "reference": "https://www.jmlr.org/papers/v11/vincent10a.html"
+  },
+  "message_passing": {
+    "name": "Graph message passing",
+    "source": "layers.py",
+    "test": "Compare aggregation on an explicit edge list against a two-neighbor mean.",
+    "ports": "One neighbor mean and tanh node update",
+    "reference": "https://proceedings.mlr.press/v70/gilmer17a.html"
+  },
+  "contrastive": {
+    "name": "Contrastive pairs",
+    "source": "representation.py",
+    "test": "Reverse positive and negative roles and compare frozen-feature error with a sensor mean.",
+    "ports": "Two-candidate softmax loss",
+    "reference": "https://proceedings.mlr.press/v119/chen20j.html"
+  },
+  "masked_signals": {
+    "name": "Masked signals",
+    "source": "representation.py",
+    "test": "Withhold the middle measurement and compare transferred features with the side mean.",
+    "ports": "Squared error on a masked center",
+    "reference": "https://arxiv.org/abs/2111.06377"
+  },
+  "self_distillation": {
+    "name": "Self-distillation",
+    "source": "representation.py",
+    "test": "Compare a frozen encoder trained against a moving teacher with fixed features.",
+    "ports": "Exponential moving average teacher update",
+    "reference": "https://arxiv.org/abs/2104.14294"
+  },
+  "transfer": {
+    "name": "Transfer learning",
+    "source": "representation.py",
+    "test": "Fit the same readout on frozen encoders and engineered features with 16 labels.",
+    "ports": "One gradient step with a frozen feature",
+    "reference": "https://arxiv.org/abs/1411.1792"
+  },
+  "denoising": {
+    "name": "Denoising",
+    "source": "representation.py",
+    "test": "Compare clean-target pretraining with a fixed untrained encoder on a held-out session.",
+    "ports": "Squared error for additive corruption",
+    "reference": "https://www.jmlr.org/papers/v11/vincent10a.html"
+  },
+  "multihead": {
+    "name": "Multi-head causal attention",
+    "source": "attention.py",
+    "test": "Compare three fitted seeds with lookup, majority and uniform attention on unseen patterns.",
+    "ports": "Two scalar heads and full three-parameter reader inference",
+    "reference": "https://arxiv.org/abs/1706.03762"
+  },
+  "positional": {
+    "name": "Positional encoding",
+    "source": "attention.py",
+    "test": "Compare sinusoidal key projections in full and incremental decoding.",
+    "ports": "Add a sinusoid to the third key",
+    "reference": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html"
+  },
+  "masking": {
+    "name": "Causal and padding masks",
+    "source": "attention.py",
+    "test": "Append an extreme future value and pad event lists without altering earlier logits.",
+    "ports": "Prefix context and zero-padded event inference",
+    "reference": "https://arxiv.org/abs/1706.03762"
+  },
+  "kv_cache": {
+    "name": "Key and value cache",
+    "source": "attention.py",
+    "test": "Compare every prefix with and without cached activations.",
+    "ports": "Append a key and value to an existing prefix and score it",
+    "reference": "https://arxiv.org/abs/1911.02150"
+  },
+  "patching": {
+    "name": "Sequence patching",
+    "source": "attention.py",
+    "test": "Check pair stride and right padding on odd-length sequences.",
+    "ports": "Two non-overlapping mean patches",
+    "reference": "https://arxiv.org/abs/2211.14730"
+  },
+  "adapters": {
+    "name": "Residual adapters",
+    "source": "attention.py",
+    "test": "Compare held-out log loss of the identity baseline and a fitted up-projection.",
+    "ports": "One scalar bottleneck residual",
+    "reference": "https://proceedings.mlr.press/v97/houlsby19a.html"
+  },
+  "distillation": {
+    "name": "Knowledge distillation",
+    "source": "attention.py",
+    "test": "Fit to soft teacher logits and compare the student against the teacher on held-out sign labels.",
+    "ports": "Temperature-scaled logit derivative",
+    "reference": "https://arxiv.org/abs/1503.02531"
+  }
+}
