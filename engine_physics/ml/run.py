@@ -51,6 +51,8 @@ def preflight(selected):
 
 
 def run(args):
+    if args.report and not args.report.expanduser().is_file():
+        raise ValueError(f"Report file not found at {args.report}. Omit --report for the public controls.")
     selected = [args.study] if args.study else list(TOPICS)
     if args.local:
         preflight(selected)
@@ -94,5 +96,8 @@ if __name__ == "__main__":
         parser.error("run without Python optimization")
     try:
         run(options)
+    except subprocess.CalledProcessError as error:
+        # Each study reports its own failure on stderr. Preserve its exit status.
+        sys.exit(error.returncode)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         sys.exit(f"Study checks stopped. {error}")

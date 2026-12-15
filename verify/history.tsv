@@ -111,3 +111,5 @@ ts	id	event	commit	hash	note	result
 2026-12-15T08:15:29Z	engine-ml	sync	23370c5	dfb9899cdf0083ab	Verified nonnegative finite MAE and positive counts on all recorded scores. The combined runner names missing local datasets before fitting. The default six-group checks and Lean passed.	holds
 2026-12-15T08:34:19Z	engine-ml	run	11b6baa	4b13166255103b90	exit 0, 5.6 s	holds
 2026-12-15T08:34:24Z	engine-ml	sync	11b6baa	4b13166255103b90	Replaced theorem-text matching with Lean environment inspection and an attributed native-axiom rejection. Verified six groups on redirected legacy encodings and a C locale.	holds
+2026-12-15T08:40:04Z	engine-ml	run	b64c472	962e787625efd98f	exit 0, 9.8 s	holds
+2026-12-15T08:40:14Z	engine-ml	sync	b64c472	962e787625efd98f	Checked missing and wrong PDF paths each produce one diagnostic. Child failure codes are preserved and full runs verify all six studies.	holds
