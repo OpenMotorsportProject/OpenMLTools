@@ -12,7 +12,7 @@ Explore **153 interactive examples** on macOS, Windows or Linux. Compare filters
 cargo run --locked --manifest-path desktop/Cargo.toml
 ```
 
-The app computes locally in Rust. The first build may download dependencies. You can also [download a platform build and verify its checksum](desktop/BUILD.md). The Python examples and [language comparisons](verify/README.md) run separately.
+The app computes locally in Rust. The first build may download dependencies. You can also [download a platform build and verify its signed provenance](desktop/BUILD.md). The Python examples and [language comparisons](verify/README.md) run separately.
 
 ![Native signal tracking view with a moving average pinned against the active filter](desktop/screens/signal.png)
 

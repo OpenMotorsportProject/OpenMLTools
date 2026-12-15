@@ -127,7 +127,6 @@ def package(binary, output):
     receipt = f"{digest(archive)}  {archive.name}\n"
     with (output / "SHA256SUMS.txt").open("x", encoding="ascii", newline="\n") as handle:
         handle.write(receipt)
-    print(receipt, end="")
     return archive
 
 
@@ -166,7 +165,9 @@ if __name__ == "__main__":
     args = cli.parse_args()
     if args.self_test and not (args.binary or args.output):
         self_test()
+        print("Packaging self-test passed")
     elif args.binary and args.output and not args.self_test:
         package(args.binary, args.output)
+        print((args.output / "SHA256SUMS.txt").read_text(encoding="ascii"), end="")
     else:
         cli.error("supply --binary and --output together or use --self-test")

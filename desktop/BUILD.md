@@ -8,11 +8,30 @@ The [Native desktop workflow](../.github/workflows/desktop.yml) tests the Rust a
 | macOS 26, Apple silicon | `OpenMLTools-macos-arm64.zip` | Open `OpenMLTools.app`. |
 | Windows Server 2025 x64 | `OpenMLTools-windows-x64.zip` | Open `openmltools.exe` on a desktop with OpenGL support. |
 
-Open [Native desktop runs](https://github.com/OpenMotorsportProject/OpenMLTools/actions/workflows/desktop.yml), select a **successful push to main** for the revision you want, then download its platform ZIP. GitHub requires sign-in for [workflow artifacts](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/downloading-workflow-artifacts). They expire after 14 days. Each ZIP contains the executable, MIT license and attribution notes.
+## Verify before opening
 
-Before extracting, compare the ZIP's SHA-256 digest with the value printed in the **same run's job summary**. For example, use `shasum -a 256 OpenMLTools-macos-arm64.zip`, `sha256sum OpenMLTools-linux-x64.zip` or PowerShell's `Get-FileHash .\OpenMLTools-windows-x64.zip -Algorithm SHA256`. A digest checks file integrity relative to that run. It cannot independently authenticate the publisher.
+For version 0.1.1 and later, download your ZIP, `SHA256SUMS.txt` and `OpenMLTools.sigstore.json` from the same [desktop release](https://github.com/OpenMotorsportProject/OpenMLTools/releases). Keep the original filenames and line endings in one directory. The earlier 0.1.0 release has checksums only. Do not use its files with a new bundle.
 
-The Mac app uses an ad hoc signature and Apple's [hardened runtime](https://developer.apple.com/documentation/security/hardened-runtime). It has no Developer ID or notarization. The Windows and Linux builds are unsigned. System policies can block these downloads. Keep those policies in place and use a trusted local build when appropriate.
+Use a trusted checkout of the release tag, Python 3.10+ and a recent [GitHub CLI with attestation verification](https://cli.github.com/manual/gh_attestation_verify). Confirm the full commit against the intended release and the [successful main workflow](https://github.com/OpenMotorsportProject/OpenMLTools/actions/workflows/desktop.yml). Run the [verifier](verify_release.py) from that checkout, outside the downloads directory. In these examples the downloads are in `../downloads`.
+
+```sh
+# Apple silicon
+python3 -B desktop/verify_release.py ../downloads --commit "$(git rev-parse HEAD)" --platform macos-arm64
+
+# Linux
+python3 -B desktop/verify_release.py ../downloads --commit "$(git rev-parse HEAD)" --platform linux-x64
+```
+
+```powershell
+# Windows
+python -B desktop/verify_release.py ../downloads --commit (git rev-parse HEAD) --platform windows-x64
+```
+
+Omit `--platform` to verify all three ZIPs. The CLI can require network access to refresh its trust roots. If verification fails or required files are missing, stop before extraction. Only open the files you verified.
+
+The [GitHub attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) signs the provenance of the three exact archives and the checksum list. The verifier checks the repository, workflow, hosted runner, main branch and trusted commit. It also checks the signed filenames, the full manifest and the requested ZIP digests. The [unit tests](tests/test_verify_release.py) simulate the CLI response. The workflow separately verifies the real bundle.
+
+**Platform signing is separate.** The Mac app has an ad hoc signature and Apple's [hardened runtime](https://developer.apple.com/documentation/security/hardened-runtime). Apple Developer ID signing and notarization are pending. Windows Authenticode is pending. Linux uses the archive attestation. Operating systems can still block execution. Keep protections enabled and build from trusted source if needed.
 
 ## Rebuild from a trusted checkout
 
@@ -30,7 +49,9 @@ On Windows substitute `python` and add `.exe` to the binary path. If you overrid
 
 ## Build safeguards
 
-The workflow grants read access to repository contents, disables persisted checkout credentials and pins action revisions. It verifies the SHA-256 digest of the [cargo-audit 0.23.0 release](https://github.com/rustsec/rustsec/releases/tag/cargo-audit%2Fv0.23.0) before checking [Cargo.lock](Cargo.lock) against the current [RustSec database](https://rustsec.org/). Run `cargo audit --file desktop/Cargo.lock --deny warnings` locally with that tool installed. Dependency findings or warnings fail the workflow. This check covers published advisories and may change as the database evolves.
+The test and build jobs have read-only repository access. Checkout credentials are not persisted and action revisions are pinned. It verifies the SHA-256 digest of the [cargo-audit 0.23.0 release](https://github.com/rustsec/rustsec/releases/tag/cargo-audit%2Fv0.23.0) before checking [Cargo.lock](Cargo.lock) against the current [RustSec database](https://rustsec.org/). Run `cargo audit --file desktop/Cargo.lock --deny warnings` locally with that tool installed. Dependency findings or warnings fail the workflow. This check covers published advisories and may change as the database evolves.
+
+Only a push to the project’s main branch can enter the separate signing job after all target builds pass. This job checks the names, source commit, run ID and SHA-256 digests of the raw workflow artifacts. It does not check out code, extract the archives or execute their contents. Only this job can request the OIDC token and write attestations. The original build artifacts and verification files have a 14-day workflow retention period. Release assets are separate copies.
 
 The tests and release build use Cargo's [locked and offline options](https://doc.rust-lang.org/cargo/commands/cargo-build.html) after fetching dependencies. These options restrict Cargo's registry access. They do not sandbox dependency build scripts. Only run build commands on trusted source. Pull requests run the build without uploading executables.
 

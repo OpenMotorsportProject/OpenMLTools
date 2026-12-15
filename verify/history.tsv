@@ -83,3 +83,10 @@ ts	id	event	commit	hash	note	result
 2026-12-15T01:01:11Z	native	sync	e6c4ce5	0e2d6ef2f75089b4	Reviewed the slider and numeric label bindings in ui.rs and views.rs. Rechecked the headless controls, plotting and numerical tests.	holds
 2026-12-15T01:11:39Z	native	amend	25cf3db	6489c9179162843b	was {"property":"Desktop interactions preserve fitted precision and match the reference tools, reader, traces and decision grid.","covers":"desktop/src/catalog.rs,desktop/src/lab.rs,desktop/src/lib.rs,desktop/src/main.rs,desktop/src/plot.rs,desktop/src/surface.rs,desktop/src/ui.rs,desktop/src/views.rs,desktop/tests/parity.rs,desktop/tests/expected.tsv,desktop/Cargo.toml,desktop/Cargo.lock","command":"cargo test --locked --offline --manifest-path desktop/Cargo.toml","level":"sampled"} evidence: UI review requested labeled controls and direct links. The native tests now check each guide and all 918 source locations.	unchecked
 2026-12-15T01:12:14Z	native	run	25cf3db	6489c9179162843b	exit 0, 1.6 s	holds
+2026-12-15T01:32:44Z	native	run	e2552ae	7a2c16e9783cb20d	exit 0, 69.6 s	holds
+2026-12-15T01:33:54Z	native	sync	e2552ae	7a2c16e9783cb20d	Only the desktop package version changed to 0.1.1 in Cargo.toml and Cargo.lock. The unchanged UI and numerical tests passed in an isolated offline build.	holds
+2026-12-15T01:33:54Z	package	run	e2552ae	2a782f986ee31a81	exit 0, 1 s	holds
+2026-12-15T01:33:56Z	package	sync	e2552ae	2a782f986ee31a81	Reviewed the separation of the self-test output from the final checksum. The executable, ZIP and receipt validations passed.	holds
+2026-12-15T01:34:27Z	integrity	add	e2552ae	392fa4329f368d9e	Verification binds each archive to the exact repository, workflow, main branch, source revision and signed manifest.	unchecked
+2026-12-15T01:34:28Z	integrity	mutate	e2552ae	392fa4329f368d9e	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/integrity.txt	killed 1 of 1
+2026-12-15T01:34:28Z	integrity	run	e2552ae	392fa4329f368d9e	exit 0, 0.5 s	holds

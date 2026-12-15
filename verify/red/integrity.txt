@@ -1,0 +1,33 @@
+# made by 100x verify mutate
+# command: python3 -B -m unittest discover -s desktop/tests -p test_verify_release.py
+# defect: desktop/verify_release.py:48 edit: Detect verification of a different GitHub branch.
+# exit: 1
+# digest: 4e136da59d6747e1
+FAIL  integrity. a planted defect made the check fail at desktop/verify_release.py:48: edit: Detect verification of a different GitHub branch. (exit 1)
+F..........
+======================================================================
+FAIL: test_all_files_and_policy (test_verify_release.VerifyReleaseTests.test_all_files_and_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/desktop/tests/test_verify_release.py", line 61, in test_all_files_and_policy
+    self.assertEqual(call.args[0], [
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+        "gh", "attestation", "verify", str(self.root / name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        "--format", "json",
+        ^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+AssertionError: Lists differ: ['gh'[502 chars]eads/another-branch', '--source-digest', 'abcd[137 chars]son'] != ['gh'[502 chars]eads/main', '--source-digest', 'abcd1234abcd12[127 chars]son']
+
+First differing element 11:
+'refs/heads/another-branch'
+'refs/heads/main'
+
+Diff is 774 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.059s
+
+FAILED (failures=1)

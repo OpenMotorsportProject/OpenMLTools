@@ -31,6 +31,10 @@ The [catalog release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/
 - The [desktop app](../desktop/README.md) brings together 42 foundations and 111 study calculations. The [459 reference rows](../desktop/tests/expected.tsv) cover three inputs per example. The live signal, attention and quantization views have [separate tests](../desktop/src/lab.rs).
 - Fortran joins Python, C, C++, Rust and Lean in the [host comparisons](../verify/README.md). The [historical replay](../experiments/reference.f90) covers Norris and Iris. The Fortran classifier runs on the host. The earlier [C board measurements](Board-measurements.md) and C and Rust instruction archives retain their original scope.
 
+## Desktop distribution
+
+The [verification guide](../desktop/BUILD.md) covers the Windows x64, Linux x64 and Apple silicon ZIPs. The release workflow authenticates the archives using GitHub Actions. Apple Developer ID, notarization and Windows Authenticode remain pending. The [security checks](../SECURITY.md) describe the separate scopes of source scanning, dependency alerts, artifact provenance and numerical tests.
+
 ## Open measurements
 
 - [ ] Run the Teensy firmware with a working USB data link. No hardware claim follows from successful compilation.
