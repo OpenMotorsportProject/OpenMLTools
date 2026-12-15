@@ -99,3 +99,5 @@ ts	id	event	commit	hash	note	result
 2026-12-15T05:56:41Z	system	sync	d190d0a	488f1b4c74b700bc	Read verify/check.py changes for the applied runner and required note links. The offline suite passed.	holds
 2026-12-15T07:10:06Z	system	run	abbabfa	09dd2f1331d498ec	exit 0, 50.5 s	holds
 2026-12-15T07:10:57Z	system	sync	abbabfa	09dd2f1331d498ec	Reviewed verify/check.py for the offline engine solver, Lean verification and required linked notes. Full offline check passed.	holds
+2026-12-15T07:17:34Z	system	run	2b7495a	4ca2fa08c199b41a	exit 0, 29.4 s	holds
+2026-12-15T07:18:04Z	system	sync	2b7495a	4ca2fa08c199b41a	Reviewed the opt-in Swarm receipt writer. The full suite passed. Quick checks and dirty revisions cannot publish a result.	holds

@@ -4,6 +4,12 @@ From a checkout with Python 3.10 or newer, run `python3 -B verify/check.py --qui
 
 Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to add host builds, the Lean proof, six-language comparisons and deterministic transformer retraining. The runner fails on missing tools. It uses temporary compilation directories and leaves retained measurements untouched.
 
+### Local Swarm Dashboard checks on macOS
+
+After linking this repository in **Commit history → Repositories**, opt in per checkout with `git config --local openml.swarmChecks true`. The regular full check above records its latest result under `~/Library/Application Support/Swarm Dashboard/Checks` for this checkout and commit. The record contains the commit hash, status, time and a short description. The dashboard reads it on refresh. Nothing is uploaded. The optional private PDF comparison is a separate check.
+
+Only a full run starting and ending clean at the same revision writes a result. A quick run, interrupted run or dirty checkout leaves earlier results alone. Committing alone does not run project code. Use `git config --local --unset openml.swarmChecks` to stop recording future results.
+
 The [Fortran builder](../tools/fortran.py) uses `gfortran` or the compiler path in `FC`, with `-std=f2008 -O2 -fcheck=all -ffpe-trap=invalid,zero,overflow`. The [Fortran regression checks](Fortran.md) include deliberate faults for all nine executable examples. The NIST download and instruction replays are optional.
 
 | Evidence | Recompute | Interpretation |

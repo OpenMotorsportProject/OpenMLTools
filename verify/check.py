@@ -1,6 +1,8 @@
 """Run offline checks from a clone, with an optional machine-code replay."""
 
 import argparse
+import datetime as dt
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import uuid
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +78,59 @@ def preflight():
         raise ValueError(f"Missing {', '.join(missing)}. See README.md or use --quick.")
 
 
+def swarm_head():
+    """Only an opted-in, clean checkout can produce a dashboard receipt."""
+    if sys.platform != "darwin" or not (ROOT / ".git").exists():
+        return None
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="")
+
+    def git(*args):
+        return subprocess.check_output(
+            ["/usr/bin/git", "--no-optional-locks", "-c", "core.fsmonitor=false", *args],
+            cwd=ROOT, env=env, stderr=subprocess.DEVNULL, timeout=15, text=True).strip()
+
+    try:
+        if git("config", "--local", "--bool", "--get", "openml.swarmChecks") != "true":
+            return None
+        if Path(git("rev-parse", "--show-toplevel")).resolve() != ROOT:
+            return None
+        sha = git("rev-parse", "--verify", "HEAD^{commit}")
+        if not git("status", "--porcelain", "--untracked-files=normal"):
+            return sha
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return None
+
+
+def publish_check(sha, passed, emulate):
+    """Match Swarm's local receipt format. Reporting cannot change the test result."""
+    if not sha:
+        return
+    if swarm_head() != sha:
+        print("Skipped dashboard result because the checkout changed.", file=sys.stderr)
+        return
+    key = hashlib.sha256(str(ROOT).encode()).hexdigest()
+    folder = Path.home() / "Library/Application Support/Swarm Dashboard/Checks" / key
+    summary = "OpenMLTools offline verification including engine physics and Lean"
+    if emulate:
+        summary += " and instruction replay"
+    result = dict(sha=sha, summary=summary, outcome="passed" if passed else "failed",
+                  recorded=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    staging = folder / (uuid.uuid4().hex + ".new")
+    try:
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+        try:
+            with staging.open("x", encoding="utf8") as output:
+                json.dump(result, output)
+            os.replace(staging, folder / (sha + ".json"))
+        finally:
+            staging.unlink(missing_ok=True)
+        print(f"Swarm local check {result['outcome']} for {sha[:12]}")
+    except OSError as exc:
+        print(f"Could not save the local Swarm result. {exc}", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
         epilog="For a first example, try python3 -B tools/trace.py -1 -1")
@@ -83,6 +139,16 @@ def main():
     parser.add_argument("--emulate", action="store_true",
                         help="also replay all target code with Unicorn 2.1.4")
     args = parser.parse_args()
+    sha = None if args.quick else swarm_head()
+    try:
+        run_suites(args)
+    except Exception:
+        publish_check(sha, False, args.emulate)
+        raise
+    publish_check(sha, True, args.emulate)
+
+
+def run_suites(args):
     if sys.version_info < (3, 10):
         raise ValueError("Use Python 3.10+ for statistics.linear_regression.")
     if not args.quick:
