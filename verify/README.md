@@ -8,6 +8,7 @@ The [Fortran builder](../tools/fortran.py) uses `gfortran` or the compiler path 
 
 | Evidence | Recompute | Interpretation |
 |---|---|---|
+| [Engine physics](../engine_physics/README.md) | `python3 -B engine_physics/run.py` | Quick runs check simulated cycles, valves, exchange and accounting. Full runs also check exact Lean results and proof dependencies. PDF replay is optional and private. |
 | [Applied examples](../applied/README.md) | `python3 -B applied/run.py` | Six automotive studies, QR and derivative controls, and the historical search example run in both quick and full checks. The research index check validates local references offline. |
 | [743 triples in six languages](../core/README.md) | `python3 -B core/check.py` | 187,236 scalar comparisons including boundary cases. Only the mathematical integer decision has a general Lean proof. |
 | [Fortran reference replay](../experiments/reference.f90) | `python3 -B experiments/validate.py --fortran` | Compare ten Norris statistics, 28 Fisher entries and 1,950 classifications with Python. |

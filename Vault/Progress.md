@@ -3,6 +3,10 @@ tags: [openmltools, progress]
 ---
 # Progress and next experiment
 
+## 2026-12-15 · Engine physics
+
+The [parallel lab](../engine_physics/README.md) connects valve events, ideal-gas exchange, cylinder work and a report audit. The next check needs a second independent run to test the proposed fuel and mass bases, followed by crank-resolved measurements to test combustion phasing. [Validation sources](../engine_physics/Sources.md#public-data-for-future-validation)
+
 ## 2026-12-14 · First reproducible series
 
 The [original release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/a51a3e85381c346b35fc5597a0d224641ed6350a) used five host languages. The links below follow the current examples.

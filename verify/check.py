@@ -34,6 +34,7 @@ def check_links():
     required = {ROOT / d / "README.md" for d in ("core", "iris", "experiments",
                                                     "embedded", "transformer", "verify")}
     required.update((ROOT / "Vault").glob("*.md"))
+    required.update((ROOT / "engine_physics").glob("*.md"))
     required.update((ROOT / "applied").glob("*.md"))
     required.update(ROOT / "studies" / name / "README.md"
                     for name in ("signals", "classical", "neural", "edge"))
@@ -78,7 +79,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
         epilog="For a first example, try python3 -B tools/trace.py -1 -1")
     parser.add_argument("--quick", action="store_true",
-                        help="Python core, experiments, Iris and archive checks only")
+                        help="Python, study and archive checks without host compilation")
     parser.add_argument("--emulate", action="store_true",
                         help="also replay all target code with Unicorn 2.1.4")
     args = parser.parse_args()
@@ -95,6 +96,7 @@ def main():
             ("Target archives", "embedded/matrix.py", "check"),
             ("Catalog studies", "studies/run.py", *flags),
             ("Applied examples", "applied/run.py"),
+            ("Engine physics", "engine_physics/run.py", *flags),
             ("Desktop fixtures", "desktop/tests/oracle.py")]
     if not args.quick:
         jobs.append(("Transformer", "transformer/run.py"))

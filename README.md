@@ -13,6 +13,10 @@ python3 -B applied/run.py
 python3 -B applied/run.py --find battery
 ```
 
+## Engine physics lab
+
+[Start with a cylinder](engine_physics/README.md) and follow charge, pressure, work and losses to the crankshaft. The separate Python and Lean project also [tests two fuel consumption formulas](engine_physics/Readout.md) against a locally supplied simulation report. Run `python3 -B engine_physics/run.py` for the public checks and Lean proofs or add `--python-only` for the numerical controls.
+
 ## Try the native Rust app
 
 Explore **153 interactive examples** on macOS, Windows or Linux. Compare filters on the same noisy signal, change attention weights and see where int8 rounding flips an Iris prediction. With Rust 1.95 or newer and the [desktop prerequisites](desktop/README.md), run from the repository root.

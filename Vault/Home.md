@@ -8,6 +8,7 @@ tags: [openmltools, index]
 
 | Question | Next note |
 |---|---|
+| What turns cylinder pressure into torque? | [Engine physics](../engine_physics/README.md), [readout audit](../engine_physics/Readout.md) and [Lean proof inventory](../engine_physics/Equations.md#verification) |
 | Where can I change inputs and compare predictions? | [Native Rust app](../desktop/README.md) with signal, attention and quantization views |
 | Which tools have runnable examples? | [Learning path](Catalog.md) and [111-tool index](Tools.md) |
 | How can I use them on automotive problems? | [Engine maps, fuel economy, speed, attitude and suspension](../applied/README.md) |
