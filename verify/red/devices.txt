@@ -1,0 +1,23 @@
+# made by 100x verify mutate
+# command: python3 -B studies/edge/run.py --python-only
+# defect: studies/edge/board.h:17 edit: Break the devices reference check
+# exit: 1
+# digest: b15b22ded5f855ff
+FAIL  devices. a planted defect made the check fail at studies/edge/board.h:17: edit: Break the devices reference check (exit 1)
+Iris errors / 100 (majority, exact, int8, pruned) [51, 12, 12, 12], max margin error 0.879818 mm²
+Changed decisions on 65536-point slice 12, first (z,w,numerator,q) (-69, 119, -3273, 1)
+Gridworld matched 14 values after 510 sweeps, shortest paths after 4, 56 Q values matched. All 8 policies recovered by IPS.
+21 builds, 15 listings. Mode check.
+Traceback (most recent call last):
+  File "<project>/studies/edge/run.py", line 80, in <module>
+    main()
+    ~~~~^^
+  File "<project>/studies/edge/run.py", line 76, in main
+    boards.validate(board, json.loads((HERE / f"{board}.json").read_text()))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/edge/boards.py", line 37, in validate
+    require(data["board"] == board and data["sources"] == sources(board), "source mismatch")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/edge/compression.py", line 13, in require
+    raise ValueError(reason)
+ValueError: source mismatch

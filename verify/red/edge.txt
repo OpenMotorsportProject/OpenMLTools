@@ -1,0 +1,21 @@
+# made by 100x verify mutate
+# command: python3 -B studies/edge/run.py
+# defect: studies/edge/decisions.py:43 edit: Break the edge reference check
+# exit: 1
+# digest: aa41bc6aa7e7a0f8
+FAIL  edge. a planted defect made the check fail at studies/edge/decisions.py:43: edit: Break the edge reference check (exit 1)
+Iris errors / 100 (majority, exact, int8, pruned) [51, 12, 12, 12], max margin error 0.879818 mm²
+Changed decisions on 65536-point slice 12, first (z,w,numerator,q) (-69, 119, -3273, 1)
+Traceback (most recent call last):
+  File "<project>/studies/edge/run.py", line 80, in <module>
+    main()
+    ~~~~^^
+  File "<project>/studies/edge/run.py", line 60, in main
+    decisions.experiment()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "<project>/studies/edge/decisions.py", line 94, in experiment
+    require(abs(q[s][a] - (-1+optimal[step(s, a)])) < 1e-10, "Q error")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/edge/compression.py", line 13, in require
+    raise ValueError(reason)
+ValueError: Q error

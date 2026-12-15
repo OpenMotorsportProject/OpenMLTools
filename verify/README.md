@@ -30,5 +30,12 @@ The [property ledger](ledger.tsv) records local verification commands and source
 | [Change the archived C decision](red/embedded.txt) | Source fingerprint mismatch before replay |
 | [Erase the transformer's output](red/recall.txt) | Learned retrieval advantage lost |
 | [Remove required tool metadata](red/system.txt) | Integrated check rejects incomplete evidence |
+| [Duplicate a tool ID](red/inventory.txt) | Inventory rejects the duplicate |
+| [Drop process noise](red/signals.txt) | Kalman gains fail their analytic check |
+| [Remove recursive forgetting](red/classical.txt) | Closed-form discounted regression disagrees |
+| [Change an unknown-class tie](red/neural.txt) | The equal-logit case changes label |
+| [Disable Q updates](red/edge.txt) | The learned values disagree with optimal returns |
+| [Change a Rust weight](red/deploy.txt) | The target source and archive differ |
+| [Change the hardware checksum seed](red/devices.txt) | The serial evidence belongs to a different program |
 
 A successful rerun is a software check. It grants no deployment approval. None of this project has been peer reviewed or prepared for submission. Return to the [research log](../Vault/Progress.md).

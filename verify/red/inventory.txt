@@ -1,0 +1,15 @@
+# made by 100x verify mutate
+# command: python3 -B studies/run.py --list
+# defect: studies/catalog.json:5 edit: Break the inventory reference check
+# exit: 1
+# digest: 659638a51bf79076
+FAIL  inventory. a planted defect made the check fail at studies/catalog.json:5: edit: Break the inventory reference check (exit 1)
+Traceback (most recent call last):
+  File "<project>/studies/run.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "<project>/studies/run.py", line 84, in main
+    tools = inventory()
+  File "<project>/studies/run.py", line 35, in inventory
+    raise ValueError(f"Duplicate or missing tool {key}")
+ValueError: Duplicate or missing tool welford

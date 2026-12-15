@@ -1,0 +1,19 @@
+# made by 100x verify mutate
+# command: python3 -B studies/signals/run.py
+# defect: studies/signals/temporal.py:51 edit: Break the signals reference check
+# exit: 1
+# digest: c1faf849c941ae8e
+FAIL  signals. a planted defect made the check fail at studies/signals/temporal.py:51: edit: Break the signals reference check (exit 1)
+Traceback (most recent call last):
+  File "<project>/studies/signals/run.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "<project>/studies/signals/run.py", line 62, in main
+    checks.time_tests()
+    ~~~~~~~~~~~~~~~~~^^
+  File "<project>/studies/signals/checks.py", line 162, in time_tests
+    check(math.isclose(ts.kalman([0, 3, 6]), 4.5), "Kalman gains 2/3 then 5/8")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/signals/checks.py", line 91, in check
+    raise ValueError(name)
+ValueError: Kalman gains 2/3 then 5/8

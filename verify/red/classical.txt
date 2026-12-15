@@ -1,0 +1,23 @@
+# made by 100x verify mutate
+# command: python3 -B studies/classical/run.py
+# defect: studies/classical/linear.py:109 edit: Ignore the forgetting factor when updating RLS
+# exit: 1
+# digest: 186a0ebd4bb17648
+FAIL  classical. a planted defect made the check fail at studies/classical/linear.py:109: edit: Ignore the forgetting factor when updating RLS (exit 1)
+Traceback (most recent call last):
+  File "<project>/studies/classical/run.py", line 159, in <module>
+    main()
+    ~~~~^^
+  File "<project>/studies/classical/run.py", line 131, in main
+    outputs = module.study(train, test)
+  File "<project>/studies/classical/linear.py", line 159, in study
+    near(wr, fsum(w*z*t for w, z, t in zip(weights, xs, ys))/(0.85**80+fsum(weights)))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/classical/algebra.py", line 12, in near
+    require(isclose(got, expected, rel_tol=tol, abs_tol=tol),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"got {got}, expected {expected}, tolerance {tol}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/classical/algebra.py", line 8, in require
+    raise ValueError(message)
+ValueError: got -0.9954994603345527, expected -0.995499519807507, tolerance 1e-08

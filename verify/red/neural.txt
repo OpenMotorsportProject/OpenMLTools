@@ -1,0 +1,19 @@
+# made by 100x verify mutate
+# command: python3 -B studies/neural/run.py
+# defect: studies/neural/attention.py:79 edit: Break the neural reference check
+# exit: 1
+# digest: b27e9f3b831b8c98
+FAIL  neural. a planted defect made the check fail at studies/neural/attention.py:79: edit: Break the neural reference check (exit 1)
+Traceback (most recent call last):
+  File "<project>/studies/neural/run.py", line 65, in <module>
+    main()
+    ~~~~^^
+  File "<project>/studies/neural/run.py", line 34, in main
+    trials, predictions, cases = attention.experiment()
+                                 ~~~~~~~~~~~~~~~~~~~~^^
+  File "<project>/studies/neural/attention.py", line 140, in experiment
+    require(classify(logits) == 0, "unknown should win a tie")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/neural/attention.py", line 16, in require
+    raise ValueError(reason)
+ValueError: unknown should win a tie

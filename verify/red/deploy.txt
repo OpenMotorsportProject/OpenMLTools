@@ -1,0 +1,16 @@
+# made by 100x verify mutate
+# command: python3 -B studies/edge/targets.py check
+# defect: studies/edge/classify.rs:6 edit: Break the deploy reference check
+# exit: 1
+# digest: 23cad5d5eae39a33
+FAIL  deploy. a planted defect made the check fail at studies/edge/classify.rs:6: edit: Break the deploy reference check (exit 1)
+Traceback (most recent call last):
+  File "<project>/studies/edge/targets.py", line 116, in <module>
+    process(cli.parse_args().mode)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/edge/targets.py", line 108, in process
+    require(result == json.loads(ARCHIVE.read_text()), "Iris target archive mismatch")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/edge/compression.py", line 13, in require
+    raise ValueError(reason)
+ValueError: Iris target archive mismatch
