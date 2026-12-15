@@ -1,8 +1,20 @@
 # OpenMLTools
 
-Trace one prediction from arithmetic to assembly. Fit the same classifier in five languages. Then check what a 32-parameter transformer can learn from four telemetry flags.
+Trace one prediction from arithmetic to assembly. Fit the same classifier in six languages. Then check what a 32-parameter transformer can learn from four telemetry flags.
 
 **This is a public engineering reference. It has not been peer reviewed, is not for submission and does not claim a comprehensive literature review.** Use the [learning path](Vault/Catalog.md) or go directly to the [111-tool index](Vault/Tools.md).
+
+## Try the native Rust app
+
+Explore **153 interactive examples** on macOS, Windows or Linux. Compare filters on the same noisy signal, change attention weights and see where int8 rounding flips an Iris prediction. With Rust 1.95 or newer and the [desktop prerequisites](desktop/README.md), run from the repository root.
+
+```sh
+cargo run --locked --manifest-path desktop/Cargo.toml
+```
+
+The app computes locally in Rust. The first build may download dependencies. You can also [download a platform build and verify its checksum](desktop/BUILD.md). The Python examples and [language comparisons](verify/README.md) run separately.
+
+![Native signal tracking view with a moving average pinned against the active filter](desktop/screens/signal.png)
 
 ## Find an example
 
@@ -12,7 +24,7 @@ python3 -B studies/run.py --tool kalman --python-only
 python3 -B studies/run.py --tool kv_cache
 ```
 
-Every tool has a worked calculation in **Python, C, C++, Rust and Lean**. The larger fits, training loops and experiments run in Python unless a study explicitly lists more ports. A tool selection runs its whole study group. The [index](Vault/Tools.md) links each operation to its validation and an open source for further reading.
+The [42 foundations](core/README.md) and [111 study tools](Vault/Tools.md) each have a worked calculation in **Python, C, C++, Rust, Lean and Fortran**. Python runs the broader fits and training loops unless a study lists additional ports. Selecting a tool runs its whole study group.
 
 | New studies | Tools | Result to explore |
 |---|---:|---|
@@ -41,21 +53,22 @@ At (−1, −1), both squared distances equal 13, so class 0 wins the tie. Incre
 | [02 · Reproduce published numbers](experiments/README.md) | Recompute ten NIST regression statistics, inspect a small discrepancy with Fisher's coefficients and match six Iris error rates from IJCAI 1989 to their printed precision. |
 | [03 · Fit on real data](iris/README.md) | Fit three classifiers and check 450 held-out predictions per language. See why records 71 and 139 cause two nearest-neighbor errors. |
 | [04 · From a classifier to a chip](embedded/README.md) | Compare GCC, Clang and rustc on five microcontroller profiles. Inspect 15 builds and 983,040 emulated calls. This first kernel was tested in emulation. |
-| [05 · Small transformer](transformer/README.md) | Train one attention head in Python and compare all five inference ports. Retrieval and exact lookup both scored 768/768 on eight held-out synthetic assignments. Uniform attention scored 576/768. |
+| [05 · Small transformer](transformer/README.md) | Train one attention head in Python and compare all six inference ports. Retrieval and exact lookup both scored 768/768 on eight held-out synthetic assignments. Uniform attention scored 576/768. |
 
-| Language | Scalar examples | Fitted Iris models | Transformer | Freestanding classifier |
+| Language | Scalar examples | Fitted Iris models | Transformer | Classifier and checks |
 |---|---|---|---|---|
 | Python | [evaluate](core/models.py) | [fit](iris/classify.py) | [train and predict](transformer/model.py) | [distance oracle](embedded/matrix.py) |
 | C11 | [source](core/models.c) | [source](iris/classify.c) | [source](transformer/predict.c) | [source](embedded/classify.c) |
 | C++17 | [source](core/models.cpp) | [source](iris/classify.cpp) | [source](transformer/predict.cpp) | — |
 | Rust 2021 | [source](core/models.rs) | [source](iris/classify.rs) | [source](transformer/predict.rs) | [no_std](embedded/classify.rs) |
 | Lean 4 | [source](core/Models.lean) | [source](iris/Classify.lean) | [source](transformer/Predict.lean) | [integer proof](core/Centroid.lean) |
+| Fortran 2008 | [source](core/models.f90) | [source](iris/classify.f90) | [source](transformer/predict.f90) | [host only](embedded/classify.f90) |
 
 The embedded example covers STM32F103C8, ESP32-C3, RP2040, nRF52840 and ATSAMD21G18A. We picked one part from each of the five leading named families by planned use in the [2024 Embedded Rust community survey](https://onevariable.com/blog/embedded-rust-production/). This measures interest among respondents. It cannot establish a global sales ranking of individual parts.
 
 ## Reproduce a run
 
-For **all host checks**, install Python 3.10+, GCC or Clang for C11 and C++17 with vector extensions, a recent stable Rust compiler and [Lean via elan](https://github.com/leanprover/elan). From the checkout, `lean --version` should report the [pinned version](lean-toolchain). The host runners accept `CC`, `CXX`, `RUSTC` and `LEAN` as executable paths.
+For the **six-language checks**, install Python 3.10+, GCC or Clang for C11 and C++17 with vector extensions, a recent stable Rust compiler, GNU Fortran and [Lean via elan](https://github.com/leanprover/elan). From the checkout, `lean --version` should report the [pinned version](lean-toolchain). The host runners accept `CC`, `CXX`, `RUSTC`, `FC` and `LEAN` as executable paths.
 
 ```sh
 python3 -B verify/check.py

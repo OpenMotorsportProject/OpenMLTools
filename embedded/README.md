@@ -24,7 +24,9 @@ d0 - d1 = 4 (3x - 2y + 1)
 
 At `(-1, -1)` both distances are 13. The tie goes to class 0. At `(0, 0)` the distances are 17 and 13, so class 1 wins. Widening the coordinates before multiplication gives a margin in [−637, 638], easily represented by a signed 32-bit integer.
 
-The [Lean proof](../core/Centroid.lean) covers the identity, decision and tie rule for all mathematical integers. The [five-language checks](../core/check.py) compare the same decision with an independent distance formula. The experiment here follows that decision through two integer implementations to real machine instructions.
+The [Lean proof](../core/Centroid.lean) covers the identity, decision and tie rule for all mathematical integers. The [six-language checks](../core/check.py) compare the same decision with an independent distance formula. The experiment here follows that decision through two integer implementations to real machine instructions.
+
+Run `python3 -B embedded/check_fortran.py` for a separate [Fortran 2008 host calculation](classify.f90). The [test](check_fortran.py) compiles it with GNU Fortran (`FC` overrides `gfortran`), checks every one of the 65,536 predictions against squared distances, and compares the output digest to the target reference. It runs without a device or emulator. The compiler listings below cover C and Rust.
 
 Why does [RISC-V Rust](asm/rv32imc/rustc.s) compare against **638**? The shifts, add and subtraction form `3x - 2y`, whose maximum is 637. The classifier accepts exactly 0 through 637. An unsigned comparison with 638 rejects every negative value too, because its bit pattern represents a large unsigned number. The compiler uses `sltiu` to make this comparison without branching.
 

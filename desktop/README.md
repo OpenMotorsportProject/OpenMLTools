@@ -12,11 +12,27 @@ The first build downloads pinned dependencies. The executable runs offline. It d
 
 ## Try an experiment
 
-- **Signal lab.** Replay a synthetic 12-second trace, compare tracking error and change the filter. A pinned filter processes the same readings.
-- **Attention.** Edit the weights for seed 7 of the [trained reader](../studies/neural/README.md) and check predictions against all 1,920 held-out questions.
-- **Tools.** Search the [111 studies](../Vault/Tools.md) and [42 foundations](../core/README.md), edit inputs and inspect the corresponding source. Rust computes the displayed results. The six-language comparisons run separately.
+- **Signal lab.** Replay a synthetic 12-second trace. Select a filter and use **Pin current** to save its settings. Changing the noise or waveform feeds the same new readings to both filters. Click a trace to inspect a sample or type a precise value into a numeric control.
+- **Attention.** Edit the weights for seed 7 of the [trained reader](../studies/neural/README.md) and check predictions against all 1,920 held-out questions. Select **Conflicting** to see both signs for a single channel. Compare **Zero gains** with **Restore trained**.
+- **Tools.** Search the [111 studies](../Vault/Tools.md) and [42 foundations](../core/README.md) by name, ID or family. Press Enter to open the first result. Click the plot to choose an input. **Source** shows the complete implementation for the selected group in each language. Rust computes the displayed results. The six-language comparisons run separately.
 - **Bench.** Inspect a signed decision and compare the stored [physical observations](../Vault/Board-measurements.md) with the software reference. This view never opens a serial connection.
+
+## Reading the surface
+
+In **Attention → Loss surface**, drag on the mesh to set both gains. The vertical axis measures mean negative log probability of the expected class, in nats. Lower values mean the model assigned more probability to the correct answers. Accuracy can stay constant while this loss changes.
+
+![Attention loss surface over two gains at a fixed unknown bias](screens/attention.png)
+
+The grid spans 0 to 8 on both gain axes and holds the unknown bias at the current setting. The ring marks the trained gain pair at that bias. The trained loss in the header always uses all three original weights. Each grid point groups equivalent questions by the counts of matching and nonmatching events of each sign and their expected class. The headline metrics replay every question. [Tests](src/surface.rs) compare those calculations. Exploring held-out results is an educational exercise. Tuning on these questions would invalidate them as an independent test of a new model.
+
+## Runtime boundaries
+
+The default build reads its example data and program listings from the executable. Source is selectable text. The app provides no code execution, URL launcher, model import, file drop, shell, analytics, updater, device control or network client. Controls use bounded inputs and the search field accepts up to 80 characters. Session settings reset on exit.
+
+The project forbids unsafe Rust in the application crate. The graphics, windowing and clipboard dependencies use system services and can contain unsafe code. The program runs with the user's privileges. The [build and audit notes](BUILD.md) describe the dependency check, packaging, signing limits and test-only screenshot feature. [Third-party notices](NOTICE.md) accompany the binaries.
 
 These are educational examples, unreviewed academically and not for submission. The references are selective.
 
 [Back to the library](../README.md)
+
+[Platform builds and package verification](BUILD.md)

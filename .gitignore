@@ -12,3 +12,4 @@ __pycache__/
 .obsidian/*
 !.obsidian/app.json
 /desktop/target/
+/desktop/dist/

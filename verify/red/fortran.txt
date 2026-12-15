@@ -1,0 +1,39 @@
+# made by 100x verify mutate
+# command: python3 -B verify/fortran.py --mutate
+# defect: embedded/classify.f90:18 edit: Break the fortran reference check
+# exit: 1
+# digest: 7019092057d5d6b8
+FAIL  fortran. a planted defect made the check fail at embedded/classify.f90:18: edit: Break the fortran reference check (exit 1)
+passed tools/fortran.py
+passed core/models.f90
+passed iris/classify.f90
+passed transformer/predict.f90
+passed experiments/reference.f90
+Traceback (most recent call last):
+  File "<project>/verify/fortran.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "<project>/verify/fortran.py", line 168, in main
+    for source in pool.map(lambda p: exercise(p, compiler, mutate), cases):
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 672, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "<project>/verify/fortran.py", line 168, in <lambda>
+    for source in pool.map(lambda p: exercise(p, compiler, mutate), cases):
+                                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/verify/fortran.py", line 124, in exercise
+    raise ValueError(f"{probe.source} [{row},{column}] got {actual}, expected {expected}")
+ValueError: embedded/classify.f90 [127,127] got 1.0, expected 0

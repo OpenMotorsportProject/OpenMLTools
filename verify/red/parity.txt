@@ -1,0 +1,16 @@
+# made by 100x verify mutate
+# command: python3 -B desktop/tests/oracle.py
+# defect: desktop/tests/expected.tsv:1 edit: Break the parity reference check
+# exit: 1
+# digest: 21f049437445bda1
+FAIL  parity. a planted defect made the check fail at desktop/tests/expected.tsv:1: edit: Break the parity reference check (exit 1)
+Traceback (most recent call last):
+  File "<project>/desktop/tests/oracle.py", line 114, in <module>
+    main()
+    ~~~~^^
+  File "<project>/desktop/tests/oracle.py", line 109, in main
+    check(TABLE, rows)
+    ~~~~~^^^^^^^^^^^^^
+  File "<project>/desktop/tests/oracle.py", line 99, in check
+    raise ValueError(f"Wrong {row[0]} output at row {i}: {got} vs {want}")
+ValueError: Wrong core_total output at row 1: 9.0 vs 8.0

@@ -5,6 +5,8 @@ tags: [openmltools, progress]
 
 ## 2026-12-14 · First reproducible series
 
+The [original release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/a51a3e85381c346b35fc5597a0d224641ed6350a) used five host languages. The links below follow the current examples.
+
 | Workstream | Evidence retained | Remaining limit |
 |---|---|---|
 | Numerical examples | [42 outputs](../core/README.md), five ports, negative controls, Lean theorem | Scalar fixtures test calculations. Most do not fit complete models. |
@@ -16,13 +18,18 @@ tags: [openmltools, progress]
 
 ## 2026-12-14 · Catalog completion
 
-The [111 additions](Tools.md) cover the 15 families proposed in the first revision. The list identifies the individual operation compared across languages. Python runs the broader fits and controlled studies. A passing example establishes its stated check on the supplied inputs.
+The [catalog release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/65be3ad6faca4de071c4c1efa7c0fb6505e3ecff) added [111 examples](Tools.md) across 15 families. The list identifies the operation compared across languages. Python runs the broader fits and controlled studies.
 
 - [x] Hold out assignments and omission patterns before permutations. Use an explicit unknown class for missing or conflicting keys.
 - [x] Compare majority, lookup, uniform and learned attention. The [three-parameter reader](../studies/neural/README.md) matched lookup on each of 1,920 questions at each of three seeds. These questions share eight assignments. [Individual predictions](../studies/neural/predictions.csv) preserve errors and tie behavior is tested separately.
 - [x] Recheck the [32-parameter model](../transformer/README.md) separately. Its task, prior information and data differ, so the parameter counts do not measure a compression ratio.
 - [x] Add [published numerical checks](../studies/signals/README.md), [Fisher-derived fit checks](../studies/classical/README.md), a [worked derivative](../studies/neural/README.md) and a [textbook gridworld](../studies/edge/README.md).
 - [x] Run manual board tests on ESP32 and Nano R4. Retain [counter samples and protocol](Board-measurements.md) separately from the emulated compiler evidence.
+
+## 2026-12-14 · Native Rust app and Fortran
+
+- The [desktop app](../desktop/README.md) brings together 42 foundations and 111 study calculations. The [459 reference rows](../desktop/tests/expected.tsv) cover three inputs per example. The live signal, attention and quantization views have [separate tests](../desktop/src/lab.rs).
+- Fortran joins Python, C, C++, Rust and Lean in the [host comparisons](../verify/README.md). The [historical replay](../experiments/reference.f90) covers Norris and Iris. The Fortran classifier runs on the host. The earlier [C board measurements](Board-measurements.md) and C and Rust instruction archives retain their original scope.
 
 ## Open measurements
 

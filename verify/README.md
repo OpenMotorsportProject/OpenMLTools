@@ -2,13 +2,17 @@
 
 From a checkout with Python 3.10 or newer, run `python3 -B verify/check.py --quick`. This checks local note links, all 15 trace selections, input rejection, Python numerical examples, published comparisons, Python Iris fits and archived build records. It also runs the 111 Python examples and compares the tool index, new archive and serial records. It skips the host compilers and the original transformer retraining.
 
-Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to add host builds, the Lean proof, five-way comparisons and deterministic transformer retraining. The runner fails on missing tools. It uses temporary compilation directories and leaves the retained measurements untouched.
+Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to add host builds, the Lean proof, six-language comparisons and deterministic transformer retraining. The runner fails on missing tools. It uses temporary compilation directories and leaves retained measurements untouched.
+
+The [Fortran builder](../tools/fortran.py) uses `gfortran` or the compiler path in `FC`, with `-std=f2008 -O2 -fcheck=all -ffpe-trap=invalid,zero,overflow`. The [Fortran regression checks](Fortran.md) include deliberate faults for all nine executable examples. The NIST download and instruction replays are optional.
 
 | Evidence | Recompute | Interpretation |
 |---|---|---|
-| [743 triples in five languages](../core/README.md) | `python3 -B core/check.py` | 156,030 scalar comparisons including boundary cases. Only the mathematical integer decision has a general Lean proof. |
+| [743 triples in six languages](../core/README.md) | `python3 -B core/check.py` | 187,236 scalar comparisons including boundary cases. Only the mathematical integer decision has a general Lean proof. |
+| [Fortran reference replay](../experiments/reference.f90) | `python3 -B experiments/validate.py --fortran` | Compare ten Norris statistics, 28 Fisher entries and 1,950 classifications with Python. |
 | [Published reference values](../experiments/README.md) | `python3 -B experiments/validate.py --fetch-norris` | Optional network check also verifies NIST's raw source and reconstructs the sums. |
-| [Grouped Iris fits](../iris/README.md) | `python3 -B iris/run.py` | All three classifications for all 150 held-out rows match across the five implementations, including incorrect classifications. |
+| [Grouped Iris fits](../iris/README.md) | `python3 -B iris/run.py` | All three classifications for all 150 held-out rows match across the six implementations, including incorrect classifications. |
+| [Fortran classifier](../embedded/classify.f90) | `python3 -B embedded/check_fortran.py` | Compare 65,536 signed-byte pairs with the distance oracle on the host. No Fortran target build or board run is implied. |
 | [Compiler evidence](../embedded/README.md) | `python3 -B embedded/matrix.py check` | Verifies source, commands, listings, function bytes and output hash against the archive. |
 | [Instruction execution](../embedded/matrix.json) | `python3 -B embedded/matrix.py replay` | With Unicorn 2.1.4, reruns 983,040 calls. For full source regeneration follow [cross-build instructions](../embedded/README.md). |
 | [Transformer scores](../transformer/results.json) | `python3 -B transformer/run.py` | Recomputes the model, gradients, ablation and baselines, then compares all 1,536 logits per port. |
@@ -16,6 +20,17 @@ Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to 
 Use `python3 -B studies/run.py --group edge` or choose signals, classical or neural. Each group runs separate host comparisons. The [index](../Vault/Tools.md) is generated from [the family list](../studies/catalog.json) and four study indexes. Regenerate it with `python3 -B studies/run.py --write-index` after reviewing changes to the sources. A missing, duplicate or empty entry fails the inventory checks.
 
 `--emulate` adds both instruction replays to either main check. The [four-input replay](../studies/edge/README.md) runs 1,377,012 calls in addition to the original 983,040. [USB measurements](../Vault/Board-measurements.md) are checked offline. Changing compiler versions can legitimately change assembly. Never update the archive just to get a passing test. Record the change, repeat the execution and explain any new behavior.
+
+## Desktop tests
+
+Both quick and full runs check the [desktop fixtures](../desktop/tests/expected.tsv). Run the [Rust app](../desktop/README.md) tests separately with Cargo. From the repository root, use these commands to check both sides.
+
+```sh
+python3 -B desktop/tests/oracle.py
+cargo test --locked --manifest-path desktop/Cargo.toml
+```
+
+Python recomputes 459 rows from the reference examples. [Rust](../desktop/tests/parity.rs) compares three distinct inputs for each of 153 tools. Additional tests cover signal replay, attention weights and the 65,536-point quantization slice.
 
 ## Failure evidence
 

@@ -1,22 +1,22 @@
 # Learning path and evidence
 
-Read down the table for a path from one sample to a sequence. Rows group ideas by the machinery they require. Use the [complete 111-tool index](Tools.md) to look up the shared five-language calculation, Python validation and methodological source for each addition.
+Read down the table for a path from one sample to a sequence. The [Rust desktop app](../desktop/README.md) combines 42 foundational calculations and all [111 study tools](Tools.md). Change an input to see how a result varies, then follow the links to the six-language examples, tests and sources.
 
 | Stage | Runnable examples | Evidence |
 |---|---|---|
 | 01 · Arithmetic | Sum, dot product, energy, mean, variance, order statistics, scaling, exponential smoothing | [Scalar cases](../core/README.md) |
 | 02 · Loss and update | MAE, RMSE, Huber, hinge, cross-entropy, gradient and perceptron steps | [Boundary cases](../core/check.py) |
 | 03 · Regression | Least squares, ridge and lasso slope examples | [NIST regression fit](../experiments/README.md) |
-| 04 · Distance rules | Nearest centroid, 1-NN and 3-NN | [Five-language fits](../iris/README.md), [integer proof](../core/Centroid.lean), [assembly](../embedded/README.md) |
+| 04 · Distance rules | Nearest centroid, 1-NN and 3-NN | [Six-language fits](../iris/README.md), [integer proof](../core/Centroid.lean), [assembly](../embedded/README.md) |
 | 05 · Statistical classifiers | Logistic score, Gaussian naive Bayes, linear and quadratic discriminants | [Iris comparison](../experiments/README.md) |
 | 06 · Kernels and trees | Radial basis kernel, support-vector score, stump, depth-two tree, majority and weighted votes | [Fixed decision examples](../core/README.md) |
 | 07 · Unsupervised methods | One principal-component projection and one online k-means update | [Worked calculations](../core/README.md) |
-| 08 · Neural blocks | ReLU, sigmoid, MLP, convolution, recurrent state, softmax and scalar attention | [Five ports](../core/README.md) |
+| 08 · Neural blocks | ReLU, sigmoid, MLP, convolution, recurrent state, softmax and scalar attention | [Six ports](../core/README.md) |
 | 09 · Small transformers | Train a single head, retrieve a flag, remove learned attention, compare against lookup | [Full recall study](../transformer/README.md) |
 
 ## Fifteen more families
 
-The first catalog proposed fifteen families. Every named tool now has a runnable example. Each group includes five-language calculations and larger Python experiments. The first catalog also suggested research questions such as measuring deployment energy. Those require separate evidence and remain open where specified in [Progress](Progress.md).
+Each group includes six-language calculations and larger Python experiments. See [Progress](Progress.md) for open measurements, including deployment energy.
 
 | Study | Tools | What to inspect |
 |---|---:|---|

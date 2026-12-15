@@ -1,0 +1,15 @@
+# made by 100x verify mutate
+# command: python3 -B desktop/package.py --self-test
+# defect: desktop/package.py:16 edit: Break the package reference check
+# exit: 1
+# digest: 3a8448c488016ba3
+FAIL  package. a planted defect made the check fail at desktop/package.py:16: edit: Break the package reference check (exit 1)
+<tmp>/openmltools-pwvpf9fd/Misnamed.app: replacing existing signature
+24748279505aae2277b0e6b671b3cbc63a60a543af11d3327695410e506e8c0d  Misnamed-macos-arm64.zip
+Traceback (most recent call last):
+  File "<project>/desktop/package.py", line 139, in <module>
+    self_test()
+    ~~~~~~~~~^^
+  File "<project>/desktop/package.py", line 124, in self_test
+    raise ValueError("Changed input or incorrect package receipt")
+ValueError: Changed input or incorrect package receipt

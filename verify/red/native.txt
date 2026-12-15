@@ -1,0 +1,33 @@
+# made by 100x verify mutate
+# command: cargo test --locked --offline --manifest-path desktop/Cargo.toml
+# defect: desktop/src/lab.rs:217 edit: Change every integer score to expose failures at the decision boundary
+# exit: 101
+# digest: e29f95c1a0ea7e8e
+FAIL  native. a planted defect made the check fail at desktop/src/lab.rs:217: edit: Change every integer score to expose failures at the decision boundary (exit 101)
+Compiling openmltools v0.1.0 (<project>/desktop)
+    Finished `test` profile [unoptimized] target(s) in 9.75s
+     Running unittests src/lib.rs (<tmp>/cargo-target/debug/deps/openmltools-1946c33c2b7e7302)
+
+running 4 tests
+test lab::tests::replay_and_reset ... ok
+test lab::tests::trained_reader_and_ablation ... ok
+test catalog::tests::all_bounds_are_finite_and_sweeps_include_the_point ... ok
+test lab::tests::boundary_slice ... FAILED
+
+failures:
+
+---- lab::tests::boundary_slice stdout ----
+
+thread 'lab::tests::boundary_slice' (18228031) panicked at src/lab.rs:278:9:
+assertion `left == right` failed
+  left: 702587845
+ right: 2846711749
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lab::tests::boundary_slice
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `--lib`
