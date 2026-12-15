@@ -1,0 +1,39 @@
+# Engine physics lab
+
+**How does a line of engine specifications become a torque number?** Start with an idealized cylinder, calculate the heat released and the work at each crank angle, then account for the work lost before the flywheel. Follow a second path from a printed simulation report back to the equations its columns satisfy. The two paths answer different questions.
+
+This is a separate Python and Lean project inside [OpenMLTools](../README.md). It shares the repository toolchain. It has no vehicle connection and uses no third-party solver.
+
+## Run from the repository root
+
+```sh
+python3 -B engine_physics/run.py --python-only
+python3 -B engine_physics/cycle.py
+python3 -B engine_physics/cycle.py --trace
+python3 -B engine_physics/exchange.py
+python3 -B engine_physics/run.py
+```
+
+Use Python 3.10 or later. The last command also requires [Lean 4.36.0](../lean-toolchain) and its bundled standard library. The default run needs no personal files or network. The Python demo produces **61.81449 kW and 196.76163 N·m** from a synthetic four-cylinder case at 3,000 rpm. The trace returns 721 rows including both endpoints. Change the burn profile, use `--motored` for fuel cutoff, or compare `--steps 180` and `--steps 720`.
+
+For the private case only, use the original PDF and `pypdf` (tested with 7.3.1). This command verifies its SHA-256 before reading the 28 printed speeds, shows one selected row, and checks the equations in Lean. Add `--python-only` for a quicker comparison.
+
+```sh
+python3 -B engine_physics/run.py --report "$HOME/Desktop/sim_sample.pdf" --rpm 3000
+```
+
+## Follow the calculation
+
+| Question | Implementation and evidence |
+|---|---|
+| Which equations are public, and what does SAE J1349 establish? | [Standards, model families and validation datasets](Sources.md) |
+| Where do displacement, compression, piston speed, MEP and torque come from? | [Equations and proof boundaries](Equations.md) · [Python](mechanics.py) · [Lean](Mechanics.lean) |
+| What do valve lift, event references and bench CFM tell us? | [Valvetrain and head flow](Valves.md) · [Python](valves.py) · [Lean](Valves.lean) |
+| How do mass and energy move between two volumes? | [Filling and emptying](Exchange.md) · [Python](exchange.py) · [Lean](Exchange.lean) |
+| How do pressure and volume make work? | [First-law simulator](Cycle.md) · [Python](cycle.py) · [Lean](Cycle.lean) |
+| Why can the printed BSFC differ from fuel rate divided by flywheel power? | [Dynomation readout](Readout.md) · [Importer](readout.py) · [Audit](run.py) |
+| What mathematical claims does the verifier check? | [Proof inventory and numerical controls](Equations.md#verification) · [Runner](proofs.py) |
+
+**Current boundary.** The closed cylinder accepts prescribed filling and losses. The separate gas-exchange step accepts prescribed flows. The valve bench model supplies a steady flow comparison. Predicting the full torque curve from the hardware alone still needs a coupled intake and exhaust solver, turbo maps, combustion and loss calibration, and independent measurements. No claim of matching proprietary code or certifying performance is made.
+
+[Earlier automotive studies](../applied/README.md) · [Penn math guide](../applied/Math.md) · [Research queue](../applied/Research.md) · [Notebook](../Vault/Home.md)

@@ -13,3 +13,6 @@ __pycache__/
 !.obsidian/app.json
 /desktop/target/
 /desktop/dist/
+
+# Local engine reports and private audit evidence
+/engine_physics/local/
