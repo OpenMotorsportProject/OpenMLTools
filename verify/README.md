@@ -1,6 +1,6 @@
 # Reproduction guide
 
-From a checkout with Python 3.10 or newer, run `python3 -B verify/check.py --quick`. This checks local note links, all 15 trace selections, input rejection, Python numerical examples, published comparisons, Python Iris fits and archived build records. It does not invoke the other languages or train the transformer.
+From a checkout with Python 3.10 or newer, run `python3 -B verify/check.py --quick`. This checks local note links, all 15 trace selections, input rejection, Python numerical examples, published comparisons, Python Iris fits and archived build records. It also runs the 111 Python examples and compares the tool index, new archive and serial records. It skips the host compilers and the original transformer retraining.
 
 Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to add host builds, the Lean proof, five-way comparisons and deterministic transformer retraining. The runner fails on missing tools. It uses temporary compilation directories and leaves the retained measurements untouched.
 
@@ -13,7 +13,9 @@ Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to 
 | [Instruction execution](../embedded/matrix.json) | `python3 -B embedded/matrix.py replay` | With Unicorn 2.1.4, reruns 983,040 calls. For full source regeneration follow [cross-build instructions](../embedded/README.md). |
 | [Transformer scores](../transformer/results.json) | `python3 -B transformer/run.py` | Recomputes the model, gradients, ablation and baselines, then compares all 1,536 logits per port. |
 
-`--emulate` adds the instruction replay to either main check. Changing compiler versions can legitimately change assembly. Never update the archive just to get a passing test. Record the change, repeat the execution and explain any new behavior.
+Use `python3 -B studies/run.py --group edge` or choose signals, classical or neural. Each group runs separate host comparisons. The [index](../Vault/Tools.md) is generated from [the family list](../studies/catalog.json) and four study indexes. Regenerate it with `python3 -B studies/run.py --write-index` after reviewing changes to the sources. A missing, duplicate or empty entry fails the inventory checks.
+
+`--emulate` adds both instruction replays to either main check. The [four-input replay](../studies/edge/README.md) runs 1,377,012 calls in addition to the original 983,040. [USB measurements](../Vault/Board-measurements.md) are checked offline. Changing compiler versions can legitimately change assembly. Never update the archive just to get a passing test. Record the change, repeat the execution and explain any new behavior.
 
 ## Failure evidence
 

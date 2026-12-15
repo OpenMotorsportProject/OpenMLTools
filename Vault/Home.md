@@ -8,11 +8,11 @@ tags: [openmltools, index]
 
 | Question | Next note |
 |---|---|
-| Which tools have runnable examples? | [Catalog and expansion queue](Catalog.md) |
+| Which tools have runnable examples? | [Learning path](Catalog.md) and [111-tool index](Tools.md) |
 | Which historical results agree? | [Reference studies](../experiments/README.md) |
 | Which errors can I inspect myself? | [Records 71 and 139](../iris/README.md) |
-| What did attention learn? | [Recall with 32 parameters](../transformer/README.md) |
-| What has actually been measured? | [Reproduction guide](../verify/README.md) |
+| What did attention learn? | [32-parameter recall](../transformer/README.md) and [three-parameter missing-key reader](../studies/neural/README.md) |
+| What has actually been measured? | [Physical boards](Board-measurements.md) and [reproduction guide](../verify/README.md) |
 | Where did work stop? | [Progress and next experiment](Progress.md) |
 | How should I record a new result? | [Study template](Study-template.md) |
 

@@ -34,6 +34,8 @@ def check_links():
     required = {ROOT / d / "README.md" for d in ("core", "iris", "experiments",
                                                     "embedded", "transformer", "verify")}
     required.update((ROOT / "Vault").glob("*.md"))
+    required.update(ROOT / "studies" / name / "README.md"
+                    for name in ("signals", "classical", "neural", "edge"))
     if missing := required - seen:
         raise ValueError(f"Unreachable notes: {sorted(p.name for p in missing)}")
     print(f"Library   {len(seen)} linked notes checked")
@@ -88,11 +90,13 @@ def main():
     jobs = [("Numerical examples", "core/check.py", *flags),
             ("Reference studies", "experiments/validate.py"),
             ("Iris models", "iris/run.py", *flags),
-            ("Target archives", "embedded/matrix.py", "check")]
+            ("Target archives", "embedded/matrix.py", "check"),
+            ("Catalog studies", "studies/run.py", *flags)]
     if not args.quick:
         jobs.append(("Transformer", "transformer/run.py"))
     if args.emulate:
         jobs.append(("Machine-code replay", "embedded/matrix.py", "replay"))
+        jobs.append(("Four-input replay", "studies/edge/targets.py", "replay"))
     for title, *command in jobs:
         print(f"\n{title}    /    {' '.join(command)}", flush=True)
         subprocess.run([*PY, *command], check=True, cwd=ROOT, timeout=600)

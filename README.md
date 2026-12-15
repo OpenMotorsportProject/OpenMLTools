@@ -2,7 +2,24 @@
 
 Trace one prediction from arithmetic to assembly. Fit the same classifier in five languages. Then check what a 32-parameter transformer can learn from four telemetry flags.
 
-**This is a public engineering reference. It has not been peer reviewed, is not for submission and does not claim a comprehensive literature review.** The [catalog](Vault/Catalog.md) distinguishes runnable examples from proposed additions.
+**This is a public engineering reference. It has not been peer reviewed, is not for submission and does not claim a comprehensive literature review.** Use the [learning path](Vault/Catalog.md) or go directly to the [111-tool index](Vault/Tools.md).
+
+## Find an example
+
+```sh
+python3 -B studies/run.py --list
+python3 -B studies/run.py --tool kalman --python-only
+python3 -B studies/run.py --tool kv_cache
+```
+
+Every tool has a worked calculation in **Python, C, C++, Rust and Lean**. The larger fits, training loops and experiments run in Python unless a study explicitly lists more ports. A tool selection runs its whole study group. The [index](Vault/Tools.md) links each operation to its validation and an open source for further reading.
+
+| New studies | Tools | Result to explore |
+|---|---:|---|
+| [Signals and evaluation](studies/signals/README.md) | 33 | Recompute a published ROC example and compare seven forecasts on NOAA measurements. |
+| [Classical learning](studies/classical/README.md) | 36 | A five-node tree tied a 133-node forest on 20 held-out flowers. |
+| [Neural models and transformers](studies/neural/README.md) | 31 | Three learned parameters matched exact lookup on a missing-key test. Inspect 5,760 predictions across three seeds. |
+| [Deployment and decisions](studies/edge/README.md) | 11 | Quantization changed 12 synthetic decisions and none of 100 held-out predictions. Inspect [serial results from two boards](Vault/Board-measurements.md). |
 
 ## Try a tie
 
@@ -23,7 +40,7 @@ At (−1, −1), both squared distances equal 13, so class 0 wins the tie. Incre
 | [01 · Numerical building blocks](core/README.md) | Compare 42 named results on 743 input triples per language. Follow a loss through an update or a reading through an attention calculation. |
 | [02 · Reproduce published numbers](experiments/README.md) | Recompute ten NIST regression statistics, inspect a small discrepancy with Fisher's coefficients and match six Iris error rates from IJCAI 1989 to their printed precision. |
 | [03 · Fit on real data](iris/README.md) | Fit three classifiers and check 450 held-out predictions per language. See why records 71 and 139 cause two nearest-neighbor errors. |
-| [04 · From a classifier to a chip](embedded/README.md) | Compare GCC, Clang and rustc on five microcontroller profiles. Inspect 15 builds and 983,040 emulated calls. No physical boards were tested. |
+| [04 · From a classifier to a chip](embedded/README.md) | Compare GCC, Clang and rustc on five microcontroller profiles. Inspect 15 builds and 983,040 emulated calls. This first kernel was tested in emulation. |
 | [05 · Small transformer](transformer/README.md) | Train one attention head in Python and compare all five inference ports. Retrieval and exact lookup both scored 768/768 on eight held-out synthetic assignments. Uniform attention scored 576/768. |
 
 | Language | Scalar examples | Fitted Iris models | Transformer | Freestanding classifier |
@@ -38,7 +55,7 @@ The embedded example covers STM32F103C8, ESP32-C3, RP2040, nRF52840 and ATSAMD21
 
 ## Reproduce a run
 
-For **all host checks**, install Python 3.10+, a C11 compiler, a C++17 compiler, Rust with 2021 edition support and [Lean via elan](https://github.com/leanprover/elan). From the checkout, `lean --version` should report the [pinned version](lean-toolchain). The host runners accept `CC`, `CXX`, `RUSTC` and `LEAN` as executable paths.
+For **all host checks**, install Python 3.10+, GCC or Clang for C11 and C++17 with vector extensions, a recent stable Rust compiler and [Lean via elan](https://github.com/leanprover/elan). From the checkout, `lean --version` should report the [pinned version](lean-toolchain). The host runners accept `CC`, `CXX`, `RUSTC` and `LEAN` as executable paths.
 
 ```sh
 python3 -B verify/check.py
@@ -51,3 +68,5 @@ The default suite runs offline once these tools are present. It checks archived 
 Open this checkout's root folder as an **Obsidian vault** and start at [Home](Vault/Home.md). The [progress log](Vault/Progress.md) retains limits and next steps. Use the [study template](Vault/Study-template.md) for new work.
 
 Cite the revision you used with [CITATION.cff](CITATION.cff), plus the relevant papers and datasets linked in each example. Original code and notes use [MIT](LICENSE). The [Iris measurements](experiments/data/iris.csv) and [derived predictions](experiments/predictions.csv) include UCI data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the [credit and transformation notes](experiments/README.md#inputs-and-method-references) with those files. NIST raw observations are not redistributed.
+
+The [signal studies](studies/signals/README.md) separately credit the NOAA Global Monitoring Laboratory monthly CO₂ observations and the ranking derived from Fawcett’s published ROC example. The MIT grant applies only to our original contributions.

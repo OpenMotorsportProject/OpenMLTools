@@ -14,13 +14,21 @@ tags: [openmltools, progress]
 | Sequence learning | [Four-channel recall](../transformer/README.md) and a uniform-attention ablation | One seed, eight held-out assignments, no noisy or missing events. |
 | Reproduction | [Commands and deliberate failures](../verify/README.md) | Recheck on any toolchain or evidence change. |
 
-## Next experiment · Can a smaller model handle missing data?
+## 2026-12-14 · Catalog completion
 
-- [ ] Define an explicit “unknown” label for a missing channel. Specify duplicate and conflicting keys before training.
-- [ ] Hold out whole assignments and missing-key patterns before constructing permutations.
-- [ ] Compare exact lookup, majority, uniform attention and learned attention on the same queries. Include parameter counts, log loss, per-pattern errors and multiple seeds.
-- [ ] Add per-query predictions and tie tests to the five ports. Report failures and retain the previous model for comparison.
-- [ ] Open a separate note for board measurements. Keep clock configuration, toolchain versions, workload, instrumentation uncertainty and raw traces together.
+The [111 additions](Tools.md) cover the 15 families proposed in the first revision. The list identifies the individual operation compared across languages. Python runs the broader fits and controlled studies. A passing example establishes its stated check on the supplied inputs.
+
+- [x] Hold out assignments and omission patterns before permutations. Use an explicit unknown class for missing or conflicting keys.
+- [x] Compare majority, lookup, uniform and learned attention. The [three-parameter reader](../studies/neural/README.md) matched lookup on each of 1,920 questions at each of three seeds. These questions share eight assignments. [Individual predictions](../studies/neural/predictions.csv) preserve errors and tie behavior is tested separately.
+- [x] Recheck the [32-parameter model](../transformer/README.md) separately. Its task, prior information and data differ, so the parameter counts do not measure a compression ratio.
+- [x] Add [published numerical checks](../studies/signals/README.md), [Fisher-derived fit checks](../studies/classical/README.md), a [worked derivative](../studies/neural/README.md) and a [textbook gridworld](../studies/edge/README.md).
+- [x] Run manual board tests on ESP32 and Nano R4. Retain [counter samples and protocol](Board-measurements.md) separately from the emulated compiler evidence.
+
+## Open measurements
+
+- [ ] Run the Teensy firmware with a working USB data link. No hardware claim follows from successful compilation.
+- [ ] Measure stack high-water marks and calibrated energy on physical boards. The five originally surveyed MCU profiles have instruction replay only.
+- [ ] Repeat sequence comparisons on independently recorded sensor sessions. Current specialty attention results use synthetic data.
 
 ## Handoff
 
