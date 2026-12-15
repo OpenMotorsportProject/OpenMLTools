@@ -30,8 +30,17 @@ def qr(x, y, weights=None):
 
 
 def svd(x, y):
-    """One-sided Jacobi SVD of [1,x]. A single rotation orthogonalizes two columns."""
+    """Fit via one Jacobi rotation of a translated, scaled two-column design."""
     require(len(x) == len(y) > 0, "invalid design")
+    origin = x[0]
+    shifted = [u-origin for u in x]
+    scale = max(map(abs, shifted))
+    if scale == 0:
+        # Rank one. In the original coordinates the minimum-norm coefficients
+        # are parallel to (1, origin), with fitted value equal to mean(y).
+        intercept = fmean(y)/(1+origin*origin)
+        return [intercept, origin*intercept]
+    x = [v/scale for v in shifted]
     a = [1.0]*len(x)
     theta = atan2(2*dot(a, x), dot(a, a)-dot(x, x)) / 2
     c, s = cos(theta), sin(theta)
@@ -42,12 +51,12 @@ def svd(x, y):
     for v in columns:
         col = [v[0] + v[1]*u for u in x]
         sigma = sqrt(dot(col, col))
-        if sigma <= 1e-12*largest:
-            continue
+        require(sigma > 1e-12*largest, "unresolved singular direction after rescaling")
         score = dot([z/sigma for z in col], y)/sigma
         for j in range(2):
             result[j] += v[j]*score
-    return result
+    slope = result[1]/scale
+    return [result[0]-origin*slope, slope]
 
 
 def elastic_net(x, y, l1, l2):
@@ -116,8 +125,14 @@ def study(train, test):
     minimum_norm = svd(flat, [1, 2, 3, 4])
     for a, b in zip(minimum_norm, (0.5, 1.0)):
         near(a, b)  # Moore-Penrose solution, not an arbitrary point on a line.
-    shifted = [1e7+i for i in range(9)]
-    near(qr(shifted, [2*i+1 for i in range(9)])[1], 2, 1e-7)
+    for offset in (-1e7, 1e7):
+        shifted = [offset+i for i in range(9)]
+        target = [2*i+1 for i in range(9)]
+        for fit in (qr, svd):
+            a, b = fit(shifted, target)
+            near(b, 2, 1e-7)
+            require(max(abs(a+b*u-v) for u, v in zip(shifted, target)) < 1e-6,
+                    "translation changed the fit")
     penalty = elastic_net(x, y, 0.2, 1.0)
     a, b = penalty
     near(dot(x, [a+b*u-v for u, v in zip(x, y)]) + 0.2 + b, 0)
