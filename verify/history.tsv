@@ -123,3 +123,11 @@ ts	id	event	commit	hash	note	result
 2026-12-15T09:02:37Z	engine-io	run	8ed2a61	7fda12d121c53504	exit 0, 0.9 s	holds
 2026-12-15T09:02:38Z	system	run	8ed2a61	5566606e1f8ed681	exit 0, 26.1 s	holds
 2026-12-15T09:03:05Z	engine-ml	run	8ed2a61	15e735ad62fd169f	exit 0, 5.3 s	holds
+2026-12-15T15:19:48Z	system	run	d87e3bb	fad789a8cea69613	exit 0, 358.5 s	holds
+2026-12-15T15:25:55Z	system	sync	d87e3bb	fad789a8cea69613	Reviewed verify/check.py for Cargo preflight, engine hardware and dual-language Lean checks, note coverage and local receipt labeling.	holds
+2026-12-15T15:25:56Z	engine-core	run	d87e3bb	081722a43afda6df	exit 0, 46.5 s	holds
+2026-12-15T15:26:44Z	engine-core	sync	d87e3bb	081722a43afda6df	Reviewed the FE fields and pressure references in readout.py, and the return of checked rational values and module counts in proofs.py.	holds
+2026-12-15T15:26:45Z	engine-ml	run	d87e3bb	e7995df979da2201	exit 0, 9.4 s	holds
+2026-12-15T15:26:54Z	engine-ml	sync	d87e3bb	e7995df979da2201	The common Lean runner returns the actual evaluation values for comparison and rejects duplicate module names. The six study inputs and fitting tests are unchanged.	holds
+2026-12-15T15:26:55Z	engine-hardware	add	d87e3bb	9a1c93fcea68d0d8	Cargo and Python agree on the engine examples, Lean evaluations, call inputs and four-volume sweeps. The saved cam extraction matches its source hashes.	unchecked
+2026-12-15T15:26:55Z	engine-hardware	run	d87e3bb	9a1c93fcea68d0d8	exit 0, 47.2 s	holds
