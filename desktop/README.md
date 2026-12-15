@@ -29,7 +29,7 @@ The grid spans 0 to 8 on both gain axes and holds the unknown bias at the curren
 
 ## Maintaining the explorer
 
-The [guide files](guide) map each stable tool ID to input roles, an output label and six one-based source lines in the order Rust, Python, Fortran, Lean, C and C++. A dash hides an unused input. When editing an example, check its highlighted statement and update any moved line numbers. The [guide tests](src/guide.rs) check all 918 locations for a nonempty statement inside a recognized declaration and sample the hidden inputs for independence. These structural tests cannot verify the meaning of a highlighted expression. The [independent oracle](tests/oracle.py) checks the numeric results separately.
+The guides for [foundations](guide/core.tsv), [signals](guide/signals.tsv), [classical methods](guide/classical.tsv), [neural models](guide/neural.tsv) and [deployment](guide/edge.tsv) map each stable tool ID to input roles, an output label and six one-based source lines in the order Rust, Python, Fortran, Lean, C and C++. A dash hides an unused input. When editing an example, check its highlighted statement and update any moved line numbers. The [guide tests](src/guide.rs) check all 918 locations for a nonempty statement inside a recognized declaration and sample the hidden inputs for independence. These structural tests cannot verify the meaning of a highlighted expression. The [independent oracle](tests/oracle.py) checks the numeric results separately.
 
 ## Runtime boundaries
 
