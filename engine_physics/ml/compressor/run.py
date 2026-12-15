@@ -185,6 +185,32 @@ def show(results):
         print(f"{label:20} {count:4}   {a:9.6f}   {b:9.6f}")
 
 
+def recorded():
+    """Check aggregate arithmetic without distributing the original map coordinates."""
+    result = json.loads((HERE/"scores.json").read_text())
+    require(set(result["author"]) == set(PREDICTIONS), "incomplete archived comparisons")
+    require(all(n > 0 and 0 <= gp < poly for n,poly,gp in result["author"].values()),
+            "archived polynomial and GP ranking changed")
+    require(sum(row[0] for row in result["author"].values()) == 2008, "archived row count")
+    primary = [result[name] for name,_,_ in MAPS]
+    require(sum(row["lines"] for row in primary)==27, "primary map speed count")
+    for row in primary+[result["EFR alternate"]]:
+        lines = row["by_speed"]
+        require(len(lines)==row["lines"], "missing speed line")
+        for subset, label in ((lines[1:-1],"interior"), ([lines[0],lines[-1]],"ends")):
+            n = sum(r[0] for r in subset)
+            require(n == row[label][0] and n>0, "incorrect fold denominator")
+            for i in (1,2):
+                # Both the pooled and per-line MAEs were rounded to seven places.
+                pooled = fsum(r[0]*r[i] for r in subset)/n
+                require(abs(pooled-row[label][i]) < 1.01e-7, "fold errors disagree")
+    require(sum(r["interior"][2] < r["interior"][1] for r in primary)==3,
+            "interior speed comparison changed")
+    require(all(r["ends"][1] < r["ends"][2] and r["efficiency"][2] < r["efficiency"][1]
+                for r in primary), "endpoint or efficiency ranking changed")
+    return result
+
+
 def controls():
     require({ALT,*(f for _,a,b in MAPS for f in (a,b))} == set(PINS), "pin list")
     require(set(AUTHOR) == {name+"_predictions.csv" for name in PREDICTIONS}, "prediction list")
@@ -228,15 +254,17 @@ def probes():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     src = parser.add_mutually_exclusive_group()
-    src.add_argument("--directory",type=Path,help="folder containing the nine pinned files")
+    src.add_argument("--directory",type=Path,help="folder with nine map tables and seven archived prediction files")
     src.add_argument("--fetch",action="store_true",help="read the nine map tables and seven prediction files into memory")
     args = parser.parse_args()
     controls()
     print("Compressor controls passed · synthetic surface and excluded speed line")
+    expected = recorded()
+    print("Recorded results checked · 27 primary speed lines and 2008 archived predictions")
     if args.directory is not None or args.fetch:
         result = replay(args.directory)
         show(result)
-        require(result == json.loads((HERE/"scores.json").read_text()),
+        require(result == expected,
                 "published-coordinate comparison changed")
         print("All per-speed and efficiency scores match the recorded replay.")
 

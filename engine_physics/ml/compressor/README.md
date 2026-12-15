@@ -10,7 +10,7 @@ python3 -B engine_physics/ml/compressor/run.py --fetch
 python3 -B engine_physics/ml/compressor/run.py --directory engine_physics/local/compressor
 ```
 
-The first command tests a synthetic surface and a two-point posterior offline. The second reads 16 public files into memory and compares all results to [the saved scores](scores.json). The third uses local copies with the original filenames. Only one replay route is required.
+The first command tests a synthetic surface and a two-point posterior offline. It recomputes weighted errors from the recorded fold counts and checks the rankings. It does not refit the published maps. The second reads 16 public files into memory and compares all results to [the saved scores](scores.json). The third uses local copies with the original filenames. Only one replay route is required. For the combined offline run, copy the 16 named files from the linked repository's `data/` directory into `engine_physics/local/compressor/`. See the [nine map hashes](pins.json) and [seven export hashes](author-pins.json). The fetch command leaves no files behind.
 
 ## Re-score the archived estimates
 
