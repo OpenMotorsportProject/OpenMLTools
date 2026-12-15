@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 from time import monotonic
+from typing import NamedTuple
 
 import numpy as np
 
@@ -21,8 +22,8 @@ REFERENCE_L2 = {10: .610, 25: .654}
 SITES = {10: (124, 168), 20: (302, 292), 25: (370, 432), 35: (596, 586)}
 
 
-def load(path, raw):
-    """Read the exact file validated by run.py. Scale phases per the release."""
+def load(path):
+    """Read the exact file validated by run.py without computing test statistics."""
     with path.open("rb") as stream:
         run.verify_source(stream)
         fields = {}
@@ -31,23 +32,20 @@ def load(path, raw):
             block = np.fromfile(stream, dtype="<f8", count=FRAMES*ROWS*COLS*4)
             uv = block.reshape(FRAMES, ROWS, COLS, 4)[..., 2:].copy()
             require(np.isfinite(uv).all(), "invalid velocity component")
-            if not raw:
-                # Source metadata uses ALL frames, including the test field.
-                # This comparison cannot be used as a leakage-free forecast.
-                mean, std = uv.mean(axis=(0, 1, 2)), uv.std(axis=(0, 1, 2))
-                bad = (uv == 0).any(axis=-1)
-                uv -= mean
-                uv /= std
-                uv[bad] = 0
-                if angle == 180:
-                    scales = mean, std
             fields[angle] = uv
-    return fields, (0.0, 1.0) if raw else scales
+    return fields
 
 
-def strips(first, percent):
+def standardize(uv):
+    """Retrospective comparison only. Full-phase statistics include the targets."""
+    mean, std = uv.mean(axis=(0, 1, 2)), uv.std(axis=(0, 1, 2))
+    scaled = (uv-mean)/std
+    scaled[(uv == 0).any(axis=-1)] = 0
+    return scaled, (mean, std)
+
+
+def strips(valid, percent):
     """Recreate the pinned test script's widths on a zero-padded 128×128 grid."""
-    valid = (first != 0).all(axis=-1)
     require(valid.shape == (ROWS, COLS) and valid.any() and 0 < percent < 100,
             "invalid support or gap percentage")
     y, x = np.indices(valid.shape)
@@ -60,13 +58,13 @@ def strips(first, percent):
     return masks
 
 
-def verify_masks(first):
+def verify_masks(valid):
     """Compare the order statistic to a direct sweep of the padded sensor grid."""
     measured = np.zeros((128, 128), dtype=bool)
-    measured[39:89, 39:88] = (first != 0).all(axis=-1)
+    measured[39:89, 39:88] = valid
     require(measured.sum() == 1750, "unexpected spatial support")
     for percent, expected in SITES.items():
-        masks = strips(first, percent)
+        masks = strips(valid, percent)
         require(tuple(int(m.sum()) for m in masks) == expected, "edge mask size changed")
         for axis, mask in zip((1, 0), masks):
             previous = np.zeros_like(measured)
@@ -90,10 +88,10 @@ def metrics(truth, guess):
     return np.stack(((truth*guess).sum(axis=1)/(aa*bb), 1-diff/(aa+bb), diff/aa)).sum(axis=1)
 
 
-def gaps(first, percent, support, switch):
+def gaps(valid, percent, support, switch):
     """Each split has a true gap plus an adjacent convergence-check band."""
-    hidden = strips(first, percent)
-    expanded = strips(first, percent+10)
+    hidden = strips(valid, percent)
+    expanded = strips(valid, percent+10)
     for part, mask, wide in zip((slice(None, switch), slice(switch, None)), hidden, expanded):
         require(np.all(~wide | support) and np.all(~mask | wide), "invalid edge masks")
         yield part, np.repeat(mask[support], 2), np.repeat((wide & ~mask)[support], 2)
@@ -133,34 +131,99 @@ def project(gram, fields, basis, rank, tol=.003):
     raise ValueError(f"eigenspace did not converge at rank {rank}: {residual.max():.4g}")
 
 
-def reconstruct(training, test, support, percent, switch, top, scales, verbose=False):
-    """Impute both bands and choose a rank using only the checking band."""
-    start = monotonic()
-    gram = training.T @ training
-    initial = training.mean(axis=0)
-    blocks = list(gaps(test[0], percent, support, switch))
-    test = test[:, support].reshape(FRAMES, -1)
-    current = test.copy()
-    geometry = []
-    for part, hidden, check in blocks:
-        missing = hidden | check
-        current[part, missing] = initial[missing]
-        stencil = neighbors(support, missing)
-        geometry.append((part, missing, stencil))
+class Band(NamedTuple):
+    part: slice
+    mask: np.ndarray
+    values: np.ndarray
+
+
+class FitInputs(NamedTuple):
+    training: np.ndarray
+    support: np.ndarray
+    initial: np.ndarray
+    missing: list
+    checks: list[Band]
+    scales: tuple
+
+
+def prepare(fields, phases, percent, switch, retrospective=False):
+    """Return model inputs and final answers separately, before any projection."""
+    train = [fields[p] for p in phases]
+    # The decomposition keeps every site ever seen in training. The two edge
+    # masks are built only on sites present in a majority of training images.
+    support = np.logical_or.reduce([np.any(x != 0, axis=(0, 3)) for x in train])
+    counts = sum((x != 0).all(axis=-1).sum(axis=0) for x in train)
+    valid = 2*counts > sum(map(len, train))
+    test = fields[180]
+    scales = (0., 1.)
+    if retrospective:
+        train = [standardize(x)[0] for x in train]
+        test, scales = standardize(test)
+        valid = (test[0] != 0).all(axis=-1)
+    training = np.concatenate([x[:, support].reshape(len(x), -1) for x in train])
+    mean = training.mean(axis=0)
+    initial = test[:, support].reshape(len(test), -1)
+    missing, checks, targets = [], [], []
+    for part, hidden, check in gaps(valid, percent, support, switch):
+        checks.append(Band(part, check, initial[part, check]))
+        targets.append(Band(part, hidden, initial[part, hidden]))
+        missing.append((part, hidden | check))
+        initial[part, hidden | check] = mean[hidden | check]
+    return FitInputs(training, support, initial, missing, checks, scales), targets, valid
+
+
+def perturbation_test(fields, phases, percent, switch, inputs, targets, valid):
+    """Rebuild all fit and rank-selection inputs after changing every edge scalar."""
+    changed = fields[180].copy()
+    pixels = changed[:, inputs.support]
+    flat = pixels.reshape(len(pixels), -1)
+    for part, hidden, truth in targets:
+        # Include the first image. Zeroing most of its targets also catches a
+        # regression to drawing masks from the zero pattern of the first image.
+        flat[part, hidden] = np.where(truth == 0, 1., 0.)
+    changed[:, inputs.support] = flat.reshape(pixels.shape)
+    altered = {**fields, 180: changed}
+    other, answers, mask = prepare(altered, phases, percent, switch)
+    equal = np.testing.assert_array_equal
+    equal(mask, valid)
+    for name in ("training", "support", "initial", "scales"):
+        equal(getattr(inputs, name), getattr(other, name))
+    for (part, missing), (part2, missing2) in zip(inputs.missing, other.missing, strict=True):
+        require(part == part2, "orientation split changed")
+        equal(missing, missing2)
+    for a, b in zip(inputs.checks, other.checks, strict=True):
+        require(a.part == b.part, "checking split changed")
+        equal(a.mask, b.mask)
+        equal(a.values, b.values)
+    for a, b in zip(targets, answers, strict=True):
+        require(a.part == b.part and np.all(a.values != b.values), "targets unchanged")
+        equal(a.mask, b.mask)
+    require(np.count_nonzero(changed != fields[180]) == sum(a.values.size for a in targets),
+            "values changed outside the held edge")
+    return other
+
+
+def indices(field, bands, scales):
+    """Score one set of bands, averaging equally across images."""
 
     def phys(values):
         mean, std = scales
         pair = values.reshape(len(values), -1, 2)
         return (pair*std + mean).reshape(len(values), -1)
 
-    def indices(field, check=False):
-        return sum(metrics(phys(test[part, band if check else hidden]),
-                           phys(field[part, band if check else hidden]))
-                   for part, hidden, band in blocks) / len(test)
+    return sum(metrics(phys(truth), phys(field[part, mask]))
+               for part, mask, truth in bands) / len(field)
 
-    starting = current.copy()
+
+def reconstruct(inputs, top, reference, verbose=False):
+    """Fit and select rank. This function never receives the target vectors."""
+    start = monotonic()
+    gram = inputs.training.T @ inputs.training
+    current = inputs.initial.copy()
+    geometry = [(part, missing, neighbors(inputs.support, missing))
+                for part, missing in inputs.missing]
     rng = np.random.default_rng(10)
-    basis = np.linalg.qr(rng.standard_normal((len(initial), 96)), mode="reduced")[0]
+    basis = np.linalg.qr(rng.standard_normal((current.shape[1], 96)), mode="reduced")[0]
     best, selected, chosen = float("inf"), 0, None
     fixed = None
     for rank in range(2, top+1):
@@ -185,25 +248,32 @@ def reconstruct(training, test, support, percent, switch, top, scales, verbose=F
                 after = median_residual(current[part], missing, stencil)
                 current[part, missing] = np.where(after < before, current[part, missing],
                                                   previous[part, missing])
-        loss = indices(current, check=True)[2]
+        loss = indices(current, inputs.checks, inputs.scales)[2]
         if verbose:
             print(f"rank {rank}, steps {step}, validation {loss:.7f}, {monotonic()-start:.2f}s",
                   flush=True)
         if loss < best:
             best, selected, chosen = loss, rank, current.copy()
-        if rank == REFERENCE_RANK[percent]:
+        if rank == reference:
             fixed = current.copy()
-    # The true edge values are scored after the whole rank sweep.
-    return indices(starting), selected, best, indices(chosen), (
-        None if fixed is None else indices(fixed))
+    return selected, best, chosen, fixed
 
 
-def experiment(fields, name, percent, switch, top, scales, verbose=False):
+def experiment(fields, name, percent, switch, top, retrospective=False, verbose=False):
     phases = PHASES[name]
-    # A released vector outside all training supports cannot become a target here.
-    support = np.logical_or.reduce([np.any(fields[p] != 0, axis=(0, 3)) for p in phases])
-    training = np.concatenate([fields[p][:, support].reshape(FRAMES, -1) for p in phases])
-    return reconstruct(training, fields[180], support, percent, switch, top, scales, verbose)
+    inputs, targets, valid = prepare(fields, phases, percent, switch, retrospective)
+    verify_masks(valid)
+    if not retrospective:
+        perturbation_test(fields, phases, percent, switch, inputs, targets, valid)
+        n = sum(a.values.size for a in targets)
+        print(f"{name} · changed {n} edge scalars, fit and selection inputs identical", flush=True)
+    rank, loss, chosen, fixed = reconstruct(inputs, top, REFERENCE_RANK[percent], verbose)
+
+    def score(field):
+        return indices(field, targets, inputs.scales)
+
+    return score(inputs.initial), rank, loss, score(chosen), (
+        None if fixed is None else score(fixed))
 
 
 def controls():
@@ -229,6 +299,19 @@ def controls():
     _, sigma, vt = np.linalg.svd(stacked, full_matrices=False)
     np.testing.assert_allclose(values, sigma[:3]**2, rtol=1e-9)
     np.testing.assert_allclose(axes@axes.T, vt[:3].T@vt[:3], atol=1e-8)
+    # A small replay tests the complete separation, including the solver.
+    phases = PHASES["A"]
+    data = {}
+    for angle in (*phases, 180):
+        frame = np.zeros((9, ROWS, COLS, 2))
+        frame[:, 13:37, 13:37] = rng.normal(size=(9, 24, 24, 2))
+        data[angle] = frame
+    prepared = prepare(data, phases, 10, 5)
+    altered = perturbation_test(data, phases, 10, 5, *prepared)
+    original = reconstruct(prepared[0], 3, 2)
+    changed = reconstruct(altered, 3, 2)
+    for a, b in zip(original, changed, strict=True):
+        np.testing.assert_array_equal(a, b)
 
 
 def main():
@@ -239,7 +322,10 @@ def main():
     stop = parser.add_mutually_exclusive_group()
     stop.add_argument("--ranks", type=int, default=60, help="last candidate rank (default 60)")
     stop.add_argument("--fixed", action="store_true", help="stop at the journal's reference ranks")
-    parser.add_argument("--raw", action="store_true", help="skip full-phase standardization")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--raw", action="store_true", help="raw velocities (default)")
+    mode.add_argument("--retrospective", action="store_true",
+                      help="use first-test support and phase scaling including hidden values")
     parser.add_argument("--halves", action="store_true", help="first 521 vertical, last 520 horizontal")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -249,18 +335,18 @@ def main():
         print("Synthetic controls passed. Supply a file to run the edge study.")
         return
     switch = FRAMES//2+1 if args.halves else (FRAMES//2//BATCH+1)*BATCH
-    fields, scales = load(args.path, args.raw)
+    fields = load(args.path)
+    label = ("RETROSPECTIVE: hidden velocities affect support and scaling"
+             if args.retrospective else "raw velocities, training-derived mask")
     print(f"EngineBench edge replay · NumPy {np.__version__}, switch at {switch}, "
-          f"{'raw' if args.raw else 'full-phase scaling'}",
-          flush=True)
-    verify_masks(fields[180][0])
+          f"{label}", flush=True)
     for p in ([args.gap] if args.gap else [10, 25]):
         top = REFERENCE_RANK[p] if args.fixed else args.ranks
         print(f"Nominal {p}% · vertical/horizontal sites {SITES[p]}, ranks 2–{top}", flush=True)
         results, references = [], []
         for name in (list(PHASES) if args.perm == "all" else [args.perm]):
             score0, rank, held, score, fixed = experiment(fields, name, p, switch, top,
-                                                          scales, args.verbose)
+                                                          args.retrospective, args.verbose)
             print(f"{name} · initialization {score0}", flush=True)
             if not args.fixed:
                 print(f"{name} · CC rank {rank}, check L2 {held:.7f}, edge {score}", flush=True)
