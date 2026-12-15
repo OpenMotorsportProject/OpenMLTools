@@ -9,6 +9,8 @@ python3 -B engine_physics/ml/air/source.py --fetch
 
 The first command needs only Python. The second optionally rechecks the credited [extract](honda.csv) against the published ZIP. With the original workbook available offline, use `--book PATH` instead. [Source pin and extractor](source.py) · [Calculations](run.py) · [Proofs](Air.lean).
 
+The separate [paper audit](Published.md) checks numerical claims using the published values in Nath and Yahagi. Run `python3 -B engine_physics/ml/air/published.py` to repeat those checks.
+
 ## Filling from steady data
 
 Nath, Meng, Smith and Karniadakis, [*Physics-informed neural networks for predicting gas flow dynamics and unknown parameters in diesel engines*](https://arxiv.org/pdf/2304.13799#page=29), Appendix B.2 and D, equations B.5, B.8 and D.1, motivate two comparisons. Their turbocharged diesel work includes recirculated gas and a dynamic physics-informed model. We transfer only the quasi-steady algebra and two regression ideas to a gasoline engine. Our fixed-feature regression is not a replication of their PINN.
