@@ -1,0 +1,31 @@
+minibatch	Gradient 1|Gradient 2|-	Mean gradient	71	88	82	48	58	58
+momentum	Gradient 1|Gradient 2|Initial weight	Weight after two steps	42	63	98	21	33	36
+adagrad	Gradient 1|Gradient 2|Initial weight	Weight after two steps	43	67	99	22	34	37
+rmsprop	Gradient 1|Gradient 2|Initial weight	Weight after two steps	44	70	100	23	35	38
+adam	Gradient 1|Gradient 2|Initial weight	Weight after two steps	47	74	101	24	36	39
+schedule	Gradient 1|Gradient 2|Initial weight	Weight after two steps	48	76	102	25	37	40
+clipping	Gradient 1|Gradient 2|Initial weight	Weight after two steps	49	78	103	27	38	41
+finite_difference	Feature|Target|Weight	Estimated loss gradient	53	47	107	29	41	59
+autodiff	Feature|Target|Weight	Loss gradient	71	49	111	32	44	59
+mlp	Feature|Target|Hidden weight	Updated hidden weight	72	52	120	49	59	60
+normalization	Activation 1|Activation 2|Activation 3	Normalized activation 3	72	24	121	49	59	60
+dropout	Activation|Keep if > 0|-	Masked activation	72	46	122	49	59	60
+residual	Input|Weight|Bias	Residual block output	73	57	123	50	60	61
+depthwise_conv	Channel 1 start|Shared sample|Channel 2 end	Channel outputs	73	53	124	50	60	61
+temporal_conv	Two steps ago|Previous sample|Current sample	Filtered sample	73	33	125	50	60	61
+gru	Input|Hidden state|-	New hidden state	61	15	126	38	49	49
+lstm	Input|Hidden state|Cell state	New hidden state	73	18	127	50	60	61
+autoencoder	Feature 1|Feature 2|-	Reconstruction MSE	74	55	128	51	61	62
+message_passing	Neighbor 1|Current node|Neighbor 2	Updated node feature	74	42	129	51	61	62
+contrastive	Anchor|Positive sample|Negative sample	Contrastive loss	75	10	133	52	62	63
+masked_signals	Left sample|Masked target|Right sample	Squared prediction error	75	11	134	52	62	63
+self_distillation	Prior teacher|Student|-	Updated teacher	75	12	135	52	62	63
+transfer	Input / target|Frozen weight|Head weight	Updated head weight	76	13	136	53	63	64
+denoising	Clean sample|Additive noise|Filter gain	Squared denoising error	76	14	137	53	63	64
+multihead	Token 1|Token 2|Token 3 / query	Head 1 and 2 outputs	77	189	141	54	64	65
+positional	-|-|Token 3	Position-adjusted key 3	66	221	140	45	53	53
+masking	Token 1|Token 2 / query|-	Prefix context	68	184	144	44	55	55
+kv_cache	Cached token 1|Cached token 2|Token 3 / query	Extended context	77	181	146	54	65	66
+patching	Sample 1|Sample 2|Sample 3	Patch means	78	208	147	55	65	66
+adapters	Input|Down weight|Up weight	Adapted activation	78	222	148	55	66	66
+distillation	Student logit|Teacher logit|-	Student logit gradient	78	214	149	55	66	67

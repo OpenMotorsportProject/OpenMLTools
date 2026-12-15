@@ -1,0 +1,33 @@
+welford	Reading 1|Reading 2|Reading 3|Reading 4	Population variance	56	16	88	51	52	52
+compensated_sum	Term 1|Term 2|Term 3|Term 4	Compensated sum	13	28	36	15	27	22
+median_mad	Reading 1|Reading 2|Reading 3|Reading 4	Median absolute deviation	71	29	98	64	17	54
+rolling_extrema	-|Reading 2|Reading 3|Reading 4	Range of last 3 readings	72	30	99	68	65	115
+covariance	Value at time 0|Value at time 1|Value at time 2|Value at time 3	Covariance with time	57	16	90	52	53	53
+histograms	Query sample|Sample 2|Sample 3|Sample 4	Query bin count	131	32	101	121	106	115
+sketches	Query sample|Sample 2|Sample 3|Sample 4	Estimated query count	69	33	102	121	63	116
+missingness	Reading 1|Reading 2|Reading 3|Reading 4	Missing count (value 7)	133	34	107	122	107	116
+one_hot	Category|Index to read|-|-	One-hot bit at index	50	35	106	46	48	47
+scaling	Training 1|Training 2|Training 3|Test value	Scaled test value	75	36	112	67	107	116
+lags	-|Lag 2|Lag 1|-	Weighted lag sum	136	37	113	122	108	117
+differences	-|Lag 2|Lag 1|-	Lag 1 minus lag 2	137	20	114	122	108	117
+fft	Sample 1|Sample 2|Sample 3|Sample 4	Bin 1 squared magnitude	138	39	115	122	108	117
+wavelets	Sample 1|Sample 2|Sample 3|Sample 4	Level 2 Haar detail	139	40	116	122	108	117
+filter_banks	-|-|Sample 3|Sample 4	Last high-pass output	140	41	117	123	108	117
+grouped_folds	-|-|Group B value 1|Group B value 2	Training group mean	141	42	123	123	109	118
+nested_folds	-|Training 1|Training 2|Training 3	Outer fold prediction	142	22	124	123	109	118
+rolling_origin	-|Reading 2|Reading 3|Reading 4	Mean absolute error	143	44	125	124	109	118
+bootstrap	Sample 1|Sample 2|-|-	Variance of sample mean	144	45	126	124	110	69
+permutation	Group 1 value 1|Group 1 value 2|Group 2 value 1|Group 2 value 2	Two-sided p-value	84	46	129	71	68	65
+confusion	Score 1 (y=0)|Score 2 (y=1)|Score 3 (y=0)|Score 4 (y=1)	Correct predictions	62	47	139	57	58	75
+precision_recall	Score 1 (y=0)|Score 2 (y=1)|Score 3 (y=0)|Score 4 (y=1)	Average precision	89	25	148	76	77	84
+roc	Score 1 (y=0)|Score 2 (y=1)|Score 3 (y=0)|Score 4 (y=1)	Area under ROC curve	91	25	150	78	75	85
+calibration_curve	Score 1 (y=0)|Score 2 (y=1)|Score 3 (y=0)|Score 4 (y=1)	Expected calibration error	149	50	157	79	111	119
+conformal	Residual 1|Residual 2|Residual 3|Prediction	Upper bound (50%)	150	51	158	125	111	120
+ar	Observation 1|Observation 2|Observation 3|Observation 4	Next AR(1) forecast	152	52	164	111	112	120
+arima	Observation 1|Observation 2|Observation 3|Observation 4	Next ARIMA forecast	156	53	169	125	112	120
+holt_winters	Observation 1|Observation 2|Observation 3|Observation 4	Next seasonal forecast	157	54	179	125	112	121
+kalman	Observation 1|Observation 2|Observation 3|Observation 4	Posterior estimate	104	55	188	100	89	97
+particle_filter	Particle 1|Particle 2|Particle 3|Observation	Weighted particle mean	159	56	198	126	113	121
+hmm	Observation 1|Observation 2|Observation 3|Observation 4	High-state probability	67	57	143	62	61	79
+change_points	Observation 1|Observation 2|Observation 3|Observation 4	Best split position	111	58	190	107	95	103
+dtw	Sample 1|Sample 2|Sample 3|Sample 4	Window alignment cost	29	59	60	26	38	34

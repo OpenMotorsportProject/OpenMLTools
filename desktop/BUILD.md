@@ -5,7 +5,7 @@ The [Native desktop workflow](../.github/workflows/desktop.yml) tests the Rust a
 | Build host | Download | Launch after extraction |
 |---|---|---|
 | Ubuntu 24.04 x64 | `OpenMLTools-linux-x64.zip` | Run `./openmltools` in a graphical session with OpenGL and X11 or Wayland. |
-| macOS 15, Apple silicon | `OpenMLTools-macos-arm64.zip` | Open `OpenMLTools.app`. |
+| macOS 26, Apple silicon | `OpenMLTools-macos-arm64.zip` | Open `OpenMLTools.app`. |
 | Windows Server 2025 x64 | `OpenMLTools-windows-x64.zip` | Open `openmltools.exe` on a desktop with OpenGL support. |
 
 Open [Native desktop runs](https://github.com/OpenMotorsportProject/OpenMLTools/actions/workflows/desktop.yml), select a **successful push to main** for the revision you want, then download its platform ZIP. GitHub requires sign-in for [workflow artifacts](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/downloading-workflow-artifacts). They expire after 14 days. Each ZIP contains the executable, MIT license and attribution notes.

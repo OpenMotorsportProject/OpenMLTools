@@ -48,6 +48,18 @@ fn main() -> eframe::Result {
                     .min(3);
                 app.light = std::env::var_os("LAB_LIGHT").is_some();
                 app.source = std::env::var_os("LAB_SOURCE").is_some();
+                app.language = std::env::var("LAB_LANGUAGE")
+                    .ok()
+                    .and_then(|s| s.parse::<usize>().ok())
+                    .unwrap_or(0)
+                    .min(5);
+                if let Ok(id) = std::env::var("LAB_TOOL")
+                    && let Some(i) = app.tools.iter().position(|t| t.id == id)
+                {
+                    app.tool = i;
+                    app.input = app.tools[i].defaults();
+                    app.axis = app.guides[id.as_str()].first_axis();
+                }
                 app.loss_surface = std::env::var_os("LAB_SURFACE").is_some();
                 app
             };
@@ -56,6 +68,7 @@ fn main() -> eframe::Result {
     )
 }
 
+mod guide;
 mod plot;
 mod surface;
 mod ui;

@@ -1,0 +1,11 @@
+fixed_point	Q4 factor 1|Q4 factor 2|-|-	Rounded Q4 product	27	25	40	4	15	23
+int8	Sepal L - 60 mm|Sepal W - 30 mm|Petal L - 50 mm|Petal W - 15 mm	Signed decision margin	30	26	41	18	29	16
+calibration	Value 1|Value 2|Value 3|Value 4	Maximum absolute value	28	31	42	5	18	15
+pruning	Sepal L - 60 mm|-|Petal L - 50 mm|Petal W - 15 mm	Pruned decision margin	32	27	43	10	19	17
+sparse	Sepal L - 60 mm|-|Petal L - 50 mm|Petal W - 15 mm	Sparse decision margin	36	28	44	12	21	19
+tiling	Sepal L - 60 mm|Sepal W - 30 mm|Petal L - 50 mm|Petal W - 15 mm	Tiled decision margin	37	31	51	15	23	21
+simd	Sepal L - 60 mm|Sepal W - 30 mm|Petal L - 50 mm|Petal W - 15 mm	Four-lane decision margin	47	32	54	19	26	26
+bandit	Prior arm mean|New reward|-|-	Arm mean in half units	48	32	58	19	30	27
+q_learning	Current Q|Next Q 1|Reward|Next Q 2	Updated Q in half units	49	32	61	19	30	27
+value_iteration	-|Next value 1|Reward|Next value 2	Bellman target	39	30	59	17	28	24
+off_policy	Match if >= 0|Logged reward|-|-	Weighted reward	51	32	63	20	30	28

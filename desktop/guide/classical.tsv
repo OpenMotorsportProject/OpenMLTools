@@ -1,0 +1,36 @@
+qr	Response at -1|-|Response at +1	Least squares slope	17	36	49	16	18	21
+svd	Response 1|Response 2|Response 3	Minimum-norm slope	18	37	50	17	19	22
+elastic_net	Response at -1|-|Response at +1	Elastic net slope	19	38	51	18	20	23
+irls	Response 1|Response 2|Response 3	Huber location estimate	20	39	52	19	21	24
+quantile_regression	Response 1|Response 2|Response 3	Median intercept	21	40	53	20	22	25
+rls	Feature|Prior slope|Target	Updated slope	22	41	54	21	23	26
+lms	Feature|Prior slope|Target	Updated slope	23	42	55	22	24	27
+robust_regression	Feature|Slope|Target	Clipped residual	24	43	56	23	25	28
+bernoulli_nb	Sample 1|Sample 2|Sample 3	Probability of value > 0	32	44	61	31	33	36
+multinomial_nb	Count 1 (abs)|Count 2 (abs)|Count 3 (abs)	Token 1 probability	33	45	62	32	34	37
+bayesian_regression	Train feature|Train target|Query feature	Posterior prediction	34	46	63	33	35	38
+gmm	Query point|-|-	Mixture density	35	20	64	34	36	39
+em	Observation|-|-	Probability of +1 cluster	36	48	65	35	37	40
+gaussian_process	Train feature|Train target|Query feature	Posterior mean	37	49	66	36	38	41
+kde	Sample 1|Sample 2|Query point	Estimated density	38	50	67	37	39	42
+cart	Left target|Right target 1|Right target 2	Squared error reduction	41	24	72	40	42	45
+pruning_tree	Left target|Right target 1|Right target 2	Split kept (1 = yes)	42	25	73	41	43	46
+bagging	Sample 1|Sample 2|Sample 3	Mean of resampled means	43	53	74	42	44	47
+random_forest	Feature 1|Feature 2|Feature 3	Majority class	44	54	75	43	45	48
+adaboost	Feature 1 (2x)|Feature 2|Feature 3	Weighted vote margin	45	55	76	44	46	49
+gradient_boosting	Prior score|Target 1|Target 2	Updated score	46	56	77	45	47	50
+stacking	Prediction 1|Prediction 2|-	Blended prediction	47	57	78	46	48	51
+pca	Feature 1|Feature 2|-	First component score	49	58	82	48	50	53
+whitening	Feature 1|Feature 2|-	Whitened component score	50	59	83	49	51	54
+ica	Coordinate 1|Coordinate 2|-	Cubic update for axis 2	51	60	84	50	52	55
+nmf	Feature 1 (abs)|Feature 2 (abs)|-	Nonnegative coefficient	52	61	85	51	53	56
+sparse_coding	Signal|-|-	Soft-thresholded value	53	62	86	52	54	57
+kernel_pca	Query point|-|-	Kernel component score	54	63	87	53	55	58
+manifold	Direct edge|Detour edge 1|Detour edge 2	Shortest path length	55	64	88	54	56	59
+lloyd	Point 1|Point 2|Point 3	Updated left center	60	65	94	59	61	64
+kmedoids	Point 1|Point 2|Point 3	Total distance to medoid	61	66	95	60	62	65
+hierarchical	Single point|Cluster point 1|Cluster point 2	Single linkage distance	62	67	96	61	63	66
+dbscan	Center point|Other point 1|Other point 2	Count within radius 1	63	68	97	62	64	67
+isolation_forest	Path offset|-|-	Anomaly score	64	69	98	63	65	68
+one_class_svm	Query point|-|-	Decision margin	65	70	99	64	66	69
+lof	Point offset|Offset, nbr 1|Offset, nbr 2	Local outlier factor	66	71	100	65	67	70

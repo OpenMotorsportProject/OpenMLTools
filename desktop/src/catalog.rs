@@ -13,6 +13,7 @@ pub enum Group {
 #[derive(Debug)]
 pub struct Tool {
     pub id: String,
+    pub module: String,
     pub name: String,
     pub family: String,
     pub operation: String,
@@ -189,6 +190,7 @@ pub fn tools() -> Vec<Tool> {
         .enumerate()
         .map(|(index, &(key, name, formula))| Tool {
             id: format!("core_{key}"),
+            module: "models.py".into(),
             name: name.into(),
             family: "Foundations".into(),
             group: Group::Core,
@@ -239,6 +241,7 @@ pub fn tools() -> Vec<Tool> {
                 let field = |name: &str| entries[key][name].as_str().unwrap().to_owned();
                 tools.push(Tool {
                     id: key.into(),
+                    module: field("source"),
                     name: field("name"),
                     operation: field("ports"),
                     test: field("test"),

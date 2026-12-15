@@ -1,0 +1,42 @@
+core_total	Reading 1|Reading 2|Reading 3	Sum	6	11	32	5	7	10
+core_dot	Component 1|Component 2|Component 3	Dot product	7	12	42	6	8	11
+core_energy	Sample 1|Sample 2|Sample 3	Sum of squares	8	13	33	7	9	12
+core_mean	Reading 1|Reading 2|Reading 3	Arithmetic mean	9	14	34	8	10	13
+core_variance	Reading 1|Reading 2|Reading 3	Population variance	10	15	35	9	11	14
+core_low	Reading 1|Reading 2|Reading 3	Minimum	11	16	36	10	12	15
+core_high	Reading 1|Reading 2|Reading 3	Maximum	12	17	37	11	13	16
+core_median	Reading 1|Reading 2|Reading 3	Median	13	18	42	12	14	17
+core_minmax	Reading 1|Reading 2|Reading 3	Scaled third reading	14	19	40	13	15	18
+core_standard	Reading 1|Reading 2|Reading 3	Z-score of third reading	15	20	41	14	16	19
+core_ema	Initial sample|Second sample|Latest sample	Smoothed value	16	21	43	15	17	20
+core_mae	Residual 1|Residual 2|Residual 3	Mean absolute error	18	23	48	17	19	22
+core_rmse	Residual 1|Residual 2|Residual 3	Root mean squared error	19	24	48	18	20	23
+core_huber	-|-|Residual	Huber loss	20	25	47	19	21	24
+core_hinge	-|-|Signed margin	Hinge loss	21	26	48	20	22	25
+core_relu	-|-|Preactivation	Positive part	22	27	48	21	23	26
+core_sigmoid	-|-|Logit	Probability	23	28	49	22	24	27
+core_softmax	Logit 1|Logit 2|Logit 3	Class 3 probability	24	29	46	23	25	28
+core_cross_entropy	Logit 1|Logit 2|Target logit	Cross-entropy loss	25	30	49	24	26	29
+core_ols	Response at -1|-|Response at +1	Least squares slope	27	32	51	26	28	31
+core_ridge	Response at -1|-|Response at +1	Ridge slope	28	33	53	27	29	32
+core_lasso	Response at -1|-|Response at +1	Lasso slope	29	34	52	28	30	33
+core_gradient_step	Weight|Feature|Target	Updated weight	30	35	53	29	31	34
+core_hinge_step	Weight|Feature|-	Updated weight	31	36	53	30	32	35
+core_perceptron	Weight|Feature|-	Updated weight	32	37	54	31	33	36
+core_logistic	Feature 1|Feature 2|-	Class 1 probability	34	39	56	33	35	38
+core_centroid	Coordinate 1|Coordinate 2|-	Predicted class	35	40	56	34	36	39
+core_rbf	First value|Shared value|Last value	Kernel similarity	36	41	57	35	37	40
+core_knn	Query point|-|-	Nearest neighbor class	37	42	57	36	38	41
+core_naive_bayes	Feature 1|Feature 2|-	Class 1 probability	38	43	58	37	39	42
+core_kernel_svm	Query point|-|-	Decision score	39	44	58	38	40	43
+core_pca	Feature 1|Feature 2|-	First component score	40	45	58	39	41	44
+core_stump	Feature|-|-	Predicted class	42	47	60	41	43	46
+core_tree	Root feature|If root > 0|If root <= 0	Predicted class	43	48	61	42	44	47
+core_forest	Feature 1|Feature 2|Feature 3	Majority class	44	49	62	43	45	48
+core_boost	Feature 1 (2x)|Feature 2|Feature 3	Weighted majority class	45	50	63	44	46	49
+core_kmeans	New point|-|-	Updated left center	46	51	64	45	47	50
+core_neuron	Feature 1|Feature 2|-	Neuron activation	48	53	70	47	49	52
+core_mlp	Feature 1|Feature 2|-	Absolute difference	49	54	70	48	50	53
+core_convolution	Left sample|Center sample|Right sample	Filtered sample	50	55	71	49	51	54
+core_rnn	First input|Second input|Third input	Final hidden state	51	56	68	50	52	55
+core_attention	Key/value 1|Key/value 2|Key/value 3	Softmax-weighted mean	52	57	71	51	53	56

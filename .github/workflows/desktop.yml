@@ -34,7 +34,7 @@ jobs:
           - runner: ubuntu-24.04
             platform: linux-x64
             binary: openmltools
-          - runner: macos-15
+          - runner: macos-26
             platform: macos-arm64
             binary: openmltools
           - runner: windows-2025

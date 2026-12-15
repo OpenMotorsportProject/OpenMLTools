@@ -1,4 +1,5 @@
 use crate::{
+    guide::{Guide, LANGS, listing},
     plot::{chart, extent, short},
     ui::*,
 };
@@ -116,60 +117,82 @@ fn network(ui: &mut Ui, c: Colors, t: &Trial, weights: [f64; 3], output: &[f64])
     }
 }
 
-const LANGS: [&str; 6] = ["Rust", "Python", "Fortran", "Lean", "C", "C++"];
-fn listing(group: Group, lang: usize) -> &'static str {
-    macro_rules! files {
-        ($dir:literal,$stem:literal,$py:literal,$lean:literal) => {
-            [
-                include_str!(concat!("../../", $dir, "/", $stem, ".rs")),
-                include_str!(concat!("../../", $dir, "/", $py, ".py")),
-                include_str!(concat!("../../", $dir, "/", $stem, ".f90")),
-                include_str!(concat!("../../", $dir, "/", $lean, ".lean")),
-                include_str!(concat!("../../", $dir, "/", $stem, ".c")),
-                include_str!(concat!("../../", $dir, "/", $stem, ".cpp")),
-            ][lang]
-        };
-    }
-    match group {
-        Group::Core => files!("core", "models", "models", "Models"),
-        Group::Signals => files!("studies/signals", "example", "checks", "Example"),
-        Group::Classical => files!("studies/classical", "ports", "examples", "Ports"),
-        Group::Neural if lang == 1 => concat!(
-            include_str!("../../studies/neural/optimize.py"),
-            "\n",
-            include_str!("../../studies/neural/layers.py"),
-            "\n",
-            include_str!("../../studies/neural/representation.py"),
-            "\n",
-            include_str!("../../studies/neural/attention.py")
-        ),
-        Group::Neural => files!("studies/neural", "ports", "ports", "Ports"),
-        Group::Edge => files!("studies/edge", "kernels", "run", "Kernels"),
-    }
-}
+const LINE_HEIGHT: f32 = 20.;
 
-fn source_panel(ui: &mut Ui, c: Colors, t: &Tool, lang: &mut usize) {
+fn source_panel(ui: &mut Ui, c: Colors, t: &Tool, guide: &Guide, lang: &mut usize) {
     ui.horizontal_wrapped(|ui| {
         for (i, name) in LANGS.iter().enumerate() {
             ui.selectable_value(lang, i, *name);
         }
     });
-    c.note(
-        ui,
-        "Study group source   /   read only   /   scroll in either direction",
-    );
-    ScrollArea::both()
-        .id_salt(("listing", t.group as usize, *lang))
-        .min_scrolled_height(350.)
-        .max_height(400.)
-        .auto_shrink([false, false])
-        .show(ui, |ui| {
-            ui.add(
-                Label::new(RichText::new(listing(t.group, *lang)).monospace().size(13.))
-                    .extend()
-                    .selectable(true),
+    let (path, listing) = listing(t, *lang);
+    let anchor = guide.lines[*lang];
+    let key = Id::new((&t.id, *lang));
+    let previous = ui.id().with("last-listing");
+    let changed = ui.data_mut(|data| {
+        let old = data.get_temp::<Id>(previous);
+        data.insert_temp(previous, key);
+        old != Some(key)
+    });
+    let jump = ui
+        .horizontal_wrapped(|ui| {
+            let function = crate::guide::function_name(listing, *lang, anchor);
+            c.note(
+                ui,
+                format!("{path}   ·   {function}   ·   line {anchor}   ·   read only"),
             );
+            ui.button("Show calculation").clicked()
+        })
+        .inner;
+
+    let mut scroll = ScrollArea::both()
+        .id_salt("listing")
+        .animated(false)
+        .min_scrolled_height(325.)
+        .max_height(370.)
+        .auto_shrink([false, false]);
+    if changed || jump {
+        scroll = scroll.scroll_offset(vec2(0., anchor.saturating_sub(6) as f32 * LINE_HEIGHT));
+    }
+    // Keep the full file selectable as a single text block. A constant row height
+    // makes the selected statement land at the same position for all six languages.
+    let mut job = text::LayoutJob::default();
+    let normal = TextFormat {
+        font_id: FontId::monospace(13.),
+        line_height: Some(LINE_HEIGHT),
+        color: c.text,
+        ..Default::default()
+    };
+    let focus = TextFormat {
+        background: c.rule,
+        color: c.mint,
+        ..normal.clone()
+    };
+    let mut lines = listing.split_inclusive('\n');
+    let offset: usize = lines.by_ref().take(anchor - 1).map(str::len).sum();
+    let formula = lines.next().unwrap().trim_end_matches(['\r', '\n']);
+    job.append(&listing[..offset], 0., normal.clone());
+    job.append(formula, 0., focus);
+    job.append(&listing[offset + formula.len()..], 0., normal);
+    scroll.show(ui, |ui| {
+        ui.add(Label::new(job).extend().selectable(true));
+    });
+    if *lang == 1
+        && let Some(module) = crate::guide::python_module(t)
+    {
+        ui.collapsing(format!("Related Python module   ·   {}", t.module), |ui| {
+            ScrollArea::both()
+                .id_salt(&t.module)
+                .max_height(300.)
+                .show(ui, |ui| {
+                    ui.add(
+                        Label::new(RichText::new(module).monospace().size(13.))
+                            .extend()
+                            .selectable(true),
+                    );
+                });
         });
+    }
 }
 
 fn number_controls(
@@ -181,9 +204,12 @@ fn number_controls(
 ) {
     let (lo, hi, dim) = limits;
     for (i, v) in inputs.iter_mut().take(dim).enumerate() {
+        if names[i] == "-" {
+            continue;
+        }
         ui.horizontal(|ui| {
             let label = ui.add_sized(
-                [105., 24.],
+                [143., 24.],
                 Label::new(RichText::new(names[i]).color(c.dim)),
             );
             ui.spacing_mut().slider_width = (ui.available_width() - 75.).max(55.);
@@ -307,7 +333,7 @@ impl Studio {
                     {
                         self.tool = i;
                         self.input = self.tools[i].defaults();
-                        self.axis = 0;
+                        self.axis = self.guides[self.tools[i].id.as_str()].first_axis();
                         self.reveal_tool = true;
                     }
                     let reveal = std::mem::take(&mut self.reveal_tool);
@@ -381,7 +407,7 @@ impl Studio {
                                 if resp.clicked() {
                                     self.tool = i;
                                     self.input = t.defaults();
-                                    self.axis = 0;
+                                    self.axis = self.guides[self.tools[i].id.as_str()].first_axis();
                                 }
                             }
                         });
@@ -393,18 +419,27 @@ impl Studio {
                         c.note(ui, &t.family);
                     });
                     c.title(ui, &t.name);
-                    c.note(ui, &t.operation);
+                    let guide = &self.guides[t.id.as_str()];
+                    if t.id == "kalman" {
+                        c.note(ui, "Read observations in order. The process and measurement variances are both 1.");
+                    } else {
+                        c.note(ui, &t.operation);
+                    }
                     if self.source {
-                        source_panel(ui, c, t, &mut self.language);
+                        source_panel(ui, c, t, guide, &mut self.language);
                         return;
                     }
-                    let labels = if matches!(t.group, Group::Signals | Group::Edge) {
+                    let labels = &guide.inputs;
+                    let limits = t.limits();
+                    let symbols = if matches!(t.group, Group::Signals | Group::Edge) {
                         ["a", "b", "c", "d"]
                     } else {
                         ["x", "y", "z", ""]
                     };
-                    let limits = t.limits();
-                    number_controls(ui, c, &mut self.input, limits, &labels);
+                    let names = std::array::from_fn::<_, 4, _>(|i| {
+                        if labels[i] == "-" { String::from("-") } else { format!("{}  ·  {}", symbols[i], labels[i]) }
+                    });
+                    number_controls(ui, c, &mut self.input, limits, &names.each_ref().map(String::as_str));
                     ui.horizontal_wrapped(|ui| {
                         let value = t
                             .values(self.input)
@@ -413,7 +448,7 @@ impl Studio {
                             .collect::<Vec<_>>()
                             .join("   /   ");
                         ui.label(
-                            RichText::new(format!("Output   {value}"))
+                            RichText::new(format!("{}   {value}", guide.output))
                                 .color(c.mint)
                                 .size(20.)
                                 .family(FontFamily::Name("Headings".into())),
@@ -426,7 +461,9 @@ impl Studio {
                     ui.horizontal_wrapped(|ui| {
                         c.note(ui, "Sweep one input");
                         for (i, name) in labels.iter().enumerate().take(limits.2) {
-                            ui.selectable_value(&mut self.axis, i, *name);
+                            if *name != "-" {
+                                ui.selectable_value(&mut self.axis, i, *name);
+                            }
                         }
                         if t.values(self.input).len() > 1 {
                             c.note(ui, "First output shown");

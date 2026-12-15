@@ -14,8 +14,10 @@ The first build downloads pinned dependencies. The executable runs offline. It d
 
 - **Signal lab.** Replay a synthetic 12-second trace. Select a filter and use **Pin current** to save its settings. Changing the noise or waveform feeds the same new readings to both filters. Click a trace to inspect a sample or type a precise value into a numeric control.
 - **Attention.** Edit the weights for seed 7 of the [trained reader](../studies/neural/README.md) and check predictions against all 1,920 held-out questions. Select **Conflicting** to see both signs for a single channel. Compare **Zero gains** with **Restore trained**.
-- **Tools.** Search the [111 studies](../Vault/Tools.md) and [42 foundations](../core/README.md) by name, ID or family. Press Enter to open the first result. Click the plot to choose an input. **Source** shows the complete implementation for the selected group in each language. Rust computes the displayed results. The six-language comparisons run separately.
+- **Tools.** Search the [111 studies](../Vault/Tools.md) and [42 foundations](../core/README.md) by name, ID or family. Press Enter to open the first result. Click the plot to choose an input. **Source** highlights the calculation in each language. Scroll to read the surrounding code, then use **Show calculation** to return. Where a Python example calls another module, expand it below the listing. Rust computes the displayed results. The six-language comparisons run separately.
 - **Bench.** Inspect a signed decision and compare the stored [physical observations](../Vault/Board-measurements.md) with the software reference. This view never opens a serial connection.
+
+![Fortran source for a selected scalar Kalman filter, with the state update highlighted](screens/fortran.png)
 
 ## Reading the surface
 
@@ -24,6 +26,10 @@ In **Attention → Loss surface**, drag on the mesh to set both gains. The verti
 ![Attention loss surface over two gains at a fixed unknown bias](screens/attention.png)
 
 The grid spans 0 to 8 on both gain axes and holds the unknown bias at the current setting. The ring marks the trained gain pair at that bias. The trained loss in the header always uses all three original weights. Each grid point groups equivalent questions by the counts of matching and nonmatching events of each sign and their expected class. The headline metrics replay every question. [Tests](src/surface.rs) compare those calculations. Exploring held-out results is an educational exercise. Tuning on these questions would invalidate them as an independent test of a new model.
+
+## Maintaining the explorer
+
+The [guide files](guide) map each stable tool ID to input roles, an output label and six one-based source lines in the order Rust, Python, Fortran, Lean, C and C++. A dash hides an unused input. When editing an example, check its highlighted statement and update any moved line numbers. The [guide tests](src/guide.rs) check all 918 locations for a nonempty statement inside a recognized declaration and sample the hidden inputs for independence. These structural tests cannot verify the meaning of a highlighted expression. The [independent oracle](tests/oracle.py) checks the numeric results separately.
 
 ## Runtime boundaries
 
