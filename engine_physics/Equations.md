@@ -35,7 +35,7 @@ These conversions apply separately to indicated, brake, friction and pumping ter
 
 ## Verification
 
-The [verification runner](proofs.py) elaborates each file with warnings as errors and requests the axiom dependencies of each public theorem. Only Lean's standard propositional extensionality, classical choice and quotient soundness are allowed. Input variables are exact rational numbers. π, trigonometric evaluations, rod projections, heat schedule coordinates and pressure coefficients enter the algebra as supplied values or hypotheses. A theorem about the first law establishes conservation for the stated recurrence, independent of whether that recurrence represents a particular engine accurately.
+The [verification runner](proofs.py) elaborates each file with warnings as errors. It inspects the declarations in Lean's compiled environment, including attributed theorems, private lemmas and generated proofs. It counts public source theorems separately. A control with an attributed theorem using `native_decide` must fail the dependency check before the study proofs run. Only Lean's standard propositional extensionality, classical choice and quotient soundness are allowed. Input variables are exact rational numbers. π, trigonometric evaluations, rod projections, heat schedule coordinates and pressure coefficients enter the algebra as supplied values or hypotheses. A theorem about the first law establishes conservation for the stated recurrence, independent of whether that recurrence represents a particular engine accurately.
 
 | Module | Public theorems | Scope and representative names |
 |---|---:|---|

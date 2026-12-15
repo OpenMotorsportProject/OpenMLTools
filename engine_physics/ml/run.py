@@ -79,6 +79,8 @@ def run(args):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", choices=TOPICS, help="run only the selected study group")
     parser.add_argument("--local", action="store_true",

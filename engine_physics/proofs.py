@@ -11,7 +11,28 @@ import subprocess
 from . import cycle, exchange, mechanics as m, valves
 
 HERE = Path(__file__).resolve().parent
-ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+# Audit the actual declarations created by elaboration, including private and
+# generated proofs. Only the public, source-level theorems contribute to the count.
+IMPORTS = """import Lean.Elab.Command
+import Lean.DeclarationRange
+import Lean.Util.CollectAxioms"""
+AUDIT = """
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mut publicCount := 0
+  for (name, info) in env.constants.map₂.toList do
+    if info.isTheorem then
+      let dependencies ← collectAxioms name
+      for used in dependencies do
+        unless [``propext, ``Classical.choice, ``Quot.sound].contains used do
+          throwError "unverified dependencies for {name}: {used}"
+      if !isPrivateName name && (← findDeclarationRanges? name).isSome then
+        publicCount := publicCount + 1
+    else if info.isAxiom then
+      throwError "unexpected local axiom {name}"
+  IO.println s!"verified-theorems {publicCount}"
+"""
 
 
 def rat(number):
@@ -93,36 +114,48 @@ def check(case=None):
                    for name, comparisons in probes(case).items()])
 
 
+def elaborate(lean, source, commands=()):
+    program = "\n".join([IMPORTS, source, AUDIT, *commands]) + "\n"
+    return subprocess.run([lean, "-DwarningAsError=true", "--stdin"], cwd=HERE,
+                          input=program, capture_output=True, encoding="utf-8", timeout=120)
+
+
+def audit_control(lean):
+    # Attribute syntax used to hide this declaration from a line-oriented inventory.
+    example = """namespace AuditControl
+@[simp] theorem attributed : (1 : Nat) + 1 = 2 := by native_decide
+end AuditControl"""
+    probe = elaborate(lean, example)
+    log = probe.stdout + probe.stderr
+    if not (probe.returncode and "AuditControl.attributed" in log and
+            ("unexpected local axiom" in log or "unverified dependencies" in log)):
+        raise ValueError("Expected rejection of an attributed theorem using a native axiom")
+
+
 def check_modules(modules):
     """Verify one named Lean namespace per file with nonempty numerical probes."""
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     expected = (HERE.parent / "lean-toolchain").read_text().strip().split(":v")[-1]
-    version = subprocess.check_output([lean, "--version"], text=True, cwd=HERE, timeout=30)
+    version = subprocess.check_output([lean, "--version"], encoding="utf-8", cwd=HERE, timeout=30)
     if f"version {expected}," not in version:
         raise ValueError(f"expected Lean {expected}, got {version.strip()}")
+    audit_control(lean)
     for path, comparisons in modules:
         name = path.stem
         if not comparisons:
             raise ValueError(f"missing Python comparisons for {name}")
         source = path.read_text(encoding="utf8")
-        names = re.findall(r"^theorem (\w+)", source, re.M)
-        if not names or re.search(r"^\s*(?:axiom|sorry|admit)\b", source, re.M):
-            raise ValueError(f"unexpected proof declaration in {name}")
-        commands = [source, *(f"#print axioms {name}.{n}" for n in names)]
-        commands.append('def fractionText (x : Rat) := s!"{x.num}/{x.den}"')
+        commands = ['def fractionText (x : Rat) := s!"{x.num}/{x.den}"']
         for _, expr in comparisons:
             commands.append(f'#eval IO.println ("result " ++ fractionText ({expr}))')
-        proc = subprocess.run([lean, "-DwarningAsError=true", "--stdin"], cwd=HERE,
-                              input="\n".join(commands) + "\n", capture_output=True, text=True, timeout=120)
+        proc = elaborate(lean, source, commands)
         if proc.returncode:
             raise ValueError(f"{name} failed Lean verification\n{proc.stdout[:1600]}{proc.stderr[:500]}")
-        for theorem in names:
-            line = re.search(rf"^'{name}\.{theorem}' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])",
-                             proc.stdout, re.M)
-            if not line or (line[1] and set(line[1].split(", ")) - ALLOWED):
-                raise ValueError(f"unverified dependencies for {name}.{theorem}")
+        counts = re.findall(r"^verified-theorems ([0-9]+)$", proc.stdout, re.M)
+        if len(counts) != 1 or int(counts[0]) == 0:
+            raise ValueError(f"missing or ambiguous Lean declaration count for {name}")
         values = [Fraction(x) for x in re.findall(r"^result (.+)$", proc.stdout, re.M)]
         for value, (want, expr) in zip(values, comparisons, strict=True):
             if not isclose(float(value), want, rel_tol=2e-12, abs_tol=2e-13):
                 raise ValueError(f"Lean disagrees on {expr} by {float(value)-want}")
-        print(f"{name:11} {len(names):2} public theorems checked   {len(values):3} Python/Lean comparisons")
+        print(f"{name:11} {int(counts[0]):2} public theorems checked   {len(values):3} Python/Lean comparisons")

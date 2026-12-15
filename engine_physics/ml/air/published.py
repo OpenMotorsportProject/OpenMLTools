@@ -1,5 +1,6 @@
 """Independent checks of selected numbers in the two diesel simulation papers."""
 
+import sys
 from math import comb, exp, expm1, isclose, isfinite, log1p, sqrt
 
 
@@ -65,5 +66,7 @@ def yahagi():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     nath()
     yahagi()

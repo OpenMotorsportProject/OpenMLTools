@@ -161,6 +161,8 @@ def replay(path):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report",type=Path,help="original hash-verified DM6 file, requires pypdf")
     args = parser.parse_args()
