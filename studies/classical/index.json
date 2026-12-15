@@ -1,0 +1,254 @@
+{
+  "qr": {
+    "name": "QR least squares",
+    "source": "linear.py",
+    "test": "Compare the two-column fit to SVD and recover the slope after a large feature offset.",
+    "ports": "Slope on predictors −1, 0, 1 by orthogonal projection.",
+    "reference": "https://ee263.stanford.edu/lectures.html"
+  },
+  "svd": {
+    "name": "Singular value decomposition",
+    "source": "linear.py",
+    "test": "Check full-rank agreement with QR and a known minimum-norm solution on a singular design.",
+    "ports": "Minimum-norm slope on a constant predictor of two.",
+    "reference": "https://ee263.stanford.edu/lectures.html"
+  },
+  "elastic_net": {
+    "name": "Elastic net",
+    "source": "linear.py",
+    "test": "Check the optimality equation and exact shrinkage to zero under a large penalty.",
+    "ports": "Slope on −1, 0, 1 with both penalties one.",
+    "reference": "https://sites.stat.washington.edu/courses/stat527/s13/readings/zouhastie05.pdf"
+  },
+  "irls": {
+    "name": "Iteratively reweighted least squares",
+    "source": "linear.py",
+    "test": "Check both clipped normal equations after robust reweighting.",
+    "ports": "One Huber location update from zero at threshold one.",
+    "reference": "https://www.cs.cornell.edu/courses/cs4220/2026sp/lec/2026-04-10.html"
+  },
+  "quantile_regression": {
+    "name": "Quantile regression",
+    "source": "linear.py",
+    "test": "Recover the clean median line despite contamination and a known upper quartile.",
+    "ports": "Median intercept of three responses.",
+    "reference": "https://people.eecs.berkeley.edu/~jordan/sail/readings/koenker-bassett.pdf"
+  },
+  "rls": {
+    "name": "Recursive least squares",
+    "source": "linear.py",
+    "test": "Compare the final stream estimate to discounted batch regression with the same prior.",
+    "ports": "Slope update from y given sample (x,z), covariance one and forgetting 0.85.",
+    "reference": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/resources/rls/"
+  },
+  "lms": {
+    "name": "Least mean squares",
+    "source": "linear.py",
+    "test": "Check the closed-form transient after a slope reversal.",
+    "ports": "Slope update from y given sample (x,z) at rate 0.2.",
+    "reference": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/87d4cdc2d6bdc678079a8f07df21c562_lecture_25.pdf"
+  },
+  "robust_regression": {
+    "name": "Huber regression",
+    "source": "linear.py",
+    "test": "Compare Huber and ordinary slope errors after one large outlier.",
+    "ports": "Huber score at residual z − xy with threshold one.",
+    "reference": "https://www.cs.cornell.edu/courses/cs4220/2026sp/lec/2026-04-10.html"
+  },
+  "bernoulli_nb": {
+    "name": "Bernoulli naive Bayes",
+    "source": "probability.py",
+    "test": "Check posterior normalization and compare held-out log loss to a uniform predictor.",
+    "ports": "Laplace probability of a positive observation from three signs.",
+    "reference": "https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=295"
+  },
+  "multinomial_nb": {
+    "name": "Multinomial naive Bayes",
+    "source": "probability.py",
+    "test": "Check token mass and compare held-out log loss to a uniform predictor.",
+    "ports": "First smoothed token probability from three absolute counts.",
+    "reference": "https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=295"
+  },
+  "bayesian_regression": {
+    "name": "Bayesian linear regression",
+    "source": "probability.py",
+    "test": "Match held-out means and variances to an independent linear-kernel process.",
+    "ports": "Predict at z after one pair (x,y) with unit slope prior variance and noise, no bias.",
+    "reference": "https://gaussianprocess.org/gpml/chapters/RW2.pdf"
+  },
+  "gmm": {
+    "name": "Gaussian mixture model",
+    "source": "probability.py",
+    "test": "Check integrated mass and compare held-out log density to a single Gaussian.",
+    "ports": "Density at x of equally weighted unit normals centered at ±1.",
+    "reference": "https://cs229.stanford.edu/notes_archive/cs229-notes7b.pdf"
+  },
+  "em": {
+    "name": "Expectation maximization",
+    "source": "probability.py",
+    "test": "Check nondecreasing log likelihood, convergence and mixture mean preservation.",
+    "ports": "Responsibility for the +1 component in the same mixture.",
+    "reference": "https://cs229.stanford.edu/notes_archive/cs229-notes7b.pdf"
+  },
+  "gaussian_process": {
+    "name": "Gaussian process regression",
+    "source": "probability.py",
+    "test": "Check a one-point posterior and count held-out observations in predictive intervals.",
+    "ports": "Unit RBF prediction at z from one pair (x,y) with noise variance 0.25.",
+    "reference": "https://gaussianprocess.org/gpml/chapters/RW2.pdf"
+  },
+  "kde": {
+    "name": "Kernel density estimation",
+    "source": "probability.py",
+    "test": "Compare integrated mass to one and held-out likelihood to a single Gaussian.",
+    "ports": "Unit Gaussian kernels centered at x and y, evaluated at z.",
+    "reference": "https://ned.ipac.caltech.edu/level5/March02/Silverman/Silver_contents.html"
+  },
+  "cart": {
+    "name": "CART",
+    "source": "tree.py",
+    "test": "Recover a known split and compare held-out correct counts to majority prediction.",
+    "ports": "Squared error reduction from splitting x off from y and z.",
+    "reference": "https://stat.cmu.edu/~siva/teaching/462/lec9.pdf"
+  },
+  "pruning_tree": {
+    "name": "Cost-complexity pruning",
+    "source": "tree.py",
+    "test": "Check known tie behavior and compare size and error to an unpruned tree.",
+    "ports": "Keep the split only if it saves more than 0.5 per extra leaf.",
+    "reference": "https://stat.cmu.edu/~siva/teaching/462/lec9.pdf"
+  },
+  "bagging": {
+    "name": "Bootstrap aggregation",
+    "source": "tree.py",
+    "test": "Check bootstrap duplication and compare held-out votes with a single tree.",
+    "ports": "Average means of fixed resamples xxy, yyx and zzy.",
+    "reference": "https://jjcurtin.github.io/book_iaml/pdfs/breiman1996a.pdf"
+  },
+  "random_forest": {
+    "name": "Random forest",
+    "source": "tree.py",
+    "test": "Compare vote accuracy and node counts under bootstrap sampling with two candidate features per node.",
+    "ports": "Majority vote of three stumps, one per feature, at threshold zero.",
+    "reference": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf"
+  },
+  "adaboost": {
+    "name": "AdaBoost",
+    "source": "tree.py",
+    "test": "Verify each nonperfect learner has weighted error one half after reweighting and reject chance-only weak learners.",
+    "ports": "Signed stump vote margin with weights 2, 1, 1.",
+    "reference": "https://ijcai.org/proceedings/1999/0198.pdf"
+  },
+  "gradient_boosting": {
+    "name": "Gradient boosting",
+    "source": "tree.py",
+    "test": "Check that each residual-tree update reduces or preserves training squared loss.",
+    "ports": "Update score x toward mean target of y and z at rate 0.25.",
+    "reference": "https://www.cmi.ac.in/~madhavan/courses/dmml2026/literature/Friedman-Gradient-Boosting-Machine-2001.pdf"
+  },
+  "stacking": {
+    "name": "Stacked generalization",
+    "source": "tree.py",
+    "test": "Check out-of-fold disjointness and verify convex blend training loss against both endpoints.",
+    "ports": "Blend predictions x and y with weights 0.25 and 0.75.",
+    "reference": "https://yanpuli.github.io/files/stacking/Wolpert1992.pdf"
+  },
+  "pca": {
+    "name": "Principal component analysis",
+    "source": "geometry.py",
+    "test": "Check conservation of variance and omitted-sample reconstruction against the mean.",
+    "ports": "Project centered (x,y) onto axis (3,4)/5.",
+    "reference": "https://www.cs.cmu.edu/~11755/lectures/ICA_Hyvarinen.pdf"
+  },
+  "whitening": {
+    "name": "PCA whitening",
+    "source": "geometry.py",
+    "test": "Check identity covariance and reject a singular input.",
+    "ports": "Scale the principal coordinate by inverse standard deviation 0.5.",
+    "reference": "https://www.cs.cmu.edu/~11755/lectures/ICA_Hyvarinen.pdf"
+  },
+  "ica": {
+    "name": "Independent component analysis",
+    "source": "geometry.py",
+    "test": "Recover both independent sources up to sign and permutation.",
+    "ports": "Second coordinate contribution to cubic FastICA at first-axis weight.",
+    "reference": "https://www.cs.cmu.edu/~11755/lectures/ICA_Hyvarinen.pdf"
+  },
+  "nmf": {
+    "name": "Nonnegative matrix factorization",
+    "source": "geometry.py",
+    "test": "Recover an exact positive rank-one basis and compare held-out error to an equal-axis fit.",
+    "ports": "One multiplicative coefficient update for absolute (x,y) and basis (1,2).",
+    "reference": "https://papers.nips.cc/paper/2000/file/f9d1152547c0bde01830b7e8bd60024c-Paper.pdf"
+  },
+  "sparse_coding": {
+    "name": "Sparse coding",
+    "source": "geometry.py",
+    "test": "Check active and inactive optimality conditions and zero response under strong regularization.",
+    "ports": "Scalar soft threshold at penalty 0.2.",
+    "reference": "https://www.cnbc.cmu.edu/~tai/nc19journalclubs/olshausen_field1997.pdf"
+  },
+  "kernel_pca": {
+    "name": "Kernel PCA",
+    "source": "geometry.py",
+    "test": "Check centering, eigenpair residual, score energy and nonnegative projection residuals.",
+    "ports": "Project x on centered unit RBF anchors −1 and 1.",
+    "reference": "https://alex.smola.org/papers/1998/SchSmoMul98.pdf"
+  },
+  "manifold": {
+    "name": "Isomap",
+    "source": "geometry.py",
+    "test": "Verify all pairwise geodesic lengths on a sampled semicircle and reject disconnected graphs.",
+    "ports": "One path relaxation using absolute edge lengths x, y and z.",
+    "reference": "https://www.gatsby.ucl.ac.uk/~maneesh/dimred/tenenbaum.etal.2000.isomap.pdf"
+  },
+  "lloyd": {
+    "name": "Lloyd iteration",
+    "source": "clusters.py",
+    "test": "Check descent, known partition, and distortion against a single center.",
+    "ports": "Update center zero given centers zero and one, retaining empty center.",
+    "reference": "https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf"
+  },
+  "kmedoids": {
+    "name": "Exact k-medoids",
+    "source": "clusters.py",
+    "test": "Check the known group medians and one-medoid baseline.",
+    "ports": "Optimal one-medoid absolute distance cost for three inputs.",
+    "reference": "https://arxiv.org/abs/1810.05691"
+  },
+  "hierarchical": {
+    "name": "Single-link hierarchical clustering",
+    "source": "clusters.py",
+    "test": "Check ordered merges, final merge height at the cut and all pair labels.",
+    "ports": "Distance between singleton x and cluster containing y and z.",
+    "reference": "https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=419"
+  },
+  "dbscan": {
+    "name": "DBSCAN",
+    "source": "clusters.py",
+    "test": "Recover one isolated point and show a tighter radius loses the sparser group.",
+    "ports": "Size of the closed radius-one neighborhood around x including itself.",
+    "reference": "https://file.biolab.si/papers/1996-DBSCAN-KDD.pdf"
+  },
+  "isolation_forest": {
+    "name": "Isolation forest",
+    "source": "clusters.py",
+    "test": "Compare the isolated point score with the highest group score and verify path normalization.",
+    "ports": "Anomaly score for path length 1 + abs(x) with sample size four.",
+    "reference": "https://seppe.net/aa/papers/iforest.pdf"
+  },
+  "one_class_svm": {
+    "name": "One-class support vector machine",
+    "source": "clusters.py",
+    "test": "Check feasibility, optimality, outlier rejection and an analytic symmetric margin.",
+    "ports": "Unit RBF margin at x for symmetric supports ±1.",
+    "reference": "https://proceedings.neurips.cc/paper_files/paper/1999/file/8725fb777f25776ffa9076e44fcfd776-Paper.pdf"
+  },
+  "lof": {
+    "name": "Local outlier factor",
+    "source": "clusters.py",
+    "test": "Verify equal-density scores and compare a planted outlier to both groups.",
+    "ports": "Two-neighbor density ratio using reachability means one plus absolute inputs.",
+    "reference": "https://www.cmi.ac.in/~madhavan/courses/dmml2019aug/literature/Outlier-Detection-paper.pdf"
+  }
+}

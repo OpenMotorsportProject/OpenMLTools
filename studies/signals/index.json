@@ -1,0 +1,233 @@
+{
+  "welford": {
+    "name": "Welford moments",
+    "source": "stream.py",
+    "test": "Compare population variance with centered statistics at a billion-unit offset.",
+    "ports": "Online population variance",
+    "reference": "https://www.osti.gov/servlets/purl/1028931/"
+  },
+  "compensated_sum": {
+    "name": "Neumaier compensated sum",
+    "source": "stream.py",
+    "test": "Restore the sum 11 in a cancellation case checked with math.fsum.",
+    "ports": "Sum the row between +10¹⁸ and −10¹⁸",
+    "reference": "https://www.tuhh.de/ti3/paper/rump/Ru08b.pdf"
+  },
+  "median_mad": {
+    "name": "Median and MAD",
+    "source": "stream.py",
+    "test": "Verify the median offset 3.5 and MAD 1 despite a high outlier.",
+    "ports": "Median absolute deviation about the median",
+    "reference": "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/mad.htm"
+  },
+  "rolling_extrema": {
+    "name": "Rolling extrema",
+    "source": "stream.py",
+    "test": "Compare both monotone deques with brute-force windows of widths 1–6.",
+    "ports": "Range in the final three-sample window",
+    "reference": "https://arxiv.org/abs/cs/0610046"
+  },
+  "covariance": {
+    "name": "Online covariance",
+    "source": "stream.py",
+    "test": "Compare the one-pass population covariance against a centered two-pass product.",
+    "ports": "Population covariance with time 0 through 3",
+    "reference": "https://www.osti.gov/servlets/purl/1028931/"
+  },
+  "histograms": {
+    "name": "Histogram",
+    "source": "stream.py",
+    "test": "Check counts at and near bin edges and reject the excluded upper boundary.",
+    "ports": "Count in unit bin a",
+    "reference": "https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm"
+  },
+  "sketches": {
+    "name": "Count-min sketch",
+    "source": "stream.py",
+    "test": "Force a collision that reports 3 for a true count of 2.",
+    "ports": "Minimum of counters for a modulo 3 and a divided by 3 rounded down",
+    "reference": "https://cs.au.dk/~gerth/madalgo/old-madalgo.au.dk/img/SumSchoo2007_Lecture%20slides/Bibliography/p14_Cormode_JAl_05.pdf"
+  },
+  "missingness": {
+    "name": "Missingness indicator and imputation",
+    "source": "stream.py",
+    "test": "Recover the training mean with the missing indicator set despite an extreme held-out value.",
+    "ports": "Count missing indicators with sentinel 7",
+    "reference": "https://scikit-learn.org/stable/modules/impute.html"
+  },
+  "one_hot": {
+    "name": "One-hot encoding",
+    "source": "stream.py",
+    "test": "Check reordered vocabulary positions and reject unknown categories.",
+    "ports": "Coordinate b of one-hot vector for a",
+    "reference": "https://scikit-learn.org/stable/modules/preprocessing.html"
+  },
+  "scaling": {
+    "name": "Min-max scaling",
+    "source": "stream.py",
+    "test": "Compare an extrapolation to 4.5 against the training-only range and reject a constant fit.",
+    "ports": "Scale d on a,b,c with fixed fallback bounds [0,7] for a constant prefix",
+    "reference": "https://scikit-learn.org/stable/modules/preprocessing.html"
+  },
+  "lags": {
+    "name": "Lag windows",
+    "source": "stream.py",
+    "test": "Interleave two entities and confirm the target and other entity never enter the window.",
+    "ports": "Weighted past b + 2c before observing d",
+    "reference": "https://otexts.com/fpp3/lagged-predictors.html"
+  },
+  "differences": {
+    "name": "Backward differences",
+    "source": "stream.py",
+    "test": "Verify a within-entity difference of 3 and reject duplicate times.",
+    "ports": "Last past difference c − b",
+    "reference": "https://otexts.com/fpp3/stationarity.html"
+  },
+  "fft": {
+    "name": "Radix-2 FFT",
+    "source": "stream.py",
+    "test": "Compare every coefficient against a direct DFT of sixteen monthly observations.",
+    "ports": "Four-point bin 1 squared magnitude (a−c)² + (d−b)²",
+    "reference": "https://www.dspguide.com/ch12.htm"
+  },
+  "wavelets": {
+    "name": "Haar wavelet transform",
+    "source": "stream.py",
+    "test": "Check multiscale energy conservation on the sixteen readings.",
+    "ports": "Second-level detail (a+b−c−d)/2",
+    "reference": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/pages/lecture-notes/"
+  },
+  "filter_banks": {
+    "name": "Haar analysis bank",
+    "source": "stream.py",
+    "test": "Reconstruct every input from both decimated bands and reject odd lengths.",
+    "ports": "Last high-pass output (c−d)/√2",
+    "reference": "https://ocw.mit.edu/courses/18-327-wavelets-filter-banks-and-applications-spring-2003/pages/lecture-notes/"
+  },
+  "grouped_folds": {
+    "name": "Grouped cross-validation",
+    "source": "evaluation.py",
+    "test": "Exhaust group holdouts and verify disjoint identities plus full test coverage.",
+    "ports": "Mean fitted while holding out A in AABB",
+    "reference": "https://scikit-learn.org/stable/modules/cross_validation.html"
+  },
+  "nested_folds": {
+    "name": "Nested cross-validation",
+    "source": "evaluation.py",
+    "test": "Perturb outer test labels and check the inner-selected prediction stays 2.",
+    "ports": "Outer prediction for a after inner selection of mean or zero on b,c,d",
+    "reference": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html"
+  },
+  "rolling_origin": {
+    "name": "Rolling-origin evaluation",
+    "source": "evaluation.py",
+    "test": "Check an explicit prefix trace and score 24 subsequent NOAA observations.",
+    "ports": "Persistence MAE at the two origins predicting c and d",
+    "reference": "https://otexts.com/fpp3/tscv.html"
+  },
+  "bootstrap": {
+    "name": "Exact bootstrap",
+    "source": "evaluation.py",
+    "test": "Compare exhaustive resampling with population variance divided by sample size.",
+    "ports": "Variance of mean over all four ordered resamples of a,b",
+    "reference": "https://blogs.helsinki.fi/bk-club/files/2012/05/Efron_Bootstrap_AS1979.pdf"
+  },
+  "permutation": {
+    "name": "Exact permutation test",
+    "source": "evaluation.py",
+    "test": "Recover p = 2/6 for separated groups and 1 for all ties.",
+    "ports": "Two-sided p for the mean difference of a,b versus c,d",
+    "reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html"
+  },
+  "confusion": {
+    "name": "Confusion matrix",
+    "source": "evaluation.py",
+    "test": "Recover nine true negatives and five true positives from Fawcett’s top six.",
+    "ports": "Number correct at threshold 4",
+    "reference": "https://www.math.ucdavis.edu/~saito/data/roc/fawcett-roc.pdf"
+  },
+  "precision_recall": {
+    "name": "Precision–recall curve",
+    "source": "evaluation.py",
+    "test": "Recover average precision equal to prevalence on tied imbalanced data.",
+    "ports": "Average precision with ties grouped",
+    "reference": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html"
+  },
+  "roc": {
+    "name": "Receiver operating characteristic",
+    "source": "evaluation.py",
+    "test": "Reproduce Fawcett’s operating point and verify tied scores give area 0.5.",
+    "ports": "Area with a half-win per tie",
+    "reference": "https://www.math.ucdavis.edu/~saito/data/roc/fawcett-roc.pdf"
+  },
+  "calibration_curve": {
+    "name": "Calibration curve",
+    "source": "evaluation.py",
+    "test": "Check perfect and reversed probabilities including predictions of zero and one.",
+    "ports": "Two-bin expected calibration error on scores divided by 7",
+    "reference": "https://scikit-learn.org/stable/modules/calibration.html"
+  },
+  "conformal": {
+    "name": "Split conformal intervals",
+    "source": "evaluation.py",
+    "test": "Verify three covered ranks among four exchangeable positions and reject an infinite rank.",
+    "ports": "Upper endpoint at alpha 0.5, residuals a,b,c and estimate d",
+    "reference": "https://arxiv.org/abs/2107.07511"
+  },
+  "ar": {
+    "name": "Autoregression",
+    "source": "temporal.py",
+    "test": "Recover a known affine recurrence and compare rolling forecasts with persistence.",
+    "ports": "Least-squares AR(1) forecast with intercept",
+    "reference": "https://otexts.com/fpp3/AR.html"
+  },
+  "arima": {
+    "name": "ARIMA",
+    "source": "temporal.py",
+    "test": "Check the impulse response and compare rolling forecasts with persistence.",
+    "ports": "ARIMA(0,1,1) forecast with MA coefficient 0.5",
+    "reference": "https://otexts.com/fpp3/non-seasonal-arima.html"
+  },
+  "holt_winters": {
+    "name": "Additive Holt–Winters",
+    "source": "temporal.py",
+    "test": "Predict a repeating seasonal signal and compare with seasonal naive on NOAA data.",
+    "ports": "Season length 2 and gains 0.5",
+    "reference": "https://otexts.com/fpp3/holt-winters.html"
+  },
+  "kalman": {
+    "name": "Scalar Kalman filter",
+    "source": "temporal.py",
+    "test": "Check analytic gains 2/3 and 5/8 and compare with persistence.",
+    "ports": "Random-walk posterior mean with unit process and observation variance",
+    "reference": "https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf"
+  },
+  "particle_filter": {
+    "name": "Bootstrap particle filter",
+    "source": "temporal.py",
+    "test": "Check exact two-particle reweighting and compare a resampling filter with persistence.",
+    "ports": "One Cauchy likelihood update at d for equal-weight particles a,b,c",
+    "reference": "https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf"
+  },
+  "hmm": {
+    "name": "Hidden Markov model",
+    "source": "temporal.py",
+    "test": "Compare filtered probability with a sum over all 32 latent paths.",
+    "ports": "High-state probability given four bits thresholded at 4",
+    "reference": "https://www.cs.sjsu.edu/~stamp/RUA/HMM.pdf"
+  },
+  "change_points": {
+    "name": "Single change point",
+    "source": "temporal.py",
+    "test": "Detect a noisy step at position 3 and resolve ties by the earliest split.",
+    "ports": "Least-squares split after k observations",
+    "reference": "https://dev.ipol.im/~truong/ruptures-docs/build/html/costs/costl2.html"
+  },
+  "dtw": {
+    "name": "Dynamic time warping",
+    "source": "temporal.py",
+    "test": "Check a zero-cost time stretch and a forced singleton path of cost 2.",
+    "ports": "Minimum absolute-cost alignment of a,b,c with b,c,d",
+    "reference": "https://audiolabs-erlangen.de/resources/MIR/FMP/C3/C3S2_DTWbasic.html"
+  }
+}
