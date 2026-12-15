@@ -50,25 +50,39 @@ def preflight(selected):
                          + "\n".join(missing))
 
 
+def study_script(path, *extra, timeout=240):
+    try:
+        subprocess.run([sys.executable, "-B", str(path), *extra],
+                       cwd=ROOT, check=True, timeout=timeout)
+    except subprocess.CalledProcessError as error:
+        # The study already gave its own diagnostic on stderr.
+        sys.exit(error.returncode)
+
+
 def run(args):
     if args.report and not args.report.expanduser().is_file():
         raise ValueError(f"Report file not found at {args.report}. Omit --report for the public controls.")
     selected = [args.study] if args.study else list(TOPICS)
     if args.local:
         preflight(selected)
-        print("Replaying local datasets · no network", flush=True)
+    names = {"fuel": "Bosch", "flow": "EngineBench", "compressor": "compressor maps"}
+    inputs = [names[t] for t in selected if args.local and t in names]
+    if args.report:
+        inputs.append("Dynomation 6 report")
+    if inputs:
+        print("Local replay · " + ", ".join(inputs) + " · no network", flush=True)
     else:
-        print("Offline library · Bosch, EngineBench and compressor source files excluded", flush=True)
+        print("Offline library · public inputs only", flush=True)
+    if "bridge" in selected and not args.report:
+        print("Synthetic power controls only. Use --report PATH for the original simulation.", flush=True)
     for topic in selected:
         extra = PRIVATE.get(topic, []) if args.local else []
         print(f"\n{topic.upper()}   {TOPICS[topic]}", flush=True)
         if topic == "bridge" and args.report:
             extra = ["--report", str(args.report.expanduser().resolve())]
         if topic == "air":
-            subprocess.run([sys.executable,"-B",str(HERE/"air"/"published.py")],
-                           cwd=ROOT, check=True, timeout=30)
-        subprocess.run([sys.executable, "-B", str(HERE/topic/"run.py"), *extra],
-                       cwd=ROOT, check=True, timeout=240)
+            study_script(HERE/"air"/"published.py", timeout=30)
+        study_script(HERE/topic/"run.py", *extra)
     if not args.python_only:
         modules = []
         for topic in selected:
@@ -76,7 +90,8 @@ def run(args):
             modules.append((HERE/topic/(topic.capitalize() + ".lean"), study.probes()))
         print("\nExact algebra and numerical comparisons", flush=True)
         proofs.check_modules(modules)
-    print(f"\nPassed {len(selected)} study groups. "
+    noun = "group" if len(selected) == 1 else "groups"
+    print(f"\nPassed {len(selected)} study {noun}. "
           + ("Python only." if args.python_only else "Lean checks included."))
 
 
@@ -96,8 +111,5 @@ if __name__ == "__main__":
         parser.error("run without Python optimization")
     try:
         run(options)
-    except subprocess.CalledProcessError as error:
-        # Each study reports its own failure on stderr. Preserve its exit status.
-        sys.exit(error.returncode)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         sys.exit(f"Study checks stopped. {error}")

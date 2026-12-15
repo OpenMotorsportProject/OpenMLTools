@@ -51,14 +51,17 @@ if __name__ == "__main__":
     src.add_argument("--book", type=Path)
     src.add_argument("--fetch", action="store_true")
     options = parser.parse_args()
-    if options.fetch:
-        from urllib.request import urlopen
-        with urlopen(URL, timeout=45) as response:
-            data = verified(response.read(32000000), ARCHIVE)
-        with ZipFile(BytesIO(data)) as package:
-            raw = package.read(BOOK)
-    else:
-        raw = options.book.read_bytes()
-    if extract(raw) != TABLE.read_bytes():
-        raise SystemExit("EPA extract differs")
+    try:
+        if options.fetch:
+            from urllib.request import urlopen
+            with urlopen(URL, timeout=45) as response:
+                data = verified(response.read(32000000), ARCHIVE)
+            with ZipFile(BytesIO(data)) as package:
+                raw = package.read(BOOK)
+        else:
+            raw = options.book.read_bytes()
+        if extract(raw) != TABLE.read_bytes():
+            raise ValueError("EPA extract differs")
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"Honda air study stopped. {exc}. Use --book with the original EPA workbook or --fetch.")
     print("All 169 Honda records match the pinned EPA source.")

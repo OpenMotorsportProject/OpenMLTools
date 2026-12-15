@@ -24,6 +24,7 @@ p{color:var(--muted)} .lead{margin:7px 0 17px}
 .summary span{display:inline-block}
 .summary b{white-space:nowrap}
 #point-error{color:var(--hot)}
+#condition{flex-basis:100%;font-size:14px;font-weight:600;color:#793217}
 @media(max-width:680px){.summary{font-size:15px;padding:9px 11px;margin-bottom:14px;display:grid;gap:3px}
 .summary span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}}
 select,button{font:inherit;min-height:44px;color:var(--ink);cursor:pointer}
@@ -72,11 +73,12 @@ td,th{padding:8px 4px;font-size:13px}th{font-size:12px}.small{font-size:12px}.le
 <span class="small">Engine physics / Private study</span></div></header>
 <main>
 <h1>Power across a gap</h1>
-<p class="lead">Dynomation 6 simulation · Hide four speeds and use the other 24 as reference points.</p>
+<p class="lead">Dynomation 6 simulation · Hide four power values and use the other 24 as reference points.</p>
 <aside id="fallback">The interactive comparison needs a browser with JavaScript enabled. You can also read the <a href="../ml/bridge/README.md">text study</a> in the project at <code>engine_physics/ml/bridge/README.md</code>.</aside>
 <div id="experiment" hidden>
 <div class="summary" role="status" aria-atomic="true">
 <strong id="kind"></strong>
+<div id="condition" hidden></div>
 <span><span id="point"></span> <b id="point-error"></b></span>
 <span>Block mean absolute error <b id="block-error"></b></span>
 </div>
@@ -115,6 +117,9 @@ function update(){
   const last=indices[3], signed=err(last)
   const fixed=k===3
   get("kind").textContent=fixed?"Fixed heat model":first===0||last===27?"Extrapolation":"Interpolation"
+  const condition=get("condition")
+  condition.hidden=k<3
+  condition.textContent=k<3?"":"Uses reported filling and loss pressures at the four hidden speeds."
   get("point").textContent=fmt(data.rpm[last])+" rpm error"
   get("point-error").textContent=(signed<0?"−":signed>0?"+":"")+Math.abs(signed).toFixed(2)+" hp"
   get("block-error").textContent=avg.toFixed(2)+" hp"

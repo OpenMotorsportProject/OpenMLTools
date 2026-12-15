@@ -113,3 +113,5 @@ ts	id	event	commit	hash	note	result
 2026-12-15T08:34:24Z	engine-ml	sync	11b6baa	4b13166255103b90	Replaced theorem-text matching with Lean environment inspection and an attributed native-axiom rejection. Verified six groups on redirected legacy encodings and a C locale.	holds
 2026-12-15T08:40:04Z	engine-ml	run	b64c472	962e787625efd98f	exit 0, 9.8 s	holds
 2026-12-15T08:40:14Z	engine-ml	sync	b64c472	962e787625efd98f	Checked missing and wrong PDF paths each produce one diagnostic. Child failure codes are preserved and full runs verify all six studies.	holds
+2026-12-15T08:48:53Z	engine-ml	run	3d30676	15e735ad62fd169f	exit 0, 9.3 s	holds
+2026-12-15T08:49:02Z	engine-ml	sync	3d30676	15e735ad62fd169f	The replay banner names selected data only. The launcher error path now reports the Lean version command and --python-only fallback. Rechecked all six studies with the private sources and eight invalid input cases.	holds

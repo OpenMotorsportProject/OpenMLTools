@@ -14,10 +14,10 @@ SIGNALS = ("RS_CKS", "P_AVG_IR01_AV", "ECU__ZUWI", "CKA_XQR_50_CY_TAV")
 
 
 def extract(archive):
-    import h5py  # Optional, used only to audit the conversion from MATLAB 7.3.
-
     if hashlib.sha256(archive).hexdigest() != ARCHIVE:
         raise ValueError("expected the unmodified ZIP from DOI 10.5281/zenodo.21408734")
+    import h5py  # Optional, used only to audit the conversion from MATLAB 7.3.
+
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(("fuel", "file", "row", "rpm", "runner_bar", "spark_btdc_deg", "q50_atdc_deg"))
@@ -45,10 +45,17 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("--create", action="store_true", help="create a missing extract")
     args = parser.parse_args()
-    contents = extract(args.archive.read_bytes())
-    if args.create:
-        with EXTRACT.open("xb") as f:
-            f.write(contents)
-    if EXTRACT.read_bytes() != contents:
-        raise SystemExit("ETRF extract differs from the published input")
+    try:
+        contents = extract(args.archive.read_bytes())
+        if args.create:
+            with EXTRACT.open("xb") as f:
+                f.write(contents)
+        if EXTRACT.read_bytes() != contents:
+            raise ValueError("ETRF extract differs from the published input")
+    except ImportError:
+        raise SystemExit("ETRF extraction needs h5py. Use a Python environment with h5py or run burn/run.py for the included extract.")
+    except FileExistsError:
+        raise SystemExit("ETRF extract already exists. Omit --create to check it without overwriting.")
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"ETRF extraction stopped. {exc}. Check the path and use the original Zenodo ZIP.")
     print("Verified ETRF extract", hashlib.sha256(contents).hexdigest())

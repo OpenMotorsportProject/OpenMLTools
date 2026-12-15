@@ -136,9 +136,16 @@ def check_modules(modules):
     """Verify one named Lean namespace per file with nonempty numerical probes."""
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     expected = (HERE.parent / "lean-toolchain").read_text().strip().split(":v")[-1]
-    version = subprocess.check_output([lean, "--version"], encoding="utf-8", cwd=HERE, timeout=30)
-    if f"version {expected}," not in version:
-        raise ValueError(f"expected Lean {expected}, got {version.strip()}")
+    hint = f"Select Lean {expected} with LEAN or use --python-only to skip proofs."
+    try:
+        version = subprocess.run([lean, "--version"], encoding="utf-8", cwd=HERE,
+                                 capture_output=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise ValueError(f"Cannot check Lean at {lean}. {error}. {hint}") from error
+    if version.returncode:
+        raise ValueError(f"Lean version check at {lean} exited {version.returncode}. {hint}")
+    if f"version {expected}," not in version.stdout:
+        raise ValueError(f"Unexpected version from {lean}. {hint}")
     audit_control(lean)
     for path, comparisons in modules:
         name = path.stem
