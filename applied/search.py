@@ -132,7 +132,7 @@ def check():
         except ValueError:
             continue
         raise ValueError(f"Accepted invalid rank {rank} or cutoff {cutoff}")
-    return "Search: keyword 3/5, rank-2 SVD 5/5 with 0 false positives at cosine > 0.90"
+    return "Search   Nine reference titles, no holdout · keyword 3/5, rank-2 SVD 5/5, 0 false hits at cosine > 0.90"
 
 
 def main():
