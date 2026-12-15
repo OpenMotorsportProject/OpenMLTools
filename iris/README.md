@@ -2,7 +2,7 @@
 
 Iris records 71 and 139 are only √5 mm apart in four-dimensional feature space. Each serves as the other's nearest training example when its fold is withheld. Their species differ, so the nearest-neighbor rule gets both wrong.
 
-Run the same study in five languages from the repository root.
+Run the same study in six languages from the repository root.
 
 ```sh
 python3 -B iris/run.py
@@ -47,9 +47,10 @@ Comparing positive-denominator fractions by cross multiplication avoids rounding
 | [C11](classify.c) | Fixed storage and single-pass insertion into the nearest three |
 | [C++17](classify.cpp) | Class totals, fraction comparison and `std::stable_sort` |
 | [Rust 2021](classify.rs) | A predictor closure over the fitted class totals and borrowed training rows |
+| [Fortran 2008](classify.f90) | Integer class sums and repeated `minloc` selection, retaining the first training row on ties |
 | [Lean 4](Classify.lean) | Unbounded integer arithmetic and merge sort with earlier rows first |
 
-The runner uses the Python standard library. Set `CC`, `CXX`, `RUSTC` or `LEAN` to override the compiler executables. Pass `--python-only` for a quick check without compilers. The four host programs accept a trusted batch stream until EOF. Use one record per line and one space between fields, including for Lean. Each batch starts with training and query counts. Each training line has four integer features followed by a class index. Query lines omit the label. Output order is centroid, 1-NN, 3-NN. The five-port check tests these inputs and does not establish a theorem or on-device performance.
+The runner uses the Python standard library. Set `CC`, `CXX`, `RUSTC`, `FC` or `LEAN` to override the compiler executables. Pass `--python-only` for a quick check without compilers. The five host programs launched by Python accept a trusted batch stream until EOF. Use one record per line and one space between fields, including for Lean. Each batch starts with training and query counts. Each training line has four integer features followed by a class index. Query lines omit the label. Output order is centroid, 1-NN, 3-NN. The six-language comparison tests these inputs and does not establish a theorem or on-device performance.
 
 ## Sources and scope
 

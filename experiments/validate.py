@@ -1,4 +1,4 @@
-"""Recompute the reference tables and held-out predictions using only Python."""
+"""Recompute the reference studies in Python and optionally compare Fortran."""
 
 import argparse
 import csv
@@ -6,12 +6,18 @@ import hashlib
 import io
 import json
 import math
+import subprocess
+import sys
+import tempfile
 import urllib.request
 from fractions import Fraction
 from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+from fortran import compile_fortran
+
 DIGESTS = {
     "iris.csv": "7866a81bd4601f74577a9cd0a7f03b35dcb0c361cf1e578a3930697524b0edeb",
 }
@@ -255,7 +261,42 @@ def check_controls():
         raise ValueError("Split accepted the same observation on both sides")
 
 
-def run(fetch_norris):
+def check_fortran(rows, folds, estimates, fisher_report, apparent, loo, grouped):
+    """Send only inputs, then compare raw statistics and per-observation classes."""
+    lines = [" ".join(map(str, NORRIS_SUMS))]
+    codes = {c: i for i, c in enumerate(SPECIES, 1)}
+    for (x, label), fold in zip(rows, folds):
+        lines.append(" ".join(map(str, (*x, codes[label], fold))))
+    with tempfile.TemporaryDirectory(prefix="historical-") as tmp:
+        binary = Path(tmp) / "reference"
+        compile_fortran(HERE / "reference.f90", binary)
+        output = subprocess.check_output(
+            [binary], cwd=tmp, input="\n".join(lines)+"\n", text=True, timeout=120
+        ).splitlines()
+    require(len(output) == 8 + len(rows), "Fortran reference row count mismatch")
+    numbers = list(map(float, output[0].split()))
+    require(len(numbers) == len(estimates) == 10, "Fortran Norris statistic count")
+    for (name, expected), actual in zip(estimates.items(), numbers):
+        require(math.isclose(actual, expected, rel_tol=1e-11),
+                f"Fortran Norris {name} got {actual}, expected {expected}")
+    # The direction in the report is rounded to eight decimal places.
+    table = [*fisher_report["class_means_cm"], *fisher_report["scatter_cm2"],
+             fisher_report["computed_direction"]]
+    for i, expected in enumerate(table, 1):
+        observed = list(map(float, output[i].split()))
+        tol = 5.1e-9 if i == 7 else 1e-12
+        require(len(observed) == 4 and all(abs(x-y) <= tol for x, y in zip(observed, expected)),
+                f"Fortran Fisher row {i} got {observed}, expected {expected}")
+    for i, line in enumerate(output[8:]):
+        historical = [codes[protocol[i][key]] for protocol in (apparent, loo)
+                      for key in ("1nn", "lda", "qda")]
+        expected = historical + [codes[label] for label in grouped[i].values()]
+        observed = list(map(int, line.split()))
+        require(observed == expected, f"Fortran Iris row {i+1} got {observed}, expected {expected}")
+    print("Fortran  10 Norris statistics, 28 Fisher entries and 1,950 classifications matched")
+
+
+def run(fetch_norris, fortran=False):
     check_controls()
     # Integer millimetres preserve exact ties when comparing squared distances.
     rows = [(tuple(round(float(v) * 10) for v in x), y) for *x, y in load("iris.csv")]
@@ -285,6 +326,8 @@ def run(fetch_norris):
     require(set(folds) == set(range(5)), "Expected five folds")
     grouped = cross_validate(rows, folds, grouped=True)
     report["grouped"] = summarize(rows, grouped, grouped[0])
+    if fortran:
+        check_fortran(rows, folds, estimates, report["fisher"], apparent, loo, grouped)
 
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
@@ -298,11 +341,12 @@ def run(fetch_norris):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch-norris", action="store_true", help="also verify the NIST source online")
+    parser.add_argument("--fortran", action="store_true", help="compare an independent Fortran replay")
     parser.add_argument("--write", action="store_true", help="replace retained outputs after checks")
     args = parser.parse_args()
     if args.write and not args.fetch_norris:
         parser.error("Use --fetch-norris with --write to confirm the NIST reference")
-    report, predictions = run(args.fetch_norris)
+    report, predictions = run(args.fetch_norris, args.fortran)
     outputs = {"results.json": json.dumps(report, indent=2, allow_nan=False) + "\n",
                "predictions.csv": predictions}
     for name, text in outputs.items():

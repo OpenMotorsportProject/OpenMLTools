@@ -1,6 +1,7 @@
-"""Replay the Python steps and the held-out reader predictions in four other languages."""
+"""Replay the Python steps and the held-out reader predictions in five other languages."""
 
 import os
+import sys
 from itertools import product
 from math import isclose, isfinite
 from pathlib import Path
@@ -16,6 +17,8 @@ import representation
 from attention import require
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "tools"))
+from fortran import compile_fortran
 
 
 def fixtures():
@@ -76,8 +79,13 @@ def replay(rows):
                 ("C11", os.getenv("CC", "cc"), ["-std=c11", "ports.c", "-lm"]),
                 ("C++17", os.getenv("CXX", "c++"), ["-std=c++17", "ports.cpp"]),
                 ("Rust", os.getenv("RUSTC", "rustc"), ["--edition=2021", "ports.rs"]),
+                ("Fortran", None, []),
                 ("Lean", None, [])]:
-            if compiler:
+            if name == "Fortran":
+                binary = Path(scratch)/name
+                compile_fortran(HERE / "ports.f90", binary)
+                command = [binary]
+            elif compiler:
                 binary = Path(scratch)/name
                 run([compiler, *args, "-o", binary], cwd=HERE, check=True, timeout=180)
                 command = [binary]
@@ -88,4 +96,11 @@ def replay(rows):
             if result.returncode:
                 raise RuntimeError(f"{name} failed\n{result.stdout[-1600:]}\n{result.stderr[-1600:]}")
             error = compare(rows, result.stdout, lean=name=="Lean")
+            if name == "Fortran":
+                for bad in ["2 0 0 0", "1 1 2 3", "1 1 2 3 1 0 5 0 1", "0 17 1 2",
+                            "0 1 2 3 4", "1 1 2 3 1 -2 3 4 1 0", "0 1 2 " + "1"*300]:
+                    failure = run(command, input=bad+"\n", text=True, capture_output=True,
+                                  cwd=HERE, timeout=15)
+                    require(failure.returncode > 0 and not failure.stdout,
+                            f"invalid Fortran fixture accepted: {bad}")
             print(f"{name} passed {len(rows)} rows, maximum absolute error {error:.3g}")

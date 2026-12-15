@@ -1,6 +1,6 @@
 # 111 runnable tools
 
-Choose a row to open the Python study. Each family links to its other ports, experiment design, references and limits. The five-language column names the calculation shared by Python, C, C++, Rust and Lean.
+Choose a row to open the Python study. Each family links to its other ports, experiment design, references and limits. The six-language column names the calculation shared by Python, C, C++, Rust, Lean and Fortran.
 
 Run `python3 -B studies/run.py --tool q_learning` from the repository root. Substitute any ID below. Each run checks the whole associated group. Add `--python-only` to skip host compilers.
 
@@ -12,7 +12,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/signals/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Welford moments](../studies/signals/stream.py) · `welford` | Online population variance | Compare population variance with centered statistics at a billion-unit offset. | [Source](https://www.osti.gov/servlets/purl/1028931/) |
 | [Neumaier compensated sum](../studies/signals/stream.py) · `compensated_sum` | Sum the row between +10¹⁸ and −10¹⁸ | Restore the sum 11 in a cancellation case checked with math.fsum. | [Source](https://www.tuhh.de/ti3/paper/rump/Ru08b.pdf) |
@@ -26,7 +26,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/signals/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Missingness indicator and imputation](../studies/signals/stream.py) · `missingness` | Count missing indicators with sentinel 7 | Recover the training mean with the missing indicator set despite an extreme held-out value. | [Source](https://scikit-learn.org/stable/modules/impute.html) |
 | [One-hot encoding](../studies/signals/stream.py) · `one_hot` | Coordinate b of one-hot vector for a | Check reordered vocabulary positions and reject unknown categories. | [Source](https://scikit-learn.org/stable/modules/preprocessing.html) |
@@ -41,7 +41,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/signals/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Grouped cross-validation](../studies/signals/evaluation.py) · `grouped_folds` | Mean fitted while holding out A in AABB | Exhaust group holdouts and verify disjoint identities plus full test coverage. | [Source](https://scikit-learn.org/stable/modules/cross_validation.html) |
 | [Nested cross-validation](../studies/signals/evaluation.py) · `nested_folds` | Outer prediction for a after inner selection of mean or zero on b,c,d | Perturb outer test labels and check the inner-selected prediction stays 2. | [Source](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) |
@@ -58,7 +58,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/classical/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [QR least squares](../studies/classical/linear.py) · `qr` | Slope on predictors −1, 0, 1 by orthogonal projection. | Compare the two-column fit to SVD and recover the slope after a large feature offset. | [Source](https://ee263.stanford.edu/lectures.html) |
 | [Singular value decomposition](../studies/classical/linear.py) · `svd` | Minimum-norm slope on a constant predictor of two. | Check full-rank agreement with QR and a known minimum-norm solution on a singular design. | [Source](https://ee263.stanford.edu/lectures.html) |
@@ -73,7 +73,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/classical/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Bernoulli naive Bayes](../studies/classical/probability.py) · `bernoulli_nb` | Laplace probability of a positive observation from three signs. | Check posterior normalization and compare held-out log loss to a uniform predictor. | [Source](https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=295) |
 | [Multinomial naive Bayes](../studies/classical/probability.py) · `multinomial_nb` | First smoothed token probability from three absolute counts. | Check token mass and compare held-out log loss to a uniform predictor. | [Source](https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=295) |
@@ -87,7 +87,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/signals/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Autoregression](../studies/signals/temporal.py) · `ar` | Least-squares AR(1) forecast with intercept | Recover a known affine recurrence and compare rolling forecasts with persistence. | [Source](https://otexts.com/fpp3/AR.html) |
 | [ARIMA](../studies/signals/temporal.py) · `arima` | ARIMA(0,1,1) forecast with MA coefficient 0.5 | Check the impulse response and compare rolling forecasts with persistence. | [Source](https://otexts.com/fpp3/non-seasonal-arima.html) |
@@ -102,7 +102,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/classical/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [CART](../studies/classical/tree.py) · `cart` | Squared error reduction from splitting x off from y and z. | Recover a known split and compare held-out correct counts to majority prediction. | [Source](https://stat.cmu.edu/~siva/teaching/462/lec9.pdf) |
 | [Cost-complexity pruning](../studies/classical/tree.py) · `pruning_tree` | Keep the split only if it saves more than 0.5 per extra leaf. | Check known tie behavior and compare size and error to an unpruned tree. | [Source](https://stat.cmu.edu/~siva/teaching/462/lec9.pdf) |
@@ -116,7 +116,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/classical/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Principal component analysis](../studies/classical/geometry.py) · `pca` | Project centered (x,y) onto axis (3,4)/5. | Check conservation of variance and omitted-sample reconstruction against the mean. | [Source](https://www.cs.cmu.edu/~11755/lectures/ICA_Hyvarinen.pdf) |
 | [PCA whitening](../studies/classical/geometry.py) · `whitening` | Scale the principal coordinate by inverse standard deviation 0.5. | Check identity covariance and reject a singular input. | [Source](https://www.cs.cmu.edu/~11755/lectures/ICA_Hyvarinen.pdf) |
@@ -130,7 +130,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/classical/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Lloyd iteration](../studies/classical/clusters.py) · `lloyd` | Update center zero given centers zero and one, retaining empty center. | Check descent, known partition, and distortion against a single center. | [Source](https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf) |
 | [Exact k-medoids](../studies/classical/clusters.py) · `kmedoids` | Optimal one-medoid absolute distance cost for three inputs. | Check the known group medians and one-medoid baseline. | [Source](https://arxiv.org/abs/1810.05691) |
@@ -144,7 +144,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/neural/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Minibatch SGD](../studies/neural/optimize.py) · `minibatch` | Mean of two gradients | Compare 48 two-sample updates with the analytic slope trajectory. | [Source](https://d2l.ai/chapter_optimization/minibatch-sgd.html) |
 | [Momentum](../studies/neural/optimize.py) · `momentum` | Two updates with 0.9 velocity decay | Compare test MSE with SGD at equal step count and check a stationary point. | [Source](https://proceedings.mlr.press/v28/sutskever13.html) |
@@ -160,7 +160,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/neural/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [MLP training](../studies/neural/layers.py) · `mlp` | One hidden-weight gradient step | Check all nine gradients and compare held-out error before and after training. | [Source](https://www.deeplearningbook.org/contents/mlp.html) |
 | [Layer normalization](../studies/neural/layers.py) · `normalization` | Third standardized activation of three | Check a constant triple and compare normalized outputs across implementations. | [Source](https://arxiv.org/abs/1607.06450) |
@@ -177,7 +177,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/neural/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Contrastive pairs](../studies/neural/representation.py) · `contrastive` | Two-candidate softmax loss | Reverse positive and negative roles and compare frozen-feature error with a sensor mean. | [Source](https://proceedings.mlr.press/v119/chen20j.html) |
 | [Masked signals](../studies/neural/representation.py) · `masked_signals` | Squared error on a masked center | Withhold the middle measurement and compare transferred features with the side mean. | [Source](https://arxiv.org/abs/2111.06377) |
@@ -189,7 +189,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/neural/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Multi-head causal attention](../studies/neural/attention.py) · `multihead` | Two scalar heads and full three-parameter reader inference | Compare three fitted seeds with lookup, majority and uniform attention on unseen patterns. | [Source](https://arxiv.org/abs/1706.03762) |
 | [Positional encoding](../studies/neural/attention.py) · `positional` | Add a sinusoid to the third key | Compare sinusoidal key projections in full and incremental decoding. | [Source](https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html) |
@@ -203,7 +203,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/edge/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Q4 multiplication](../studies/edge/compression.py) · `fixed_point` | Multiply and rescale with ties away from zero | Check nearest rounding on both signs and half steps. | [Source](https://arxiv.org/abs/1801.06601) |
 | [Symmetric int8](../studies/edge/compression.py) · `int8` | Four-input signed margin | Compare against exact squared distances on 100 held-out rows and a signed grid. | [Source](https://arxiv.org/abs/1712.05877) |
@@ -217,7 +217,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 
 [Study and ports](../studies/edge/README.md)
 
-| Tool and ID | Five-language example | Validation | Reading |
+| Tool and ID | Six-language example | Validation | Reading |
 |---|---|---|---|
 | [Contextual bandit](../studies/edge/decisions.py) · `bandit` | Second-sample mean in half units | Learn the optimal arm for three observable contexts. | [Source](https://arxiv.org/abs/1003.0146) |
 | [Tabular Q-learning](../studies/edge/decisions.py) · `q_learning` | Half-rate temporal difference update in half units | Compare 56 learned action values with exact shortest paths. | [Source](https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf) |

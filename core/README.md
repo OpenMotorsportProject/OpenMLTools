@@ -8,7 +8,7 @@ With Python 3.10 or newer, run `python3 -B core/check.py` from the repository ro
 python3 -B -c 'from core.models import evaluate; print(evaluate(1, 2, 3)["ridge"])'
 ```
 
-Compare [Python](models.py), [C](models.c), [C++](models.cpp), [Rust](models.rs) and [Lean](Models.lean) side by side. They use the same short names and order. Each row below names the returned values, the operation and an open source that explains it. Examples are purposely small. Some compute one training step or one prediction from fixed parameters. The [Iris models](../iris/README.md) and [transformer](../transformer/README.md) show fitting and evaluation on separate data.
+Compare [Python](models.py), [C](models.c), [C++](models.cpp), [Rust](models.rs), [Fortran 2008](models.f90) and [Lean](Models.lean) side by side. They return results in the same order. Each row below names the returned values, the operation and an open source that explains it. Examples are purposely small. Some compute one training step or one prediction from fixed parameters. The [Iris models](../iris/README.md) and [transformer](../transformer/README.md) show fitting and evaluation on separate data.
 
 ## From readings to losses
 
@@ -49,6 +49,8 @@ Compare [Python](models.py), [C](models.c), [C++](models.cpp), [Rust](models.rs)
 | `attention` | One scalar query equal to 1, with the three inputs as both keys and values. Return their softmax-weighted mean. | [Vaswani et al., §3.2][Attention] |
 
 ## What the tests establish
+
+The Fortran port uses `real64` and normalizes the three exponential weights after subtracting the maximum. The [shared build helper](../tools/fortran.py) runs GNU Fortran with runtime checks in a temporary directory. Set `FC` to choose another compatible compiler executable. Run `python3 -B core/check.py --python-only` to skip compiler checks.
 
 [The runner](check.py) checks **743 triples** per implementation. The integer cube from −4 through 4 contributes 729, with eight byte-range cases and six half-unit cases. At x = ½ and y = 1, the hinge update moves but the perceptron stays put. Integer-only testing would miss this difference. Lean reads double the values as integer half-units and emits `Float.toBits` to preserve binary64 precision. The other runners use ordinary numbers. The low-level programs expect harness-generated data.
 

@@ -11,7 +11,7 @@ import temporal as ts
 
 
 def project(s):
-    """Shared contract for the five implementations. See README for each column."""
+    """Shared contract for the six implementations. See README for each column."""
     a, b, c, d = s
     _, variance, covariance = st.moments(zip(s, range(4)))
     low, high = list(st.extrema(s, 3))[-1]

@@ -13,7 +13,7 @@ python3 -B studies/signals/run.py --python-only
 python3 -B studies/signals/run.py
 ```
 
-The first runs the Python tests, two external examples and the complete Python input grid. The second adds C11, C++17, Rust 2021 and Lean 4. Use the repository's pinned Lean version. The runner accepts `CC`, `CXX`, `RUSTC` and `LEAN` as compiler paths. It builds in a temporary directory. No downloads, third-party Python libraries or hardware are required.
+The first runs the Python tests, two external examples and the complete Python input grid. The second adds C11, C++17, Rust 2021, Lean 4 and Fortran 2008. Use the repository's pinned Lean version and GNU Fortran. The runner accepts `CC`, `CXX`, `RUSTC`, `LEAN` and `FC` as compiler paths. It builds in a temporary directory. No downloads, third-party Python libraries or hardware are required.
 
 For the numbers in the **Example** columns below, run this from the same root.
 
@@ -23,7 +23,9 @@ for key, value in project((1, 3, 4, 7)).items():
     print(key, round(value, 6))')
 ```
 
-[Python](checks.py), [C](example.c), [C++](example.cpp), [Rust](example.rs) and [Lean](Example.lean) calculate the same 33 quantities on all integer inputs `a,b,c,d` from 0 to 7 inclusive. Each additional language matched all 135,168 Python values within absolute or relative tolerance 10⁻¹¹. Lean transmits the binary64 bit pattern for each result. The Lean examples are executable floating-point calculations. No theorem about accuracy follows from this comparison.
+[Python](checks.py), [C](example.c), [C++](example.cpp), [Rust](example.rs), [Lean](Example.lean) and [Fortran](example.f90) calculate the same 33 quantities on all integer inputs `a,b,c,d` from 0 to 7 inclusive. Each additional language matched all 135,168 Python values within absolute or relative tolerance 10⁻¹¹. Lean transmits the binary64 bit pattern for each result. The Lean examples are executable floating-point calculations. No theorem about accuracy follows from this comparison.
+
+The Fortran example reads four digits per line with one space between them, such as `1 2 3 4`. It writes 33 binary64 results as decimal text in the table order below. The [shared compiler driver](../../tools/fortran.py) enables runtime checks and traps invalid arithmetic, division by zero and overflow. The runner also checks eight malformed records, including repeat counts and slash termination that Fortran would otherwise accept.
 
 The ports specialize the operation described in each row to a fixed size. Some use closed forms, for example the two-observation bootstrap variance is (a−b)²/8. Python also implements the broader procedures and runs independent tests. This separates agreement on the small examples from evidence about longer sequences. [index.json](index.json) maps the catalog identifiers to source files, tests, port scope and method references.
 
@@ -31,7 +33,7 @@ The ports specialize the operation described in each row to a fixed size. Some u
 
 [stream.py](stream.py) divides moments by the population size. The offset test compares with centered calculations on six numbers near 10⁹. A naive difference of raw moments loses precision. Median absolute deviation (MAD) uses the unscaled median of absolute residuals. The count-min example uses two fixed rows of width three. It illustrates collisions without claiming a randomized error bound.
 
-| Method and source | Five-language output | Example | Independent check or control |
+| Method and source | Six-language output | Example | Independent check or control |
 |---|---|---:|---|
 | [Welford moments](https://www.osti.gov/servlets/purl/1028931/) | Online population variance | 4.6875 | Compare population variance with centered statistics at a billion-unit offset. |
 | [Neumaier compensated sum](https://www.tuhh.de/ti3/paper/rump/Ru08b.pdf) | Sum the row between +10¹⁸ and −10¹⁸ | 15 | Restore the sum 11 in a cancellation case checked with math.fsum. |
@@ -47,7 +49,7 @@ For background see Pébay (2008), Sandia report SAND2008-6212 on one-pass covari
 
 [stream.py](stream.py) computes lag features before adding a target. A lag counts observations of the same entity. A gap in timestamps needs its own elapsed-time feature if time spacing matters. Missingness and scaling are separate experiments. Only the missingness example treats 7 as absent. The FFT and Haar routines use complete blocks, so using a future sample in a block would leak it into an earlier prediction.
 
-| Method and source | Five-language output | Example | Independent check or control |
+| Method and source | Six-language output | Example | Independent check or control |
 |---|---|---:|---|
 | [Missingness indicator and imputation](https://scikit-learn.org/stable/modules/impute.html) | Count missing indicators with sentinel 7 | 1 | Recover the training mean with the missing indicator set despite an extreme held-out value. |
 | [One-hot encoding](https://scikit-learn.org/stable/modules/preprocessing.html) | Coordinate b of one-hot vector for a | 0 | Check reordered vocabulary positions and reject unknown categories. |
@@ -64,7 +66,7 @@ The feature sources are the scikit-learn guides, Hyndman & Athanasopoulos, *Fore
 
 [evaluation.py](evaluation.py) holds out whole groups, preserves chronology in forecasting and limits exhaustive resampling to small samples. In nested validation the fitted mean competes with fixed zero by summed inner absolute error. A tie selects zero. The classification columns use the labels 0,1,0,1 and scores a,b,c,d. Threshold equality counts as positive. Binning uses normalized scores in [0,1] with 0.5 assigned to the upper bin.
 
-| Method and source | Five-language output | Example | Independent check or control |
+| Method and source | Six-language output | Example | Independent check or control |
 |---|---|---:|---|
 | [Grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) | Mean fitted while holding out A in AABB | 5.5 | Exhaust group holdouts and verify disjoint identities plus full test coverage. |
 | [Nested cross-validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) | Outer prediction for a after inner selection of mean or zero on b,c,d | 4.666667 | Perturb outer test labels and check the inner-selected prediction stays 2. |
@@ -87,7 +89,7 @@ Tom Fawcett (2006), [*An introduction to ROC analysis*](https://www.math.ucdavis
 
 [temporal.py](temporal.py) fits the AR intercept and slope by least squares. A constant predictor column falls back to the fitted response mean. ARIMA fixes the initial innovation to zero. Additive Holt–Winters initializes level from the first season, its offsets from that level and trend at zero. The Kalman example sets initial state to the first observation and initial variance to one. The hidden Markov model starts at equal state probabilities. Its state persists with probability 3/4 and emits a matching bit with probability 3/4.
 
-| Method and source | Five-language output | Example | Independent check or control |
+| Method and source | Six-language output | Example | Independent check or control |
 |---|---|---:|---|
 | [Autoregression](https://otexts.com/fpp3/AR.html) | Least-squares AR(1) forecast with intercept | 9.928571 | Recover a known affine recurrence and compare rolling forecasts with persistence. |
 | [ARIMA](https://otexts.com/fpp3/non-seasonal-arima.html) | ARIMA(0,1,1) forecast with MA coefficient 0.5 | 8.5 | Check the impulse response and compare rolling forecasts with persistence. |

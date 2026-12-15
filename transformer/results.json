@@ -52,6 +52,7 @@
     "C",
     "C++",
     "Rust",
+    "Fortran",
     "Lean"
   ],
   "logit_rows_per_language": 1536,

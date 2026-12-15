@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 
 import checks
@@ -32,6 +33,19 @@ def run(args, data=""):
 
 
 def ports(build):
+    sys.path.insert(0, str(HERE.parents[1] / "tools"))
+    from fortran import compile_fortran
+
+    binary = build / "Fortran"
+    compile_fortran(HERE / "example.f90", binary)
+    # Fortran's list-directed input admits repeats and early termination.
+    # Bad rows must produce a controlled error, never an output or a crash.
+    for bad in ("8 0 0 0", "-1 0 0 0", "1 2 3", "1 2 3 4 5", "1 2 / 4",
+                "4*1    ", "1 2 3.5", "1 2 3 4" + " "*32):
+        test = subprocess.run([binary], cwd=HERE, input=bad+"\n", text=True,
+                              capture_output=True, timeout=10)
+        checks.check(test.returncode > 0 and not test.stdout, f"Fortran accepted {bad!r} or crashed")
+    yield "Fortran", [binary]
     for name, tool, args in [
         ("C", os.getenv("CC", "cc"), ["-std=c11", "-Wall", "-Werror", "example.c", "-lm"]),
         ("C++", os.getenv("CXX", "c++"), ["-std=c++17", "-Wall", "-Werror", "example.cpp"]),

@@ -51,8 +51,8 @@ def inventory():
 def notebook(tools):
     lines = ["# 111 runnable tools", "",
              "Choose a row to open the Python study. Each family links to its other ports, "
-             "experiment design, references and limits. The five-language column names "
-             "the calculation shared by Python, C, C++, Rust and Lean.", "",
+             "experiment design, references and limits. The six-language column names "
+             "the calculation shared by Python, C, C++, Rust, Lean and Fortran.", "",
              "Run `python3 -B studies/run.py --tool q_learning` from the repository root. "
              "Substitute any ID below. Each run checks the whole associated group. "
              "Add `--python-only` to skip host compilers.", "",
@@ -63,7 +63,7 @@ def notebook(tools):
     for key, (g, family, entry) in tools.items():
         if family != previous:
             lines += ["", "## " + family, "", f"[Study and ports](../studies/{g}/README.md)", "",
-                      "| Tool and ID | Five-language example | Validation | Reading |",
+                      "| Tool and ID | Six-language example | Validation | Reading |",
                       "|---|---|---|---|"]
             previous = family
         item = f"[{entry['name']}](../studies/{g}/{entry['source']}) · `{key}`"
@@ -99,7 +99,7 @@ def main():
         if args.list or args.tool:
             print(f"{key:22} {family} · {entry['name']}   studies/{g}/{entry['source']}")
             if args.tool:
-                print(entry["test"], "Five ports:", entry["ports"], entry["reference"], sep="\n")
+                print(entry["test"], "Six ports:", entry["ports"], entry["reference"], sep="\n")
     print("Verified 111 catalog entries in 15 families.", flush=True)
     if not args.list:
         for group in groups:

@@ -11,3 +11,4 @@ __pycache__/
 .lake/
 .obsidian/*
 !.obsidian/app.json
+/desktop/target/

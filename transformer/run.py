@@ -1,4 +1,4 @@
-"""Retrain and compare five implementations. Only --record updates evidence."""
+"""Retrain and compare six implementations. Only --record updates evidence."""
 
 import argparse
 from hashlib import sha256
@@ -8,11 +8,15 @@ import os
 from pathlib import Path
 from shutil import which
 import subprocess
+import sys
 import tempfile
 
 from model import EPOCHS, SCALE, examples, forward, initial, loss_gradient, predict, train
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+from fortran import compile_fortran
+
 REPORT = HERE / "results.json"
 TOLERANCE = 1e-6
 
@@ -65,6 +69,9 @@ def commands(build):
         path = build / name
         subprocess.run(compiler + ["-o", path], cwd=HERE, check=True, timeout=120)
         yield name, [path]
+    path = build / "Fortran"
+    compile_fortran(HERE / "predict.f90", path)
+    yield "Fortran", [path]
     yield "Lean", [lean, "--run", "Predict.lean"]
 
 

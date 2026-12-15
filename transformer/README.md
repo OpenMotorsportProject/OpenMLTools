@@ -12,7 +12,7 @@ From the repository root run
 python3 -B transformer/run.py
 ```
 
-The [runner](run.py) uses Python's standard library, C11, C++17, Rust 2021 and Lean 4.36.0. It retrains the model, compiles host programs in a temporary directory, compares raw logits and classes and checks the stored [weights and scores](results.json). Set `CC`, `CXX`, `RUSTC` or `LEAN` to override the executable paths. Use `--record` only to replace the evidence after an intentional change and inspect the diff.
+The [runner](run.py) uses Python's standard library, C11, C++17, Rust 2021, Fortran 2008 and Lean 4.36.0. It retrains the model, compiles host programs in a temporary directory, compares raw logits and classes and checks the stored [weights and scores](results.json). Set `CC`, `CXX`, `RUSTC`, `FC` or `LEAN` to override the executable paths. Use `--record` only to replace the evidence after an intentional change and inspect the diff.
 
 | Inference source | What to inspect |
 |---|---|
@@ -20,6 +20,7 @@ The [runner](run.py) uses Python's standard library, C11, C++17, Rust 2021 and L
 | [C](predict.c) | Weighted numerator and denominator accumulated together |
 | [C++](predict.cpp) | Fixed-size arrays and a two-unit feed-forward layer |
 | [Rust](predict.rs) | Stack arrays and a caller-supplied exponential. The runner also compiles the kernel as a `no_std` library. |
+| [Fortran 2008](predict.f90) | A vector subscript selects the attention scores, then `dot_product` reduces the four weighted values. |
 | [Lean](Predict.lean) | Channel indices of type `Fin 4` and executable floating-point arithmetic. No accuracy theorem is claimed. |
 
 ## What was measured
@@ -66,7 +67,7 @@ Python samples initial weights uniformly from [−0.4, 0.4] using seed 17. It mi
 - A hand calculation from the attention equation gives weights of ½, ⅙, ⅙, ⅙ and output ⅓. The test adds a large common offset to expose unstable exponentiation.
 - Central differences check all 32 derivatives on all 32 training rows at initialization with step 10⁻⁶ and absolute tolerance 10⁻⁷.
 - Every implementation evaluates all 1,536 valid ordered inputs, including training permutations. The runner rejects missing rows, nonfinite logits, class mismatches and absolute logit differences above 10⁻⁶ against Python. The recorded SHA-256 covers the weights and every input in stream order.
-- On arm64 macOS with Python 3.15.2, Apple Clang 21.0.0, rustc 1.95.0 and Lean 4.36.0, maximum observed differences were 3.55 × 10⁻¹⁵ in C and Rust, 5.33 × 10⁻¹⁵ in C++ and 5.00 × 10⁻⁷ in Lean. Lean prints six decimal places. This comparison measures the printed results and includes conversion error. The Rust library build checks compilation only. All inference comparisons ran on the host.
+- On arm64 macOS with Python 3.15.2, Apple Clang 21.0.0, rustc 1.95.0, GNU Fortran 16.2.0 and Lean 4.36.0, maximum observed differences were 3.55 × 10⁻¹⁵ in C, Rust and Fortran, 5.33 × 10⁻¹⁵ in C++ and 5.00 × 10⁻⁷ in Lean. Lean prints six decimal places. This comparison measures the printed results and includes conversion error. The Rust library build checks compilation only. All inference comparisons ran on the host.
 
 ## Open sources and experimental lineage
 

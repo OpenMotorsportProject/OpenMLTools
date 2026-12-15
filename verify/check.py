@@ -67,6 +67,7 @@ def check_trace():
 def preflight():
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     needed = [os.getenv("CC", "cc"), os.getenv("CXX", "c++"), os.getenv("RUSTC", "rustc"), lean]
+    needed.append(os.getenv("FC") or "gfortran")
     missing = [tool for tool in needed if not shutil.which(tool)]
     if missing:
         raise ValueError(f"Missing {', '.join(missing)}. See README.md or use --quick.")
@@ -88,12 +89,14 @@ def main():
     check_links()
     flags = ["--python-only"] if args.quick else []
     jobs = [("Numerical examples", "core/check.py", *flags),
-            ("Reference studies", "experiments/validate.py"),
+            ("Reference studies", "experiments/validate.py", *([] if args.quick else ["--fortran"])),
             ("Iris models", "iris/run.py", *flags),
             ("Target archives", "embedded/matrix.py", "check"),
-            ("Catalog studies", "studies/run.py", *flags)]
+            ("Catalog studies", "studies/run.py", *flags),
+            ("Desktop fixtures", "desktop/tests/oracle.py")]
     if not args.quick:
         jobs.append(("Transformer", "transformer/run.py"))
+        jobs.append(("Fortran host classifier", "embedded/check_fortran.py"))
     if args.emulate:
         jobs.append(("Machine-code replay", "embedded/matrix.py", "replay"))
         jobs.append(("Four-input replay", "studies/edge/targets.py", "replay"))

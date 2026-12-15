@@ -11,11 +11,14 @@ From the repository root, use Python 3.9 or later with the standard library.
 ```sh
 python3 -B experiments/validate.py
 python3 -B experiments/validate.py --fetch-norris
+python3 -B experiments/validate.py --fortran
 ```
 
 The first command works offline. It checks the Iris input digest, repeats both published Iris analyses, recomputes the Norris regression from six stored sums and compares the full [results](results.json) and [individual predictions](predictions.csv). The second command also reads the NIST source into memory and checks its digest, observations and ten certified results. Add `--write` to the second command only to regenerate the two output files. Review the diff before accepting a changed result.
 
-The reference run on 14 December 2026 used CPython 3.15.2 on Apple silicon. Offline replays also passed with Python 3.9.6 and 3.14. Python optimization leaves the checks active. All calculations below belong to [this Python implementation](validate.py). The other language ports have their own tests.
+The third command uses GNU Fortran 2008 mode with runtime checks. Override the compiler executable with `FC`. [The Fortran implementation](reference.f90) receives only the six Norris input sums and the Iris measurements, species labels and fold assignments. It fits the classifiers and recomputes the regression and discriminant independently. [The Python runner](validate.py) checks all ten Norris statistics at relative tolerance 10⁻¹¹, eight means and 16 scatter entries at absolute tolerance 10⁻¹² and four direction entries against their eight-place representation within 5.1 × 10⁻⁹. The two historical protocols and the new grouped one account for 150 × (3 + 3 + 7) = 1,950 exact classification comparisons. These compare implementations on the same rows.
+
+The reference run on 14 December 2026 used CPython 3.15.2 on Apple silicon. Python-only replays also passed with Python 3.9.6 and 3.14. Python optimization leaves the checks active. The independent replay used GNU Fortran 16.2.0.
 
 ## 1. Fit a calibration line
 
@@ -29,6 +32,8 @@ NIST's [Norris study](https://www.itl.nist.gov/div898/strd/lls/data/LINKS/i-Norr
 | R² | 0.99999374588 |
 
 All ten unrounded estimates agreed with the [NIST certified values](https://www.itl.nist.gov/div898/strd/lls/data/LINKS/v-Norris.shtml) within relative tolerance 10⁻¹¹. The JSON stores 11 significant figures. This checks numerical agreement on the fitted sample. It gives no estimate of future prediction error.
+
+Fortran keeps the residual calculation in signed 64-bit integers until the final division. For centered integer sums a, b and c of x², xy and y², direct evaluation of ac − b² would overflow here. The equivalent form a(c + a − 2b) − (b − a)² keeps these particular products in range.
 
 **Reproduction detail.** J. Norris, *Calibration of Ozone Monitors*, NIST [Statistical Reference Datasets, SRD 140](https://www.nist.gov/srd/mathematics-and-statistics), [source file](https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Norris.dat), lines 31–46 and 61–96. Source SHA-256 is in [results.json](results.json). The source lists y before x. Multiply each reading by ten, then compute the count, sums of x and y, and sums of x², xy and y². The residual sum of squares uses exact integer arithmetic until the final division to avoid subtracting nearly equal floating-point values. The repository includes derived sums and estimates only. NIST publishes its [data terms](https://www.nist.gov/open/license) separately.
 

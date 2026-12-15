@@ -21,9 +21,10 @@ jobs:
           tar -xzf elan.tar.gz elan-init
           ./elan-init -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Compare all five languages and check the proof
+      - name: Compare all six languages and check the proof
         run: |
           lean --version
+          gfortran --version
           python3 -B verify/check.py
       - name: Replay archived instructions
         run: |

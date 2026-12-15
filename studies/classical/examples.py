@@ -1,4 +1,4 @@
-"""Numerical references for the small five-language examples in index.json."""
+"""Numerical references for the small six-language examples in index.json."""
 
 from statistics import fmean, median
 

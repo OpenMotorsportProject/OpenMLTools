@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 import compression as comp
@@ -14,6 +15,8 @@ import boards
 import targets
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "tools"))
+from fortran import compile_fortran
 
 
 def steps(x):
@@ -48,8 +51,19 @@ def ports(build):
     ):
         subprocess.run([tool, "-O", *flags, "-o", build/name], cwd=HERE, check=True, timeout=90)
         yield name, [build/name]
+    compile_fortran(HERE / "kernels.f90", build / "Fortran")
+    yield "Fortran", [build / "Fortran"]
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home()/".elan/bin/lean")
     yield "Lean", [lean, "-DwarningAsError=true", "--run", "Kernels.lean"]
+
+
+def check_port(name, command, cases, reference):
+    content = "".join(" ".join(map(str, x))+"\n" for x in cases)
+    rows = subprocess.check_output(command, input=content, cwd=HERE, text=True,
+                                   timeout=90).splitlines()
+    for expected, row, x in zip(reference, rows, cases, strict=True):
+        comp.require(tuple(map(int, row.split())) == expected, f"{name} mismatch at {x}")
+    print(f"{name} matched 11 steps on {len(cases)} inputs")
 
 
 def main():
@@ -63,14 +77,21 @@ def main():
     reference = [oracle(x, w, bias) for x in cases]
     comp.require(list(map(steps, cases)) == reference, "Python step mismatch")
     if not args.python_only:
-        content = "".join(" ".join(map(str, x))+"\n" for x in cases)
         with TemporaryDirectory() as scratch:
             for name, cmd in ports(Path(scratch)):
-                rows = subprocess.check_output(cmd, input=content, cwd=HERE, text=True,
-                                               timeout=90).splitlines()
-                for expected, row, x in zip(reference, rows, cases, strict=True):
-                    comp.require(tuple(map(int, row.split())) == expected, f"{name} mismatch at {x}")
-                print(f"{name} matched 11 steps on {len(cases)} inputs")
+                check_port(name, cmd, cases, reference)
+                if name == "Fortran":
+                    # Compare the host calculation on every row in the target workload.
+                    workload = list(comp.board_cases())
+                    comp.require(len(workload) == 65572, "incomplete deployment workload")
+                    check_port("Fortran host deployment", cmd, workload,
+                               (oracle(x, w, bias) for x in workload))
+                    for bad in ["-129 0 0 0", "0 0 0 128", "1 2 3", "1 2 3 0.1",
+                                "1 2 3 4 5", "1 2 3 " + "1"*150]:
+                        failure = subprocess.run(cmd, cwd=HERE, input=bad+"\n", text=True,
+                                                 capture_output=True, timeout=15)
+                        comp.require(failure.returncode > 0 and not failure.stdout,
+                                     f"invalid Fortran fixture accepted: {bad}")
     targets.process("check")
     for board in ("esp32", "nano-r4"):
         boards.validate(board, json.loads((HERE / f"{board}.json").read_text()))

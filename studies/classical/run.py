@@ -1,4 +1,4 @@
-"""Check 36 classical studies, then replay scalar examples in five languages."""
+"""Check 36 classical studies, then replay scalar examples in six languages."""
 
 import argparse
 import csv
@@ -12,6 +12,7 @@ import shutil
 from statistics import fmean
 import struct
 import subprocess
+import sys
 import tempfile
 
 import clusters
@@ -72,6 +73,17 @@ def split():
 
 
 def commands(build):
+    sys.path.insert(0, str(HERE.parents[1] / "tools"))
+    from fortran import compile_fortran
+
+    binary = build / "Fortran"
+    compile_fortran(HERE / "ports.f90", binary)
+    for bad in ("3 0 0", "-3 0 0", "1 2", "1 2 1 0", "1 / 2", "3*1  ",
+                "1.0 0 1", "1 2 0" + " "*32):
+        test = subprocess.run([binary], cwd=HERE, input=bad+"\n", text=True,
+                              capture_output=True, timeout=10)
+        require(test.returncode > 0 and not test.stdout, f"Fortran accepted {bad!r} or crashed")
+    yield "Fortran", [binary]
     for name, compiler, flags in [
         ("C", os.getenv("CC", "cc"), ["-std=c11", "-Wall", "-Werror", "ports.c", "-lm"]),
         ("C++", os.getenv("CXX", "c++"), ["-std=c++17", "-Wall", "-Werror", "ports.cpp"]),
@@ -121,7 +133,7 @@ def check_snapshot(current, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--python-only", action="store_true", help="skip the four compiled ports")
+    parser.add_argument("--python-only", action="store_true", help="skip the five compiled ports")
     parser.add_argument("--record", action="store_true", help="regenerate measured Python results")
     args = parser.parse_args()
     index = json.loads((HERE / "index.json").read_text())

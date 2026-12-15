@@ -1,4 +1,4 @@
-"""Check the five examples with the same inputs, in the order in oracle.py."""
+"""Check six implementations on the same inputs, in the order in oracle.py."""
 
 import argparse
 import itertools
@@ -15,6 +15,9 @@ from models import evaluate
 from oracle import reference
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+from fortran import compile_fortran
+
 CASES = list(itertools.product(range(-4, 5), repeat=3)) + [
     (-128, -128, -128), (127, 127, 127), (-128, 127, 0), (127, -128, 1),
     (-128, 127, -128), (127, -128, 127), (-85, -127, 1), (83, 125, -1),
@@ -67,6 +70,9 @@ def ports(build):
         binary = build / name
         run([compiler, *args, "-o", binary])
         yield name, [binary]
+    binary = build / "Fortran"
+    compile_fortran(HERE / "models.f90", binary)
+    yield "Fortran", [binary]
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     run([lean, "-DwarningAsError=true", "Centroid.lean"])
     print("Lean     proved the distance identity, decision and tie policy over Int")

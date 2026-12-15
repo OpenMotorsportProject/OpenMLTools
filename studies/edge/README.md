@@ -8,7 +8,9 @@ python3 -B studies/edge/run.py
 python3 -B studies/edge/boards.py
 ```
 
-The [runner](run.py) first recomputes the Python studies, then checks [C](kernels.c), [C++](kernels.cpp), [Rust](kernels.rs) and [Lean](Kernels.lean) on all 4,096 tuples from {−128, −17, −8, −1, 0, 1, 8, 127}⁴. The first command skips the compilers. Neither command accesses USB. The last independently checks the retained serial reports.
+The [runner](run.py) first recomputes the Python studies, then checks [C](kernels.c), [C++](kernels.cpp), [Rust](kernels.rs), [Fortran 2008](kernels.f90) and [Lean](Kernels.lean) on all 4,096 tuples from {−128, −17, −8, −1, 0, 1, 8, 127}⁴. The first command skips the compilers. The last independently checks the retained serial reports. None of these commands accesses USB.
+
+On the host, the full runner also compares all 11 Fortran outputs with exact integer answers on every one of the 65,572 inputs in the target workload below. It verifies rejection of out-of-range bytes, a missing coordinate and fractional input. The [builder](../../tools/fortran.py) uses `gfortran` by default or the executable named by `FC`. These are additional host calculations. The retained target binaries and physical board reports still cover the original C and Rust work described below.
 
 ## Learn the direction on training data
 

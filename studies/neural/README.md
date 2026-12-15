@@ -13,9 +13,11 @@ python3 -B studies/neural/run.py --python-only
 python3 -B studies/neural/run.py
 ```
 
-The first command retrains and checks the stored [metrics](results.json) and [per-question predictions](predictions.csv). The full [runner](run.py) also compiles [C11](ports.c), [C++17](ports.cpp) and [Rust 2021](ports.rs) in a temporary directory and runs [Lean 4](Ports.lean) using the repository toolchain. Override executable paths with `CC`, `CXX`, `RUSTC` and `LEAN`. Use `--record` with full replay only for intentional evidence changes. All inputs are generated locally.
+The first command retrains and checks the stored [metrics](results.json) and [per-question predictions](predictions.csv). The full [runner](run.py) also compiles [C11](ports.c), [C++17](ports.cpp), [Rust 2021](ports.rs) and [Fortran 2008](ports.f90) in a temporary directory and runs [Lean 4](Ports.lean) using the repository toolchain. Override executable paths with `CC`, `CXX`, `RUSTC`, `FC` and `LEAN`. Use `--record` with full replay only for intentional evidence changes. All inputs are generated locally.
 
-Python trains the models. All five languages execute 31 numerical examples and use the same trained reader weights for inference. For example, a mode-zero input of `0 1 2 3` sends gradients 1 and 2 to a parameter initialized at 3. The first two outputs are 1.5 for their mean and 2.61 after two momentum steps. The [comparison code](ports.py) runs all 125 triples from −2 to 2, then 5,760 reader predictions and four ties. It requires equal row counts, shapes, exact labels and finite values within absolute or relative tolerance 1e−10. The maximum absolute difference observed across ports was 6.66e−16. Lean emits binary64 bit patterns. These executable checks establish agreement on the fixtures without proving correctness for all inputs.
+Python trains the models. All six languages execute 31 numerical examples and use the same trained reader weights for inference. For example, a mode-zero input of `0 1 2 3` sends gradients 1 and 2 to a parameter initialized at 3. The first two outputs are 1.5 for their mean and 2.61 after two momentum steps. The [comparison code](ports.py) runs all 125 triples from −2 to 2, four ties and 5,760 reader predictions. It requires equal row counts, shapes, exact labels and finite values within absolute or relative tolerance 1e−10. The maximum absolute difference observed across ports was 8.88e−16. Lean emits binary64 bit patterns. These executable checks establish agreement on the fixtures without proving correctness for all inputs.
+
+The Fortran program uses binary64 arithmetic and rescales the three reader inputs from integer millionths. For example, `1 3000000 3000000 5000000 1 1 0 0 0` gives logits (−5, 5, 5) and label zero. The shared [Fortran builder](../../tools/fortran.py) uses GNU Fortran with runtime checks. Replay includes rejection of a bad mode, an incomplete reader row, an invalid event and an out-of-range step.
 
 ## Training and controls
 
@@ -79,7 +81,7 @@ The [earlier transformer](../../transformer/README.md) fits 32 weights to comple
 | Uniform | 240 | 384 | 384 | 1,008 | 1.8158041–1.8197160 |
 | Learned | 0 | 0 | 0 | 0 | 0.0339808–0.0345299 |
 
-Error counts agree for seeds 7, 19 and 43. [Results](results.json) report weights, losses by pattern and the prediction file's SHA-256 hash. The CSV stores one row per seed and held-out question after verification across the five ports. A failing label, a collapsed ablation gap, mismatched gradient, padding leak or changed tie decision fails the run. Altering the unknown comparison from `>=` to `>` triggers the tie check.
+Error counts agree for seeds 7, 19 and 43. [Results](results.json) report weights, losses by pattern and the prediction file's SHA-256 hash. The CSV stores one row per seed and held-out question and is rechecked against all six ports. A failing label, a collapsed ablation gap, mismatched gradient, padding leak or changed tie decision fails the run. Altering the unknown comparison from `>=` to `>` triggers the tie check.
 
 ## Five-language example index and selected sources
 

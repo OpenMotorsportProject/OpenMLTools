@@ -1,4 +1,4 @@
-"""Replay held-out Iris predictions in five languages and check tie rules."""
+"""Replay held-out Iris predictions in six languages and check tie rules."""
 
 import argparse
 import csv
@@ -15,6 +15,9 @@ from classify import fit
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+from fortran import compile_fortran
+
 DATA = HERE.parent / "experiments"
 LABELS = ("Iris-setosa", "Iris-versicolor", "Iris-virginica")
 RULES = ("centroid", "1nn", "3nn")
@@ -105,13 +108,16 @@ def ports(build):
         path = build / name
         subprocess.run([compiler, *flags, "-o", path], cwd=HERE, check=True, timeout=120)
         yield name, [path]
+    path = build / "Fortran"
+    compile_fortran(HERE / "classify.f90", path)
+    yield "Fortran", [path]
     lean = os.getenv("LEAN") or shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
     yield "Lean", [lean, "-DwarningAsError=true", "--run", "Classify.lean"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--python-only", action="store_true", help="skip the four compiled ports")
+    parser.add_argument("--python-only", action="store_true", help="skip compiled ports")
     args = parser.parse_args()
     batches = list(iris_folds()) + list(controls())
     expected = [row for _, test in batches for row in test]
