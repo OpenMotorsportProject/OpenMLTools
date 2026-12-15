@@ -123,4 +123,5 @@ if __name__ == "__main__":
     parser.add_argument("--through", type=int, choices=range(1974, 1982), default=1979)
     parser.add_argument("--hp", type=int, choices=range(46, 231), default=98, metavar="46–230")
     args = parser.parse_args()
+    check()
     report(args.through, args.hp)

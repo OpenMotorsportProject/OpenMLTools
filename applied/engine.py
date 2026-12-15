@@ -104,24 +104,27 @@ def check():
         except ValueError:
             continue
         raise ValueError("invalid holdout accepted")
-    return "Engine   269 BSFC values · 104 gaps · nearest / linear / quadratic MAE 0.182693 / 0.007161 / 0.003862 g/s"
+    return "Toyota   269 BSFC values · 104 gaps · nearest / linear / quadratic MAE 0.182693 / 0.007161 / 0.003862 g/s"
 
 
 def report(all_rows=False):
     results = list(trials())
+    if all_rows:
+        print("rpm,Nm,map_g_s,nearest_g_s,linear_g_s,quadratic_g_s")
+        for r in results:
+            print(",".join(map(str, (r.rpm, r.torque, *r[2:]))))
+        return
     print("EPA Toyota ALPHA map   ·   One interior speed withheld at a time")
     print("Mean absolute error (g/s)          Nearest     Linear  Quadratic")
     for torque in sorted({r.torque for r in results}):
         group = [r for r in results if r.torque == torque]
         print(f"{torque:7.3f} N·m    13 omitted speeds  " + "  ".join(f"{v:9.6f}" for v in errors(group)))
     print("All 104 points    mean absolute   " + "  ".join(f"{v:9.6f}" for v in errors(results)))
-    if all_rows:
-        print("rpm,Nm,map_g_s,nearest_g_s,linear_g_s,quadratic_g_s")
-        for r in results:
-            print(",".join(f"{v:.10g}" for v in (r.rpm, r.torque, *r[2:])))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--points", action="store_true", help="also display all 104 point predictions")
-    report(parser.parse_args().points)
+    parser.add_argument("--points", action="store_true", help="print all 104 point predictions as CSV")
+    args = parser.parse_args()
+    check()
+    report(args.points)

@@ -35,6 +35,12 @@ The [catalog release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/
 
 The [verification guide](../desktop/BUILD.md) covers the Windows x64, Linux x64 and Apple silicon ZIPs. The release workflow authenticates the archives using GitHub Actions. Apple Developer ID, notarization and Windows Authenticode remain pending. The [security checks](../SECURITY.md) describe the separate scopes of source scanning, dependency alerts, artifact provenance and numerical tests.
 
+## 2026-12-15 · Applied studies
+
+The [automotive collection](../applied/README.md) adds 239 fuel map holdouts across two engines, a later-year fuel economy test, two EPA speed schedules and two synthetic studies of motion. The native Automotive tab compares two estimates on the Toyota map. The [search study](../applied/Search.md) reproduces a historical example and records a discrepancy in the seventh singular value.
+
+Next, [test wider gaps](../applied/Research.md#engine-map-gaps) under the same error measures. Keep reconstruction of an EPA map separate from validation on independent measurements. Use the [mathematics guide](../applied/Math.md) and [study template](Study-template.md) for further cases.
+
 ## Open measurements
 
 - [ ] Run the Teensy firmware with a working USB data link. No hardware claim follows from successful compilation.

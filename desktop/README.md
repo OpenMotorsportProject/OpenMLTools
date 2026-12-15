@@ -12,6 +12,8 @@ The first build downloads pinned dependencies. The executable runs offline. It d
 
 ## Try an experiment
 
+- **Automotive.** Hide one entry on the [2018 Toyota ALPHA map](../applied/Engine.md). Click a speed on the plot or use the two sliders. Compare linear interpolation with nearest lookup at fixed torque. **Largest linear error** selects the largest absolute error among all 104 gaps. **Reset** returns to 45.7 N·m near 3,000 rpm. The source is a constructed EPA map. The Python study adds a quadratic fit and [a Mazda comparison](../applied/Transfer.md).
+
 - **Signal lab.** Replay a synthetic 12-second trace. Select a filter and use **Pin current** to save its settings. Changing the noise or waveform feeds the same new readings to both filters. Click a trace to inspect a sample or type a precise value into a numeric control.
 - **Attention.** Edit the weights for seed 7 of the [trained reader](../studies/neural/README.md) and check predictions against all 1,920 held-out questions. Select **Conflicting** to see both signs for a single channel. Compare **Zero gains** with **Restore trained**.
 - **Tools.** Search the [111 studies](../Vault/Tools.md) and [42 foundations](../core/README.md) by name, ID or family. Press Enter to open the first result. Click the plot to choose an input. **Source** highlights the calculation in each language. Scroll to read the surrounding code, then use **Show calculation** to return. Where a Python example calls another module, expand it below the listing. Rust computes the displayed results. The six-language comparisons run separately.

@@ -23,6 +23,8 @@ The EPA ALPHA Tier 2 fuel map for the 2018 Toyota A25A-FKS 2.5 L engine contains
 
 Linear interpolation wins against nearest lookup in all 104 comparisons. The largest absolute linear error, about 0.03053 g/s, occurs at 3,571.2 rpm and 72.758 N·m. The shared grid deliberately excludes much of the high-torque region. The reference is a **constructed simulation map** with modeled values. These errors describe recovery of its entries. Reused neighbors make trials dependent, and measurement uncertainty is unknown. A check on raw dynamometer records would answer a different question.
 
+The [Mazda comparison](Transfer.md) repeats the same rule on a second engine.
+
 ## Reuse the mathematics
 
 For neighboring speeds $a,b$ and a missing speed $s$, let $w=(s-a)/(b-a)$. The estimate is $(1-w)f(a)+wf(b)$. At the default point, $w$ is about 0.4441. The speeds are irregular, so averaging the two flows would imply the wrong location. The quadratic uses $u=(\mathrm{rpm}-s)/1000$ and the [QR solver](math_tools.py) on columns $1,u,u^2$. The constant coefficient predicts the flow at $u=0$. See [Gallier and Quaintance](https://www.cis.upenn.edu/~jean/gbooks/geomath.html), §30.7 on polynomial interpolation and §23.1 on least squares.

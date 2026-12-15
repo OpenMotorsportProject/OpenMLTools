@@ -8,6 +8,8 @@ tags: [openmltools, experiment]
 
 **Method and primary sources** · Author, year, title, venue, page or table, DOI and open link. Identify adaptations and source access dates.
 
+**Mathematics and application** · Link the [math section](../applied/Math.md), [tool IDs](Tools.md) and any [proposed experiment](../applied/Research.md). State which equation is implemented and which published number, if any, is reproduced. Record data, code, text and patent terms separately.
+
 **Inputs** · Source, rights, retrieval date, units, transformations, SHA-256, exclusions and duplicate policy.
 
 **Protocol before fitting** · Independent sampling unit, split and seed, baselines, metrics, expected result and tolerance. Mark any choices made after seeing outcomes.

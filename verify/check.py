@@ -34,6 +34,7 @@ def check_links():
     required = {ROOT / d / "README.md" for d in ("core", "iris", "experiments",
                                                     "embedded", "transformer", "verify")}
     required.update((ROOT / "Vault").glob("*.md"))
+    required.update((ROOT / "applied").glob("*.md"))
     required.update(ROOT / "studies" / name / "README.md"
                     for name in ("signals", "classical", "neural", "edge"))
     if missing := required - seen:
@@ -93,6 +94,7 @@ def main():
             ("Iris models", "iris/run.py", *flags),
             ("Target archives", "embedded/matrix.py", "check"),
             ("Catalog studies", "studies/run.py", *flags),
+            ("Applied examples", "applied/run.py"),
             ("Desktop fixtures", "desktop/tests/oracle.py")]
     if not args.quick:
         jobs.append(("Transformer", "transformer/run.py"))

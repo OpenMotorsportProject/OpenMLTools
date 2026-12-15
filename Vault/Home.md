@@ -10,6 +10,8 @@ tags: [openmltools, index]
 |---|---|
 | Where can I change inputs and compare predictions? | [Native Rust app](../desktop/README.md) with signal, attention and quantization views |
 | Which tools have runnable examples? | [Learning path](Catalog.md) and [111-tool index](Tools.md) |
+| How can I use them on automotive problems? | [Engine maps, fuel economy, speed, attitude and suspension](../applied/README.md) |
+| Which mathematics and datasets could I explore next? | [Penn math guide](../applied/Math.md) and [experiment proposals](../applied/Research.md) |
 | How do I check the Fortran examples? | [Six-language tests and historical comparisons](../verify/README.md) |
 | Which historical results agree? | [Reference studies](../experiments/README.md) |
 | Which errors can I inspect myself? | [Records 71 and 139](../iris/README.md) |
