@@ -4,6 +4,21 @@ Trace one prediction from arithmetic to assembly. Fit the same classifier in six
 
 **This is a public engineering reference. It has not been peer reviewed, is not for submission and does not claim a comprehensive literature review.** Use the [learning path](Vault/Catalog.md) or go directly to the [111-tool index](Vault/Tools.md).
 
+## Try an automotive study
+
+Hide a fuel rate on a [Toyota engine map](applied/Engine.md), test the same rule on [Mazda](applied/Transfer.md), or see why thinning a [speed log](applied/Cycles.md) can hide 23% of the positive kinetic energy while changing distance by less than 0.1%. The [applied collection](applied/README.md) includes six vehicle studies, a [mathematics guide](applied/Math.md), a [patent reproduction](applied/Search.md) and [ten proposed experiments](applied/Research.md).
+
+```sh
+python3 -B applied/run.py
+python3 -B applied/run.py --find battery
+```
+
+## Engine physics lab
+
+[Start with a cylinder](engine_physics/README.md) and follow charge, pressure, work and losses to the crankshaft. The [hardware experiments](engine_physics/hardware/README.md) vary intake and exhaust geometry, valve timing, lift and chamber volume. The [Rust verifier](engine_physics/rust/README.md) drives Lean directly with `cargo run --offline --locked --manifest-path engine_physics/rust/Cargo.toml`. Run `python3 -B engine_physics/hardware/run.py` to compare both implementations. A separate [fuel consumption audit](engine_physics/Readout.md) examines the local simulation report.
+
+[Engine machine learning studies](engine_physics/ml/README.md) test fuel maps, charge flow, heat release, optical flow, compressor predictions and withheld power across an engine sweep. Run `python3 -B engine_physics/ml/run.py` for the offline studies and their Lean checks. The [private report explorer](engine_physics/ml/bridge/README.md) can compare predicted and reported power without uploading the PDF.
+
 ## Try the native Rust app
 
 Explore **153 interactive examples** on macOS, Windows or Linux. Compare filters on the same noisy signal, change attention weights and see where int8 rounding flips an Iris prediction. With Rust 1.95 or newer and the [desktop prerequisites](desktop/README.md), run from the repository root.
@@ -12,7 +27,7 @@ Explore **153 interactive examples** on macOS, Windows or Linux. Compare filters
 cargo run --locked --manifest-path desktop/Cargo.toml
 ```
 
-The app computes locally in Rust. The first build may download dependencies. You can also [download a platform build and verify its signed provenance](desktop/BUILD.md). The Python examples and [language comparisons](verify/README.md) run separately.
+The app computes locally in Rust. Select **Automotive** in a build from this checkout to explore the Toyota map. The first build may download dependencies. You can also [download a platform build and verify its signed provenance](desktop/BUILD.md). Released builds through 0.1.1 predate the Automotive view. The Python examples and [language comparisons](verify/README.md) run separately.
 
 ![Native signal tracking view with a moving average pinned against the active filter](desktop/screens/signal.png)
 
@@ -83,3 +98,7 @@ Open this checkout's root folder as an **Obsidian vault** and start at [Home](Va
 Cite the revision you used with [CITATION.cff](CITATION.cff), plus the relevant papers and datasets linked in each example. Original code and notes use [MIT](LICENSE). The [Iris measurements](experiments/data/iris.csv) and [derived predictions](experiments/predictions.csv) include UCI data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the [credit and transformation notes](experiments/README.md#inputs-and-method-references) with those files. NIST raw observations are not redistributed.
 
 The [signal studies](studies/signals/README.md) separately credit the NOAA Global Monitoring Laboratory monthly CO₂ observations and the ranking derived from Fawcett’s published ROC example. The MIT grant applies only to our original contributions.
+
+The [ETRF bench extract](engine_physics/ml/burn/etrf.csv) uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve [Ferrari et al. attribution and changes](engine_physics/ml/burn/README.md#data-credit-and-extraction). Keep the [Honda extract and EPA credit](engine_physics/ml/air/README.md#filling-from-steady-data) together. The external Bosch, EngineBench and compressor tables retain their respective terms.
+
+Retain the [R. Quinlan Auto MPG credit and CC BY 4.0 notice](applied/Efficiency.md#data-credit) and the [EPA source and transformation notes](applied/README.md#follow-the-evidence) with their respective inputs.

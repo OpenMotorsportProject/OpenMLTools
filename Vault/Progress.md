@@ -3,6 +3,14 @@ tags: [openmltools, progress]
 ---
 # Progress and next experiment
 
+## 2026-12-15 · Engine learning studies
+
+[Six papers and their companion experiments](../engine_physics/ml/README.md) now have offline tests. EngineBench, Bosch and compressor files have separate local replays. The [power study](../engine_physics/ml/bridge/README.md) withholds four adjacent rows at once. Its strongest point estimate at 3,000 rpm does not select the best method across the sweep. Validate choices on a different sweep before claiming generalization.
+
+## 2026-12-15 · Engine physics
+
+The [parallel lab](../engine_physics/README.md) connects valve events, ideal-gas exchange, cylinder work and a report audit. The next check needs a second independent run to test the proposed fuel and mass bases, followed by crank-resolved measurements to test combustion phasing. [Validation sources](../engine_physics/Sources.md#public-data-for-future-validation)
+
 ## 2026-12-14 · First reproducible series
 
 The [original release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/a51a3e85381c346b35fc5597a0d224641ed6350a) used five host languages. The links below follow the current examples.
@@ -34,6 +42,12 @@ The [catalog release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/
 ## Desktop distribution
 
 The [verification guide](../desktop/BUILD.md) covers the Windows x64, Linux x64 and Apple silicon ZIPs. The release workflow authenticates the archives using GitHub Actions. Apple Developer ID, notarization and Windows Authenticode remain pending. The [security checks](../SECURITY.md) describe the separate scopes of source scanning, dependency alerts, artifact provenance and numerical tests.
+
+## 2026-12-15 · Applied studies
+
+The [automotive collection](../applied/README.md) adds 239 fuel map holdouts across two engines, a later-year fuel economy test, two EPA speed schedules and two synthetic studies of motion. The native Automotive tab compares two estimates on the Toyota map. The [search study](../applied/Search.md) reproduces a historical example and records a discrepancy in the seventh singular value.
+
+Next, [test wider gaps](../applied/Research.md#engine-map-gaps) under the same error measures. Keep reconstruction of an EPA map separate from validation on independent measurements. Use the [mathematics guide](../applied/Math.md) and [study template](Study-template.md) for further cases.
 
 ## Open measurements
 

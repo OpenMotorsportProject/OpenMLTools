@@ -114,6 +114,7 @@ impl Colors {
 
 pub struct Studio {
     pub page: usize,
+    pub auto: crate::auto::Auto,
     pub light: bool,
     pub filter: Filter,
     pub pinned: Filter,
@@ -145,6 +146,7 @@ impl Default for Studio {
         };
         Self {
             page: 0,
+            auto: Default::default(),
             light: false,
             filter: Filter::default(),
             pinned,
@@ -311,7 +313,7 @@ fn perfect_baseline_is_finite() {
 
 impl Studio {
     fn nav(&mut self, ui: &mut Ui, c: Colors) {
-        let compact = ui.available_width() < 795.;
+        let compact = ui.available_width() < 955.;
         ui.horizontal_wrapped(|ui| {
             let (r, _) = ui.allocate_exact_size(vec2(33., 33.), Sense::hover());
             let p = ui.painter();
@@ -338,7 +340,7 @@ impl Studio {
                 );
                 ui.add_space(20.);
             }
-            for (i, name) in ["Signal lab", "Attention", "Tools", "Bench"]
+            for (i, name) in ["Signal lab", "Attention", "Tools", "Bench", "Automotive"]
                 .iter()
                 .enumerate()
             {
@@ -634,6 +636,7 @@ impl eframe::App for Studio {
                             0 => self.signal(ui, c),
                             1 => self.attention(ui, c),
                             2 => self.explorer(ui, c),
+                            4 => self.auto.show(ui, c),
                             _ => self.bench_view(ui, c),
                         }
                         ui.add_space(20.);

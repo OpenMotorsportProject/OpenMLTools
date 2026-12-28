@@ -14,6 +14,10 @@ Read down the table for a path from one sample to a sequence. The [Rust desktop 
 | 08 · Neural blocks | ReLU, sigmoid, MLP, convolution, recurrent state, softmax and scalar attention | [Six ports](../core/README.md) |
 | 09 · Small transformers | Train a single head, retrieve a flag, remove learned attention, compare against lookup | [Full recall study](../transformer/README.md) |
 
+## Applied studies
+
+[Explore six automotive studies](../applied/README.md) or [reproduce a search patent](../applied/Search.md). Follow [Penn sections to the calculations](../applied/Math.md), then choose from [ten research questions](../applied/Research.md) with datasets, controls and proposed measurements.
+
 ## Fifteen more families
 
 Each group includes six-language calculations and larger Python experiments. See [Progress](Progress.md) for open measurements, including deployment energy.

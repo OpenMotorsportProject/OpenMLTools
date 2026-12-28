@@ -1,0 +1,14 @@
+FAIL  engine-core. Multiply calculated shaft power by ten in an isolated copy of engine_physics/mechanics.py.
+Change '(2 * pi / 33_000)' to '(2 * pi / 3_300)'.
+$ python3 -B engine_physics/run.py
+exit 1
+Traceback (most recent call last):
+  File "engine_physics/run.py", line 144, in <module>
+    main()
+    ~~~~^^
+  File "engine_physics/run.py", line 128, in main
+    fn()
+    ~~^^
+  File "engine_physics/run.py", line 38, in check_importer
+    raise AssertionError(f"synthetic identity failed · {label}")
+AssertionError: synthetic identity failed · brake from torque (hp)

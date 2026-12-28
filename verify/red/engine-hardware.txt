@@ -1,0 +1,10 @@
+FAIL  engine-hardware. Reuse the 3500 rpm pressure probe at 6000 rpm in a disposable copy. Identical numerical result, different arguments.
+Insert mechanics[5] = mechanics[3].clone() before the private branch of core_model::probes.
+$ python3 -B engine_physics/hardware/run.py
+exit 1
+
+running 24 tests
+........................
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+Hardware checks failed. different Lean inputs at ('proof', 'Mechanics', '5'): [140.97183034653835, 345.0, 6000.0] vs [82.23356770214738, 345.0, 3500.0]

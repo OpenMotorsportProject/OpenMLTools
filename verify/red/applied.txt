@@ -1,0 +1,28 @@
+# made by 100x verify mutate
+# command: python3 -B applied/run.py
+# defect: applied/attitude.py:30 edit: Skip shortest arc correction.
+# exit: 1
+# digest: 8866fb32047b2515
+FAIL  applied. a planted defect made the check fail at applied/attitude.py:30: edit: Skip shortest arc correction. (exit 1)
+Toyota   269 BSFC values · 104 gaps · nearest / linear / quadratic MAE 0.182693 / 0.007161 / 0.003862 g/s
+Mazda   322 BSFC checks · 135 gaps · nearest / linear / quadratic MAE 0.158702 / 0.002811 / 0.001715 g/s
+Auto MPG   392 cars · Table 3.10 matched · 1980–82 quadratic MAE 6.5482 mpg vs mean 11.0404
+EPA cycles   Positive kinetic energy missed at 10 s intervals from time zero   UDDS 12.94%, HWFET 23.03%
+Traceback (most recent call last):
+  File "<project>/applied/run.py", line 58, in <module>
+    main()
+    ~~~~^^
+  File "<project>/applied/run.py", line 52, in main
+    print(module.check())
+          ~~~~~~~~~~~~^^
+  File "<project>/applied/attitude.py", line 79, in check
+    near(heading, 179+ms/50, 1e-12)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/classical/algebra.py", line 12, in near
+    require(isclose(got, expected, rel_tol=tol, abs_tol=tol),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"got {got}, expected {expected}, tolerance {tol}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/studies/classical/algebra.py", line 8, in require
+    raise ValueError(message)
+ValueError: got 175.4199999999996, expected 179.02, tolerance 1e-12

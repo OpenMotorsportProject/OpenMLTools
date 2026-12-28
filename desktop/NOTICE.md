@@ -1,5 +1,7 @@
 # OpenMLTools notices
 
+The Automotive view embeds columns A–D of the [EPA ALPHA fuel map](https://www.epa.gov/vehicle-and-fuel-emissions-testing/combining-data-complete-engine-alpha-maps) for the 2018 Toyota 2.5 L A25A-FKS Engine Tier 2 Fuel, version 2020-07. U.S. EPA National Vehicle and Fuel Emissions Laboratory, National Center for Advanced Technology, Ann Arbor, MI, 2020. The numeric entries from workbook 6 have been converted to CSV. The view uses only speed, torque and fuel rate. See [EPA data terms](https://edg.epa.gov/epa_data_license.html).
+
 Original software and notes are MIT licensed. Study examples, source attributions, test methods and limitations are available in the [public reference](https://github.com/OpenMotorsportProject/OpenMLTools). The embedded source listings are for reading. The software uses synthetic examples and derived statistics from the attributed studies. See the [input credits](https://github.com/OpenMotorsportProject/OpenMLTools/blob/main/experiments/README.md#inputs-and-method-references) for Iris, Fisher and NIST, and the [signal study](https://github.com/OpenMotorsportProject/OpenMLTools/blob/main/studies/signals/README.md) for NOAA and Fawcett.
 
 The native UI uses eframe and egui, distributed under MIT or Apache-2.0. The JSON reader uses serde_json under MIT or Apache-2.0. Dependencies and their exact versions are recorded in [Cargo.lock](https://github.com/OpenMotorsportProject/OpenMLTools/blob/main/desktop/Cargo.lock). Third-party components retain their respective licenses.

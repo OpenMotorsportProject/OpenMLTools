@@ -45,7 +45,7 @@ fn main() -> eframe::Result {
                     .ok()
                     .and_then(|v| v.parse().ok())
                     .unwrap_or(0)
-                    .min(3);
+                    .min(4);
                 app.light = std::env::var_os("LAB_LIGHT").is_some();
                 app.source = std::env::var_os("LAB_SOURCE").is_some();
                 app.language = std::env::var("LAB_LANGUAGE")
@@ -68,6 +68,7 @@ fn main() -> eframe::Result {
     )
 }
 
+mod auto;
 mod guide;
 mod plot;
 mod surface;

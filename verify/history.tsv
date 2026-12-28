@@ -90,3 +90,44 @@ ts	id	event	commit	hash	note	result
 2026-12-15T01:34:27Z	integrity	add	e2552ae	392fa4329f368d9e	Verification binds each archive to the exact repository, workflow, main branch, source revision and signed manifest.	unchecked
 2026-12-15T01:34:28Z	integrity	mutate	e2552ae	392fa4329f368d9e	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/integrity.txt	killed 1 of 1
 2026-12-15T01:34:28Z	integrity	run	e2552ae	392fa4329f368d9e	exit 0, 0.5 s	holds
+2026-12-15T05:51:21Z	native	amend	d190d0a	a75a36bbfd6cc982	was {"property":"Desktop interactions preserve fitted precision and match the reference tools, reader, traces and decision grid.","covers":"desktop/src/catalog.rs,desktop/src/lab.rs,desktop/src/lib.rs,desktop/src/main.rs,desktop/src/plot.rs,desktop/src/surface.rs,desktop/src/ui.rs,desktop/src/views.rs,desktop/tests/parity.rs,desktop/tests/expected.tsv,desktop/Cargo.toml,desktop/Cargo.lock,desktop/src/guide.rs,desktop/guide/core.tsv,desktop/guide/signals.tsv,desktop/guide/classical.tsv,desktop/guide/neural.tsv,desktop/guide/edge.tsv","command":"cargo test --locked --offline --manifest-path desktop/Cargo.toml","level":"sampled"} evidence: Automotive added in 6df18c4, with 104 map trials and an exact tie test.	unchecked
+2026-12-15T05:51:22Z	applied	add	d190d0a	981b713eff069fda	Vehicle map holdouts, published fleet fits, sampled energy, simulated motion and search match the checked references and reject invalid controls.	unchecked
+2026-12-15T05:51:23Z	applied	run	d190d0a	981b713eff069fda	exit 0, 0.5 s	holds
+2026-12-15T05:51:32Z	applied	mutate	d190d0a	981b713eff069fda	killed 9, survived 0, invalid 0. 9 planted. Report in verify/mutation/applied.txt	killed 9 of 9
+2026-12-15T05:51:35Z	native	run	d190d0a	a75a36bbfd6cc982	exit 0, 3.1 s	holds
+2026-12-15T05:54:15Z	system	run	d190d0a	488f1b4c74b700bc	exit 0, 145.1 s	holds
+2026-12-15T05:56:41Z	system	sync	d190d0a	488f1b4c74b700bc	Read verify/check.py changes for the applied runner and required note links. The offline suite passed.	holds
+2026-12-15T07:10:06Z	system	run	abbabfa	09dd2f1331d498ec	exit 0, 50.5 s	holds
+2026-12-15T07:10:57Z	system	sync	abbabfa	09dd2f1331d498ec	Reviewed verify/check.py for the offline engine solver, Lean verification and required linked notes. Full offline check passed.	holds
+2026-12-15T07:17:34Z	system	run	2b7495a	4ca2fa08c199b41a	exit 0, 29.4 s	holds
+2026-12-15T07:18:04Z	system	sync	2b7495a	4ca2fa08c199b41a	Reviewed the opt-in Swarm receipt writer. The full suite passed. Quick checks and dirty revisions cannot publish a result.	holds
+2026-12-15T08:04:06Z	engine-ml	add	8d4b114	aac91e6321cc50a7	Six engine studies check held-out predictions, physical conversions and published values, and compare exact Lean evaluations to Python.	unchecked
+2026-12-15T08:04:06Z	engine-ml	run	8d4b114	aac91e6321cc50a7	exit 0, 19.1 s	holds
+2026-12-15T08:04:36Z	system	run	8d4b114	5566606e1f8ed681	exit 0, 55.9 s	holds
+2026-12-15T08:06:32Z	system	sync	8d4b114	5566606e1f8ed681	Read verify/check.py. Engine learning runs before desktop fixtures on the quick and full paths. The documentation traversal includes all ML guides and the clean Git receipt names ML. The full suite passed.	holds
+2026-12-15T08:07:30Z	engine-ml	run	4a7697d	ab3d0ef1c4ee95c3	exit 0, 14.3 s	holds
+2026-12-15T08:07:45Z	engine-ml	sync	4a7697d	ab3d0ef1c4ee95c3	Added independent weighted checks for the 27 archived primary speed lines. Tested source replay and the standard six-study runner with Lean.	holds
+2026-12-15T08:15:20Z	engine-ml	run	23370c5	dfb9899cdf0083ab	exit 0, 9 s	holds
+2026-12-15T08:15:29Z	engine-ml	sync	23370c5	dfb9899cdf0083ab	Verified nonnegative finite MAE and positive counts on all recorded scores. The combined runner names missing local datasets before fitting. The default six-group checks and Lean passed.	holds
+2026-12-15T08:34:19Z	engine-ml	run	11b6baa	4b13166255103b90	exit 0, 5.6 s	holds
+2026-12-15T08:34:24Z	engine-ml	sync	11b6baa	4b13166255103b90	Replaced theorem-text matching with Lean environment inspection and an attributed native-axiom rejection. Verified six groups on redirected legacy encodings and a C locale.	holds
+2026-12-15T08:40:04Z	engine-ml	run	b64c472	962e787625efd98f	exit 0, 9.8 s	holds
+2026-12-15T08:40:14Z	engine-ml	sync	b64c472	962e787625efd98f	Checked missing and wrong PDF paths each produce one diagnostic. Child failure codes are preserved and full runs verify all six studies.	holds
+2026-12-15T08:48:53Z	engine-ml	run	3d30676	15e735ad62fd169f	exit 0, 9.3 s	holds
+2026-12-15T08:49:02Z	engine-ml	sync	3d30676	15e735ad62fd169f	The replay banner names selected data only. The launcher error path now reports the Lean version command and --python-only fallback. Rechecked all six studies with the private sources and eight invalid input cases.	holds
+2026-12-15T08:58:30Z	system	run	33bde10	5566606e1f8ed681	exit 0, 31.6 s	holds
+2026-12-15T08:59:02Z	engine-ml	run	33bde10	15e735ad62fd169f	exit 0, 6.8 s	holds
+2026-12-15T09:02:30Z	engine-core	add	8ed2a61	9db4706699ae8361	Four-stroke geometry, valve, pressure, work, mass and energy identities match independent controls and compiled Lean evaluations.	unchecked
+2026-12-15T09:02:30Z	engine-io	add	8ed2a61	7fda12d121c53504	Optional commands provide help without site packages and reject invalid inputs. The private output preserves personal files and restricts POSIX permissions.	unchecked
+2026-12-15T09:02:30Z	engine-core	run	8ed2a61	9db4706699ae8361	exit 0, 7.2 s	holds
+2026-12-15T09:02:37Z	engine-io	run	8ed2a61	7fda12d121c53504	exit 0, 0.9 s	holds
+2026-12-15T09:02:38Z	system	run	8ed2a61	5566606e1f8ed681	exit 0, 26.1 s	holds
+2026-12-15T09:03:05Z	engine-ml	run	8ed2a61	15e735ad62fd169f	exit 0, 5.3 s	holds
+2026-12-15T15:19:48Z	system	run	d87e3bb	fad789a8cea69613	exit 0, 358.5 s	holds
+2026-12-15T15:25:55Z	system	sync	d87e3bb	fad789a8cea69613	Reviewed verify/check.py for Cargo preflight, engine hardware and dual-language Lean checks, note coverage and local receipt labeling.	holds
+2026-12-15T15:25:56Z	engine-core	run	d87e3bb	081722a43afda6df	exit 0, 46.5 s	holds
+2026-12-15T15:26:44Z	engine-core	sync	d87e3bb	081722a43afda6df	Reviewed the FE fields and pressure references in readout.py, and the return of checked rational values and module counts in proofs.py.	holds
+2026-12-15T15:26:45Z	engine-ml	run	d87e3bb	e7995df979da2201	exit 0, 9.4 s	holds
+2026-12-15T15:26:54Z	engine-ml	sync	d87e3bb	e7995df979da2201	The common Lean runner returns the actual evaluation values for comparison and rejects duplicate module names. The six study inputs and fitting tests are unchanged.	holds
+2026-12-15T15:26:55Z	engine-hardware	add	d87e3bb	9a1c93fcea68d0d8	Cargo and Python agree on the engine examples, Lean evaluations, call inputs and four-volume sweeps. The saved cam extraction matches its source hashes.	unchecked
+2026-12-15T15:26:55Z	engine-hardware	run	d87e3bb	9a1c93fcea68d0d8	exit 0, 47.2 s	holds
