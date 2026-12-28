@@ -1,6 +1,6 @@
 # Learning path and evidence
 
-Read down the table for a path from one sample to a sequence. The [Rust desktop app](../desktop/README.md) combines 42 foundational calculations and all [111 study tools](Tools.md). Change an input to see how a result varies, then follow the links to the six-language examples, tests and sources.
+Read down the table for a path from one sample to a sequence. The [Rust desktop app](../desktop/README.md) combines 42 foundational calculations and all [117 study tools](Tools.md). Change an input to see how a result varies, then follow the links to the six-language examples, tests and sources.
 
 | Stage | Runnable examples | Evidence |
 |---|---|---|
@@ -18,7 +18,7 @@ Read down the table for a path from one sample to a sequence. The [Rust desktop 
 
 [Explore six automotive studies](../applied/README.md) or [reproduce a search patent](../applied/Search.md). Follow [Penn sections to the calculations](../applied/Math.md), then choose from [ten research questions](../applied/Research.md) with datasets, controls and proposed measurements.
 
-## Fifteen more families
+## Sixteen more families
 
 Each group includes six-language calculations and larger Python experiments. See [Progress](Progress.md) for open measurements, including deployment energy.
 
@@ -27,6 +27,7 @@ Each group includes six-language calculations and larger Python experiments. See
 | [Streaming, features, evaluation, time series](../studies/signals/README.md) | 33 | From a stable variance update to 24 rolling-origin forecasts on NOAA measurements |
 | [Linear, probabilistic, trees, geometry, clustering](../studies/classical/README.md) | 36 | Compare a small tree with a forest, recover sources and test novelty scores |
 | [Optimization, neural networks, representation, transformers](../studies/neural/README.md) | 31 | Check a published derivative, compare frozen encoders and handle missing keys |
+| [RL algorithms](../studies/rl/README.md) | 6 | Estimate apparent VE and torque at withheld engine speeds |
 | [Compression, deployment and decisions](../studies/edge/README.md) | 11 | Discover a prediction changed by rounding, replay device code and evaluate a policy |
 
 [Tool list](Tools.md) · [Board results](Board-measurements.md) · [Notebook](Home.md) · [Add a study](Study-template.md)

@@ -51,7 +51,7 @@
   ],
   [
     "neural",
-    "Neural networks",
+    "Artificial neural networks (ANN)",
     "mlp normalization dropout residual depthwise_conv temporal_conv gru lstm autoencoder message_passing"
   ],
   [
@@ -71,7 +71,12 @@
   ],
   [
     "edge",
-    "Decisions",
+    "Reinforcement learning (RL)",
     "bandit q_learning value_iteration off_policy"
+  ],
+  [
+    "rl",
+    "Reinforcement learning (RL) algorithms",
+    "sarsa dqn ppo actor_critic sac td3"
   ]
 ]

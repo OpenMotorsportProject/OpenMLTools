@@ -1,4 +1,4 @@
-"""Browse 111 examples and replay their study groups."""
+"""Browse 117 examples and replay their study groups."""
 import argparse
 import json
 from pathlib import Path
@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 VAULT = HERE.parent / "Vault/Tools.md"
-SIZES = {"signals": 33, "classical": 36, "neural": 31, "edge": 11}
+SIZES = {"signals": 33, "classical": 36, "neural": 31, "edge": 11, "rl": 6}
 
 
 def unique(pairs):
@@ -22,8 +22,8 @@ def unique(pairs):
 
 def inventory():
     families = json.loads((HERE / "catalog.json").read_text())
-    if len(families) != 15 or len({row[1] for row in families}) != 15:
-        raise ValueError("Expected 15 distinct families")
+    if len(families) != 16 or len({row[1] for row in families}) != 16:
+        raise ValueError("Expected 16 distinct families")
     groups = {g: json.loads((HERE / g / "index.json").read_text(), object_pairs_hook=unique)
               for g in SIZES}
     if {g: len(d) for g, d in groups.items()} != SIZES:
@@ -43,13 +43,13 @@ def inventory():
                     path.suffix != ".py" or not path.is_file()):
                 raise ValueError(f"Invalid reference or source file for {key}")
             tools[key] = (group, family, entry)
-    if any(groups.values()) or len(tools) != 111:
+    if any(groups.values()) or len(tools) != 117:
         raise ValueError("Unlisted tool")
     return tools
 
 
 def notebook(tools):
-    lines = ["# 111 runnable tools", "",
+    lines = ["# 117 runnable tools", "",
              "Choose a row to open the Python study. Each family links to its other ports, "
              "experiment design, references and limits. The six-language column names "
              "the calculation shared by Python, C, C++, Rust, Lean and Fortran.", "",
@@ -100,7 +100,7 @@ def main():
             print(f"{key:22} {family} · {entry['name']}   studies/{g}/{entry['source']}")
             if args.tool:
                 print(entry["test"], "Six ports:", entry["ports"], entry["reference"], sep="\n")
-    print("Verified 111 catalog entries in 15 families.", flush=True)
+    print("Verified 117 catalog entries in 16 families.", flush=True)
     if not args.list:
         for group in groups:
             print(f"\n  {group.upper()}", flush=True)

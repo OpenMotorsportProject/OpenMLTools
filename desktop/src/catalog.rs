@@ -8,6 +8,7 @@ pub enum Group {
     Classical,
     Neural,
     Edge,
+    Rl,
 }
 
 #[derive(Debug)]
@@ -28,7 +29,7 @@ impl Tool {
     pub fn limits(&self) -> (i32, i32, usize) {
         match self.group {
             Group::Signals => (0, 7, 4),
-            Group::Edge => (-128, 127, 4),
+            Group::Rl | Group::Edge => (-128, 127, 4),
             Group::Core => (-8, 8, 3),
             _ => (-2, 2, 3),
         }
@@ -37,6 +38,7 @@ impl Tool {
     pub fn defaults(&self) -> [i32; 4] {
         match self.group {
             Group::Signals => [1, 5, 3, 6],
+            Group::Rl => [14, 3, -1, 2],
             Group::Edge => [0, 0, -69, 119],
             _ => [-1, 2, 1, 0],
         }
@@ -52,6 +54,7 @@ impl Tool {
             Group::Signals => super::signal::run(v.map(f64::from))[span].to_vec(),
             Group::Classical => super::classical::run(x, y, z)[span].to_vec(),
             Group::Neural => super::neural::run(x, y, z)[span].to_vec(),
+            Group::Rl => vec![f64::from(super::rl::run(v)[self.index])],
             Group::Edge => super::edge::run(v)[span]
                 .iter()
                 .copied()
@@ -228,6 +231,12 @@ pub fn tools() -> Vec<Tool> {
             include_str!("../../studies/edge/index.json"),
             11,
         ),
+        (
+            "rl",
+            Group::Rl,
+            include_str!("../../studies/rl/index.json"),
+            6,
+        ),
     ] {
         let entries: Value = serde_json::from_str(src).unwrap();
         let mut index = 0;
@@ -265,7 +274,7 @@ mod tests {
     #[test]
     fn all_bounds_are_finite_and_sweeps_include_the_point() {
         let list = tools();
-        assert_eq!(list.len(), 153);
+        assert_eq!(list.len(), 159);
         for tool in list {
             let (lo, hi, dim) = tool.limits();
             for x in [tool.defaults(), [i32::MAX; 4], [i32::MIN; 4]] {

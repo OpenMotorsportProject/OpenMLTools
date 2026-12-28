@@ -22,6 +22,7 @@ pub fn load() -> HashMap<&'static str, Guide> {
         include_str!("../guide/classical.tsv"),
         include_str!("../guide/neural.tsv"),
         include_str!("../guide/edge.tsv"),
+        include_str!("../guide/rl.tsv"),
     ] {
         for row in file.lines() {
             let fields: Vec<_> = row.split('\t').collect();
@@ -77,6 +78,7 @@ pub fn listing(t: &Tool, lang: usize) -> (&'static str, &'static str) {
             _ => unreachable!("unknown neural probe"),
         },
         Group::Neural => files!("studies/neural", "ports", "ports", "Ports"),
+        Group::Rl => files!("studies/rl", "kernels", "kernels", "Kernels"),
         Group::Edge => files!("studies/edge", "kernels", "run", "Kernels"),
     }
 }
@@ -128,6 +130,7 @@ pub fn python_module(tool: &Tool) -> Option<&'static str> {
         "tree.py" => study!("classical", "tree.py"),
         "clusters.py" => study!("classical", "clusters.py"),
         "compression.py" => study!("edge", "compression.py"),
+        "agents.py" => study!("rl", "agents.py"),
         "decisions.py" => study!("edge", "decisions.py"),
         _ => None,
     }

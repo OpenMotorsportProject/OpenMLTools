@@ -306,7 +306,7 @@ impl Studio {
             ui,
             c,
             "Tool explorer",
-            "Explore 42 foundations and 111 study examples. Change the inputs or read the six language implementations.",
+            "Explore 42 foundations and 117 study examples. Change the inputs or read the six language implementations.",
         );
         split(ui, 0.30, |ui, side| {
             c.card().show(ui, |ui| {
@@ -431,7 +431,7 @@ impl Studio {
                     }
                     let labels = &guide.inputs;
                     let limits = t.limits();
-                    let symbols = if matches!(t.group, Group::Signals | Group::Edge) {
+                    let symbols = if matches!(t.group, Group::Signals | Group::Edge | Group::Rl) {
                         ["a", "b", "c", "d"]
                     } else {
                         ["x", "y", "z", ""]

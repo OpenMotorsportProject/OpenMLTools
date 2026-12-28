@@ -1,0 +1,44 @@
+{
+  "sarsa": {
+    "name": "SARSA",
+    "source": "agents.py",
+    "test": "Check that changing the unselected action value leaves the update unchanged.",
+    "ports": "Twice the half-rate update of a with reward c and sampled next value b",
+    "reference": "https://www.incompleteideas.net/book/bookdraft2018mar21.pdf"
+  },
+  "dqn": {
+    "name": "Deep Q-network (DQN)",
+    "source": "agents.py",
+    "test": "Compare the bootstrap target with both candidate action returns.",
+    "ports": "Reward c plus the larger target network output from b and d",
+    "reference": "https://arxiv.org/abs/1312.5602"
+  },
+  "ppo": {
+    "name": "Proximal policy optimization (PPO)",
+    "source": "agents.py",
+    "test": "Exercise both signs of the advantage inside and outside the clipping interval.",
+    "ports": "Ten times the clipped surrogate with ratio abs(a)/10, advantage b and clip width 0.2",
+    "reference": "https://arxiv.org/abs/1707.06347"
+  },
+  "actor_critic": {
+    "name": "Actor-critic",
+    "source": "agents.py",
+    "test": "Check both signs of the temporal difference and a zero policy score.",
+    "ports": "Log-policy derivative d times TD error (reward c + next value b − current value a)",
+    "reference": "https://arxiv.org/abs/1602.01783"
+  },
+  "sac": {
+    "name": "Soft actor-critic (SAC)",
+    "source": "agents.py",
+    "test": "Compare with the twin critic target at zero entropy correction.",
+    "ports": "Reward c plus the smaller critic value from b and d minus temperature-scaled log density a",
+    "reference": "https://arxiv.org/abs/1812.05905"
+  },
+  "td3": {
+    "name": "Twin delayed DDPG (TD3)",
+    "source": "agents.py",
+    "test": "Exercise both critic orderings and ties.",
+    "ports": "Reward c plus the smaller critic value from b and d at a smoothed target action",
+    "reference": "https://arxiv.org/abs/1802.09477"
+  }
+}

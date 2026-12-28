@@ -40,3 +40,10 @@ mod edge {
         evaluate(x)
     }
 }
+#[allow(dead_code, clippy::all)]
+mod rl {
+    include!("../../studies/rl/kernels.rs");
+    pub(super) fn run(x: [i32; 4]) -> [i32; 6] {
+        evaluate(x)
+    }
+}

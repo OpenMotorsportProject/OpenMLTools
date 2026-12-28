@@ -1,4 +1,4 @@
-# 111 runnable tools
+# 117 runnable tools
 
 Choose a row to open the Python study. Each family links to its other ports, experiment design, references and limits. The six-language column names the calculation shared by Python, C, C++, Rust, Lean and Fortran.
 
@@ -156,7 +156,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 | [Central finite differences](../studies/neural/optimize.py) · `finite_difference` | Central difference of half squared error | Compare a symmetric perturbation with the exact quadratic gradient. | [Source](https://www.jmlr.org/papers/v18/17-468.html) |
 | [Automatic differentiation](../studies/neural/optimize.py) · `autodiff` | Forward-mode dual product | Compare product-rule tangents with analytic and central-difference gradients. | [Source](https://www.jmlr.org/papers/v18/17-468.html) |
 
-## Neural networks
+## Artificial neural networks (ANN)
 
 [Study and ports](../studies/neural/README.md)
 
@@ -213,7 +213,7 @@ These are selected engineering examples. This work has not been peer reviewed, i
 | [Loop tiling](../studies/edge/compression.py) · `tiling` | Three-element block with a one-element tail | Compare tiled sums to direct dot products on a non-divisible width. | [Source](https://www.intel.com/content/www/us/en/docs/advisor/cookbook/2024-2/optimize-memory-access-patterns.html) |
 | [SIMD reduction](../studies/edge/compression.py) · `simd` | C and C++ vector extensions with scalar lane references elsewhere | Check four lane products and reduction against scalar margins. | [Source](https://arxiv.org/abs/1801.06601) |
 
-## Decisions
+## Reinforcement learning (RL)
 
 [Study and ports](../studies/edge/README.md)
 
@@ -223,3 +223,16 @@ These are selected engineering examples. This work has not been peer reviewed, i
 | [Tabular Q-learning](../studies/edge/decisions.py) · `q_learning` | Half-rate temporal difference update in half units | Compare 56 learned action values with exact shortest paths. | [Source](https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf) |
 | [Value iteration](../studies/edge/decisions.py) · `value_iteration` | Undiscounted two-action Bellman maximum | Check an equiprobable grid against published values and optimal returns against distance. | [Source](https://www.incompleteideas.net/book/bookdraft2018mar21.pdf#page=96) |
 | [Off-policy evaluation](../studies/edge/decisions.py) · `off_policy` | Inverse propensity contribution at probability ¼ | Recover all eight policies and reject an unsupported action. | [Source](https://arxiv.org/abs/1103.4601) |
+
+## Reinforcement learning (RL) algorithms
+
+[Study and ports](../studies/rl/README.md)
+
+| Tool and ID | Six-language example | Validation | Reading |
+|---|---|---|---|
+| [SARSA](../studies/rl/agents.py) · `sarsa` | Twice the half-rate update of a with reward c and sampled next value b | Check that changing the unselected action value leaves the update unchanged. | [Source](https://www.incompleteideas.net/book/bookdraft2018mar21.pdf) |
+| [Deep Q-network (DQN)](../studies/rl/agents.py) · `dqn` | Reward c plus the larger target network output from b and d | Compare the bootstrap target with both candidate action returns. | [Source](https://arxiv.org/abs/1312.5602) |
+| [Proximal policy optimization (PPO)](../studies/rl/agents.py) · `ppo` | Ten times the clipped surrogate with ratio abs(a)/10, advantage b and clip width 0.2 | Exercise both signs of the advantage inside and outside the clipping interval. | [Source](https://arxiv.org/abs/1707.06347) |
+| [Actor-critic](../studies/rl/agents.py) · `actor_critic` | Log-policy derivative d times TD error (reward c + next value b − current value a) | Check both signs of the temporal difference and a zero policy score. | [Source](https://arxiv.org/abs/1602.01783) |
+| [Soft actor-critic (SAC)](../studies/rl/agents.py) · `sac` | Reward c plus the smaller critic value from b and d minus temperature-scaled log density a | Compare with the twin critic target at zero entropy correction. | [Source](https://arxiv.org/abs/1812.05905) |
+| [Twin delayed DDPG (TD3)](../studies/rl/agents.py) · `td3` | Reward c plus the smaller critic value from b and d at a smoothed target action | Exercise both critic orderings and ties. | [Source](https://arxiv.org/abs/1802.09477) |
