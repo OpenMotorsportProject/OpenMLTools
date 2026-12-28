@@ -1,0 +1,39 @@
+name: Swift report verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  swift:
+    name: CodeQL Swift · PDF reader
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Extract the reader and check the default Swift suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Use the same bundled CLI and queries shipped together on the hosted image.
+          cli=$(find "$RUNNER_TOOL_CACHE/CodeQL" -type f -path '*/codeql/codeql' -print | sort | tail -n 1)
+          test -x "$cli"
+          "$cli" version
+          xcodebuild -version
+          db="$RUNNER_TEMP/reader-db"
+          "$cli" database create "$db" --language=swift --build-mode=autobuild
+          unzip -Z1 "$db/src.zip" > "$RUNNER_TEMP/sources.txt"
+          grep -E '(^|/)engine_physics/rust/src/pdf\.swift$' "$RUNNER_TEMP/sources.txt"
+          # Default setup owns GitHub's results upload. This check gates the build locally.
+          report="$RUNNER_TEMP/swift.sarif"
+          "$cli" database analyze "$db" swift-code-scanning.qls \
+            --format=sarif-latest --output="$report" --threads=2
+          jq -r '.runs[].results[] | [.ruleId,.message.text] | @tsv' "$report"
+          jq -e '(.runs | length) > 0 and all(.runs[];
+            (.tool.driver.rules | length) > 0 and
+            (.results | type == "array" and length == 0) and
+            all(.invocations[]?; .executionSuccessful != false))' "$report"
