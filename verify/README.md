@@ -1,6 +1,6 @@
 # Reproduction guide
 
-From a checkout with Python 3.10 or newer, run `python3 -B verify/check.py --quick`. This checks local note links, all 15 trace selections, input rejection, Python numerical examples, published comparisons, Python Iris fits and archived build records. It also runs the 111 Python examples and compares the tool index, new archive and serial records. It skips the host compilers and the original transformer retraining.
+From a checkout with Python 3.10 or newer, run `python3 -B verify/check.py --quick`. This checks local note links, all 15 trace selections, input rejection, Python numerical examples, published comparisons, Python Iris fits and archived build records. It also runs the 117 Python examples and compares the tool index, new archive and serial records. It skips the host compilers and the original transformer retraining.
 
 Run **`python3 -B verify/check.py`** with the [full toolchain](../README.md) to add host builds, the Lean proof, six-language comparisons and deterministic transformer retraining. The runner fails on missing tools. It uses temporary compilation directories and leaves retained measurements untouched.
 
@@ -48,7 +48,7 @@ python3 -B desktop/tests/oracle.py
 cargo test --locked --manifest-path desktop/Cargo.toml
 ```
 
-Python recomputes 459 rows from the reference examples. [Rust](../desktop/tests/parity.rs) compares three distinct inputs for each of 153 tools. Additional tests cover signal replay, attention weights and the 65,536-point quantization slice.
+Python recomputes 477 rows from the reference examples. [Rust](../desktop/tests/parity.rs) compares three distinct inputs for each of 159 tools. Additional tests cover signal replay, attention weights and the 65,536-point quantization slice.
 
 ## Failure evidence
 

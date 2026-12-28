@@ -1,0 +1,6 @@
+sarsa	Current Q|Next sampled Q|Reward|-	Twice updated Q	28	11	34	4	13	13
+dqn	-|Target Q 1|Reward|Target Q 2	Target	29	12	34	4	13	13
+ppo	Absolute ratio × 10|Advantage|-|-	Clipped objective × 10	30	13	34	4	14	14
+actor_critic	State value|Next value|Reward|Policy score	Actor gradient	31	14	35	4	14	14
+sac	α log π|Critic 1|Reward|Critic 2	Soft target	32	15	35	5	14	15
+td3	-|Smoothed Q 1|Reward|Smoothed Q 2	Twin target	33	16	35	5	14	15

@@ -2,7 +2,21 @@
 
 Trace one prediction from arithmetic to assembly. Fit the same classifier in six languages. Then check what a 32-parameter transformer can learn from four telemetry flags.
 
-**This is a public engineering reference. It has not been peer reviewed, is not for submission and does not claim a comprehensive literature review.** Use the [learning path](Vault/Catalog.md) or go directly to the [111-tool index](Vault/Tools.md).
+**This is a public engineering reference. It has not been peer reviewed, is not for submission and does not claim a comprehensive literature review.** Use the [learning path](Vault/Catalog.md) or go directly to the [117-tool index](Vault/Tools.md).
+
+## Reinforcement learning (RL) and artificial neural networks (ANN)
+
+Search the desktop catalog for **RL** or **ANN** to explore individual calculations. Run the Python studies below for the full training loops.
+
+- [SARSA, DQN, PPO, actor-critic, SAC and TD3](studies/rl/README.md) include interactive update calculations and Python training. Compare them on [apparent volumetric efficiency and inverse torque estimation](studies/rl/Automotive.md).
+- [Reinforcement learning](Vault/Tools.md#reinforcement-learning-rl) compares tabular Q-learning with exact shortest paths on a 4×4 grid. Explore value iteration, a contextual bandit and off-policy evaluation in the same study.
+- [Artificial neural networks](Vault/Tools.md#artificial-neural-networks-ann) checks all nine gradients of a multilayer perceptron (MLP) and compares held-out error before and after training. The study also covers convolution, GRU and LSTM cells, and an autoencoder.
+
+```sh
+python3 -B studies/run.py --group rl --python-only
+python3 -B studies/run.py --tool q_learning --python-only
+python3 -B studies/run.py --tool mlp --python-only
+```
 
 ## Try an automotive study
 
@@ -21,7 +35,7 @@ python3 -B applied/run.py --find battery
 
 ## Try the native Rust app
 
-Explore **153 interactive examples** on macOS, Windows or Linux. Compare filters on the same noisy signal, change attention weights and see where int8 rounding flips an Iris prediction. With Rust 1.95 or newer and the [desktop prerequisites](desktop/README.md), run from the repository root.
+Explore **159 interactive examples** on macOS, Windows or Linux. Compare filters on the same noisy signal, change attention weights and see where int8 rounding flips an Iris prediction. With Rust 1.95 or newer and the [desktop prerequisites](desktop/README.md), run from the repository root.
 
 ```sh
 cargo run --locked --manifest-path desktop/Cargo.toml
@@ -39,13 +53,14 @@ python3 -B studies/run.py --tool kalman --python-only
 python3 -B studies/run.py --tool kv_cache
 ```
 
-The [42 foundations](core/README.md) and [111 study tools](Vault/Tools.md) each have a worked calculation in **Python, C, C++, Rust, Lean and Fortran**. Python runs the broader fits and training loops unless a study lists additional ports. Selecting a tool runs its whole study group.
+The [42 foundations](core/README.md) and [117 study tools](Vault/Tools.md) each have a worked calculation in **Python, C, C++, Rust, Lean and Fortran**. Python runs the broader fits and training loops unless a study lists additional ports. Selecting a tool runs its whole study group.
 
 | New studies | Tools | Result to explore |
 |---|---:|---|
 | [Signals and evaluation](studies/signals/README.md) | 33 | Recompute a published ROC example and compare seven forecasts on NOAA measurements. |
 | [Classical learning](studies/classical/README.md) | 36 | A five-node tree tied a 133-node forest on 20 held-out flowers. |
 | [Neural models and transformers](studies/neural/README.md) | 31 | Three learned parameters matched exact lookup on a missing-key test. Inspect 5,760 predictions across three seeds. |
+| [RL algorithms](studies/rl/README.md) | 6 | Compare learned estimates with supervised regression at withheld speeds. |
 | [Deployment and decisions](studies/edge/README.md) | 11 | Quantization changed 12 synthetic decisions and none of 100 held-out predictions. Inspect [serial results from two boards](Vault/Board-measurements.md). |
 
 ## Try a tie

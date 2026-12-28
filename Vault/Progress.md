@@ -36,7 +36,7 @@ The [catalog release](https://github.com/OpenMotorsportProject/OpenMLTools/tree/
 
 ## 2026-12-14 · Native Rust app and Fortran
 
-- The [desktop app](../desktop/README.md) brings together 42 foundations and 111 study calculations. The [459 reference rows](../desktop/tests/expected.tsv) cover three inputs per example. The live signal, attention and quantization views have [separate tests](../desktop/src/lab.rs).
+- The [desktop app](../desktop/README.md) brings together 42 foundations and 117 study calculations. The [477 reference rows](../desktop/tests/expected.tsv) cover three inputs per example. The live signal, attention and quantization views have [separate tests](../desktop/src/lab.rs).
 - Fortran joins Python, C, C++, Rust and Lean in the [host comparisons](../verify/README.md). The [historical replay](../experiments/reference.f90) covers Norris and Iris. The Fortran classifier runs on the host. The earlier [C board measurements](Board-measurements.md) and C and Rust instruction archives retain their original scope.
 
 ## Desktop distribution

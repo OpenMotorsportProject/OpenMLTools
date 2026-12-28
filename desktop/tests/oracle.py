@@ -21,6 +21,7 @@ import layers
 import optimize
 import representation
 from studies.edge.run import steps
+from studies.rl.kernels import evaluate as rl_steps
 
 
 # Three distinct inputs per group, all inside its verified grid. Every result
@@ -30,6 +31,7 @@ CASES = {
     "signals": ((0, 2, 2, 4), (3, 0, 7, 0), (7, 7, 1, 2)),
     "classical": ((2, 2, 1), (-1, -1, 2), (0, -2, -2)),
     "neural": ((2, 1, -1), (1, -2, 2), (-2, 2, -2)),
+    "rl": ((14, 3, -1, 2), (4, -5, 7, -8), (-10, 1, 0, 4)),
     "edge": ((1, -8, 1, -8), (127, -17, 8, 8), (-8, -128, -8, -128)),
 }
 PAIRED = {"depthwise_conv", "multihead", "patching"}
@@ -42,6 +44,8 @@ def evaluate(group, inputs, ids):
         return {name: (v,) for name, v in checks.project(inputs).items()}
     if group == "classical":
         return {name: (v,) for name, v in examples.evaluate(*inputs).items()}
+    if group == "rl":
+        return {name: (v,) for name, v in zip(ids, rl_steps(inputs), strict=True)}
     if group == "edge":
         return {name: (v,) for name, v in zip(ids, steps(inputs), strict=True)}
     if group != "neural":
@@ -67,8 +71,8 @@ def generate():
     for group, _, tools in catalog:
         names[group].extend(tools.split())
     all_ids = [name for group in names.values() for name in group]
-    if len(all_ids) != 153 or len(set(all_ids)) != 153 or len(names["core"]) != 42:
-        raise ValueError("Expected 42 core and 111 distinct study identifiers")
+    if len(all_ids) != 159 or len(set(all_ids)) != 159 or len(names["core"]) != 42:
+        raise ValueError("Expected 42 core and 117 distinct study identifiers")
     for group, cases in CASES.items():
         ids = names[group]
         results = [evaluate(group, case, ids) for case in cases]
@@ -107,7 +111,7 @@ def main():
     if args.write:
         TABLE.write_bytes("".join("\t".join(row)+"\n" for row in rows).encode("ascii"))
     check(TABLE, rows)
-    print(f"Desktop oracle verified {len(rows)} rows for 153 examples")
+    print(f"Desktop oracle verified {len(rows)} rows for 159 examples")
 
 
 if __name__ == "__main__":
